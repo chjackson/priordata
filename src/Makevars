@@ -1,2 +1,2 @@
-PKG_CXXFLAGS += -Wa,-mbig-obj
+# PKG_CXXFLAGS += -Wa,-mbig-obj
 CXXFLAGS += -j4
