@@ -11,6 +11,8 @@ reference:
   - binomial_opt_greedy
   - pdata_to_sam_binomial
   - normal_objective
+  - loss_post
+  - mcse_loss
 - title: Human height model
 - contents:
   - PB1
