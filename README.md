@@ -31,11 +31,11 @@ To construct the prior data, we need to supply:
 
 The package provides two methods of obtaining the prior data from these inputs.
 
-(1) approximating inputs (a) and (b) with Beta or Normal conjugate distributions: `priordata_conjugate_binomial` and `priordata_conjugate_normal`.   These call intermediate functions `mle_fit_beta` and `mle_fit_normal` to do the approximation.
+(1) approximating inputs (a) and (b) with Beta or Normal conjugate distributions: `priordata_conjugate_binomial()` and `priordata_conjugate_normal()`.   These call intermediate functions `mle_fit_beta()` and `mle_fit_normal()` to do the approximation.
 
 (2) using optimisation to find prior data that optimally fits the elicited quantiles. This uses MCMC to deduce the true posterior given the prior $p_v()$ and a proposed $y$, and chooses $y$ to minimises the loss between the posterior and the elicited information.
 
-    * Where the quantity $\phi$ is a probability, so the prior data is Binomial, the function `binomial_opt_greedy` can be used.  This is a 2D optimisation over a discrete space of counts and denominators defining $y$. 
+    * Where the quantity $\phi$ is a probability, so the prior data is Binomial, the function `binomial_opt_greedy()` can be used.  This is a 2D optimisation over a discrete space of counts and denominators defining $y$. 
 	
 	* Where $\phi$ is an expectation, so the prior data is a mean and standard error, an example script is provided that does a 2D Bayesian optimisation over this mean and standard error, using the `mlrMBO` package.
 
