@@ -8,10 +8,17 @@
 ##' @param par Prior data as vector transformed to real line:
 ##'   empirical mean and standard error of implicit normal sample
 ##'
-##' @param mixprior Required if model_fn not specified
+##' @inheritParams loss_post
+##'
+##' @param mixprior Required if \code{model_fn} not specified.  TODO DOC 
 ##'
 ##' @param model_fn
 ##' Function mapping pdata to posterior sample for estimand
+##' TODO examples
+##'
+##' @param file File to write logging output to (not done by default).
+##'
+##' @param ... Optional arguments passed to \code{model_fn}.
 ##'
 ##' @export
 normal_objective <- function(par, elicited,
@@ -89,7 +96,7 @@ normal_opt_bayes <- function(pdata_init, elicited,
     noisy = TRUE
   )
   des <- ParamHelpers::generateDesign(n = bc$ndes,
-                                      par.set = getParamSet(obj),
+                                      par.set = ParamHelpers::getParamSet(obj),
                                       fun = lhs::randomLHS)
   surr_km <- makeLearner("regr.km", predict.type = "se", covtype = "matern3_2",
                          nugget.estim = TRUE,  control = list(trace = bc$km_trace))

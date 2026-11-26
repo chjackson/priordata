@@ -24,8 +24,12 @@ dnormmix_fl <- function(x, fl){
 }
 
 
+##' 
+##' 
+##' @param fl An object returned by \code{\link{flexmix}}
+##' representing a fitted mixture model
+##'
 ##' @noRd
-##' @export
 fl_mixprior <- function(fl){
   list(probs = as.array(prior(fl)),
        means = as.array(parameters(fl)[1,]),

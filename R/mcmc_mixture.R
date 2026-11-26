@@ -9,6 +9,8 @@
 #' \code{y} and \code{n}.
 #' 
 #' @return An \code{rstan} sampling object as returned by \code{sampling()}.
+#' @noRd
+#' @keywords internal
 mcmc_mixture_binomial <- function(pdata, mixprior){
   data <- c(list(y=pdata$y, n=pdata$n, 
                  nmix = length(mixprior$probs),
@@ -28,6 +30,8 @@ mcmc_mixture_binomial <- function(pdata, mixprior){
 #' \code{ybar} and \code{se}.
 #' 
 #' @return An \code{rstan} sampling object as returned by \code{sampling()}.
+#' @noRd
+#' @keywords internal
 mcmc_mixture_normal <- function(pdata, mixprior, ...){
   data <- c(list(ybar=pdata$ybar, se=pdata$se, 
                  nmix = length(mixprior$probs),
@@ -38,7 +42,7 @@ mcmc_mixture_normal <- function(pdata, mixprior, ...){
 }
 
 mcmc_mixture_extract_estimand <- function(stanfit){
-  samdf <- as_draws_df(stanfit)
+  samdf <- posterior::as_draws_df(stanfit)
   estimand <- if ("ymean" %in% names(samdf)) "ymean" else "surv" 
   samdf[[estimand]]
 }
@@ -56,11 +60,15 @@ mcmc_mixture_extract_estimand <- function(stanfit){
 #' 
 #' 
 #'
+#' @noRd
+#' @keywords internal
 loss_mcmc_mixture_binomial <- function(pdata, mixprior, elicited){
   sample_post <- mcmc_mixture_binomial(pdata, mixprior)
   loss_post(sample_post, elicited)
 }
 
+#' @noRd
+#' @keywords internal
 loss_mcmc_mixture_normal <- function(pdata, mixprior, elicited){
   sample_post <- mcmc_mixture_normal(pdata, mixprior)
   loss_post(sample_post, elicited)
@@ -70,7 +78,7 @@ loss_mcmc_mixture_normal <- function(pdata, mixprior, elicited){
 
 loss_mcmc_mixture <- function(pdata, mixprior, elicited){
   if (pdata_is_binomial(pdata))
-    loss_mcmc_mixture_beta(pdata, mixprior, elicited)
+    loss_mcmc_mixture_binomial(pdata, mixprior, elicited)
   else if (pdata_is_normal(pdata))
     loss_mcmc_mixture_normal(pdata, mixprior, elicited)
 }

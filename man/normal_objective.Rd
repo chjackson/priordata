@@ -18,9 +18,20 @@ normal_objective(
 \item{par}{Prior data as vector transformed to real line:
 empirical mean and standard error of implicit normal sample}
 
-\item{mixprior}{Required if model_fn not specified}
+\item{elicited}{List of elicited information about a quantity, with components
 
-\item{model_fn}{Function mapping pdata to posterior sample for estimand}
+\code{quantiles} Vector of possible values for the quantity
+
+\code{probs} Vector of probabilities that the quantity is less than this quantile}
+
+\item{mixprior}{Required if \code{model_fn} not specified.  TODO DOC}
+
+\item{model_fn}{Function mapping pdata to posterior sample for estimand
+TODO examples}
+
+\item{file}{File to write logging output to (not done by default).}
+
+\item{...}{Optional arguments passed to \code{model_fn}.}
 }
 \description{
 Parameterised in \code{optim} style

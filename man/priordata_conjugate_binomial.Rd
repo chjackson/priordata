@@ -5,7 +5,19 @@
 \title{Obtain binomial prior data by conjugacy given elicited quantiles
 and a sample from the vague prior}
 \usage{
-priordata_conjugate_binomial(sample_prior, elicited)
+priordata_conjugate_binomial(sample_prior, elicited, ...)
+}
+\arguments{
+\item{sample_prior}{Vector of samples of the probability of
+interest from the vague prior}
+
+\item{elicited}{List of elicited information about a quantity, with components
+
+\code{quantiles} Vector of possible values for the quantity
+
+\code{probs} Vector of probabilities that the quantity is less than this quantile}
+
+\item{...}{Arguments passed to \code{betareg::betareg}.}
 }
 \description{
 Obtain binomial prior data by conjugacy given elicited quantiles

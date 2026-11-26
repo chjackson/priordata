@@ -12,14 +12,25 @@
 #'
 #' `probs` Vector of probabilities that the quantity is less than this quantile
 #'
+#' @param loss \code{"mad"}, \code{"mse"} or \code{"rmse"}.
+#'
 #' @return Sum of squared difference between posterior and elicited probabilities
-#' @noRd 
+#' @export
 loss_post <- function(sample_post, elicited, loss="mad"){
   cdf_sample <- ecdf(sample_post)(elicited$quantiles)
   cdf_elic <- elicited$probs
   lossfn(cdf_sample, cdf_elic, loss)
 }
 
+#' Monte Carlo standard error for loss estimate in loss_post
+#'
+#' See \code{\link{loss_post}}. Computed by bootstrap resampling.
+#'
+#' @inheritParams loss_post
+#'
+#' @param B Number of bootstrap samples.
+#'
+#' @export
 mcse_loss <- function(sample_post, elicited, loss="mad", B=1000){
   fn <- function(x) loss_post(x, elicited, loss="mad")
   mcse_boot(sample_post, fn, B=B)

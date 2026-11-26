@@ -2,12 +2,26 @@
 % Please edit documentation in R/height.R
 \name{height_model_fn}
 \alias{height_model_fn}
-\title{Function that maps prior data, and age that it refers to, to a sample
-from the posterior for mean age.  Priors pv from default_priors}
+\title{Posterior given prior data and no observed data in the
+Preece-Baines height model}
 \usage{
 height_model_fn(pdata, agei, ...)
 }
+\arguments{
+\item{pdata}{Prior data: data frame or list with components \code{age}
+\code{ybar} and \code{se}, giving empirical mean and standard error of
+height at each age.}
+
+\item{agei}{Vector of ages at which to sample the posterior
+predictive distribution of height}
+
+\item{...}{Passed to \code{rstan::sampling}.}
+}
+\value{
+A sample from the posterior.  The R-hat convergence diagnostics
+and HMC sampling diagnostics are included in an attribute \code{"diags"}.
+}
 \description{
-Function that maps prior data, and age that it refers to, to a sample
-from the posterior for mean age.  Priors pv from default_priors
+Posterior given prior data and no observed data in the
+Preece-Baines height model
 }

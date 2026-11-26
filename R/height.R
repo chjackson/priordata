@@ -1,3 +1,5 @@
+## TODO document defaults 
+
 default_priors <- c(ms0=0, ss0=0.5,
                     mds=0, sds=0.5,
                     mh1=log(100), sh1=0.7,
@@ -29,25 +31,57 @@ height_prior_sample <- function(n=1, priors=NULL, age=NULL){
   PB1(age, h0, h1, s0, s1, gamma)
 }
 
+#' Preece-Baines nonlinear growth model for human height
+#'
+#' @param age Vector of ages 
+#'
+#' @param h0 `h0` parameter, height at age \code{gamma}.
+#'
+#' @param h1 `h1` parameter, asymptotic fully-grown height. 
+#'
+#' @param s0 `s0` rate parameter (no simple interpretation).
+#'
+#' @param s1 `s1` rate parameter (no simple interpretation). 
+#'
+#' @param gamma "pivotal" age (no simple interpretation, but generally
+#'   close to age of fastest growth).
+#'
+#' @return Expected height at each age (vector), defined as
+#'
+#' \deqn{
+#' h1 - 2*(h1 - h0) / (exp(s0*(age - gamma)) + exp(s1*(age - gamma)))
+#' }
+#'
 #' @export
 PB1 <- function(age, h0, h1, s0, s1, gamma){
   h1 - 2*(h1 - h0) / (exp(s0*(age - gamma)) + exp(s1*(age - gamma)))
 }
 
-#' @param obsdata list or data frame with components age and height
-#' @noRd
+#' Construct data for Stan implementation of Preece-Baines height model
+#'
+#' @param obsdata Observed data: list or data frame with components
+#'   age and height
+#'
+#' @param priors List of prior parameters (TODO DOC)
+#'
+#' @param pdata Prior data: data frame or list with components `age`
+#'   `ybar` and `se`, giving empirical mean and standard error of
+#'   height at each age.
+#'
+#' @param age_pred Ages at which to produce predictions.
+#'
+#' @param pred Produce predictions (\code{TRUE} or \code{FALSE}).
+#'
 #' @export
 height_standat <- function(obsdata,
                            priors=NULL,
-                           elicdata=NULL,
+                           pdata=NULL,
                            age_pred = seq(0, 25, by=0.5),
                            pred = TRUE
                            ){
   if (is.null(obsdata)) {
     standat <- no_data
   } else {
-#  standat$age <- (standat$age - mean(standat$age)) / sd(standat$age)
-#  standat$height <- (standat$height - mean(standat$height)) / sd(standat$height)
     standat <- as.list(obsdata)
     standat$min_gamma <- min(standat$age)
     standat$max_gamma <- max(standat$age)
@@ -62,28 +96,40 @@ height_standat <- function(obsdata,
   standat$n_pred <- length(age_pred)
   standat$age_pred <- as.array(age_pred)
 
-  if (is.null(elicdata))
-    elicdata_use <- no_elic
+  if (is.null(pdata))
+    pdata_use <- no_elic
   else {
-    elicdata_use <- list(
-      age_elic = as.array(elicdata$age),
-      ybar_elic = as.array(elicdata$ybar),
-      se_elic = as.array(elicdata$se),
-      n_elic = length(elicdata$age),
+    pdata_use <- list(
+      age_elic = as.array(pdata$age),
+      ybar_elic = as.array(pdata$ybar),
+      se_elic = as.array(pdata$se),
+      n_elic = length(pdata$age),
       pred = as.numeric(pred)
     )
   }
-  standat <- c(standat, elicdata_use)
+  standat <- c(standat, pdata_use)
 
   standat
 }
 
 
-#' Function that maps prior data, and age that it refers to, to a sample
-#' from the posterior for mean age.  Priors pv from default_priors
+#' Posterior given prior data and no observed data in the
+#' Preece-Baines height model
+#'
+#' @inheritParams height_standat
+#'
+#' @param agei Vector of ages at which to sample the posterior
+#'   predictive distribution of height
+#'
+#' @param ... Passed to \code{rstan::sampling}.
+#'
+#' @return A sample from the posterior.  The R-hat convergence diagnostics
+#' and HMC sampling diagnostics are included in an attribute \code{"diags"}.
+#' 
+#' @export
 height_model_fn <- function(pdata, agei, ...){
   pdata$age <- agei
-  standat_y <- height_standat(obsdata=NULL, elicdata=pdata, age_pred = agei)
+  standat_y <- height_standat(obsdata=NULL, pdata=pdata, age_pred = agei)
   stanfit <- sampling(stanmodels$height, data=standat_y, ...)
 
   sample_post <- posterior::extract_variable(stanfit, "height_pred[1]")

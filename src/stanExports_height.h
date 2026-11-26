@@ -29,52 +29,52 @@ using namespace stan::math;
 stan::math::profile_map profiles__;
 static constexpr std::array<const char*, 80> locations_array__ =
   {" (found before start of program)",
-  " (in 'string', line 25, column 2 to column 14)",
   " (in 'string', line 26, column 2 to column 14)",
   " (in 'string', line 27, column 2 to column 14)",
-  " (in 'string', line 28, column 2 to column 28)",
-  " (in 'string', line 29, column 2 to column 34)",
-  " (in 'string', line 30, column 2 to column 21)",
-  " (in 'string', line 31, column 2 to column 23)",
-  " (in 'string', line 34, column 2 to column 34)",
+  " (in 'string', line 28, column 2 to column 14)",
+  " (in 'string', line 29, column 2 to column 28)",
+  " (in 'string', line 30, column 2 to column 34)",
+  " (in 'string', line 31, column 2 to column 21)",
+  " (in 'string', line 32, column 2 to column 23)",
   " (in 'string', line 35, column 2 to column 34)",
-  " (in 'string', line 36, column 2 to column 19)",
-  " (in 'string', line 37, column 2 to column 34)",
-  " (in 'string', line 38, column 2 to column 20)",
-  " (in 'string', line 39, column 2 to column 58)",
-  " (in 'string', line 40, column 2 to column 48)",
-  " (in 'string', line 66, column 2 to column 29)",
-  " (in 'string', line 67, column 2 to column 27)",
-  " (in 'string', line 69, column 4 to column 53)",
-  " (in 'string', line 71, column 6 to column 59)",
-  " (in 'string', line 70, column 23 to line 72, column 5)",
-  " (in 'string', line 70, column 4 to line 72, column 5)",
-  " (in 'string', line 68, column 17 to line 73, column 3)",
-  " (in 'string', line 68, column 2 to line 73, column 3)",
-  " (in 'string', line 43, column 9 to column 10)",
-  " (in 'string', line 43, column 2 to column 24)",
-  " (in 'string', line 44, column 9 to column 15)",
-  " (in 'string', line 44, column 2 to column 27)",
-  " (in 'string', line 45, column 2 to column 24)",
-  " (in 'string', line 46, column 2 to column 25)",
-  " (in 'string', line 47, column 2 to column 24)",
+  " (in 'string', line 36, column 2 to column 34)",
+  " (in 'string', line 37, column 2 to column 19)",
+  " (in 'string', line 38, column 2 to column 34)",
+  " (in 'string', line 39, column 2 to column 20)",
+  " (in 'string', line 40, column 2 to column 58)",
+  " (in 'string', line 41, column 2 to column 48)",
+  " (in 'string', line 67, column 2 to column 29)",
+  " (in 'string', line 68, column 2 to column 27)",
+  " (in 'string', line 70, column 4 to column 53)",
+  " (in 'string', line 72, column 6 to column 59)",
+  " (in 'string', line 71, column 23 to line 73, column 5)",
+  " (in 'string', line 71, column 4 to line 73, column 5)",
+  " (in 'string', line 69, column 17 to line 74, column 3)",
+  " (in 'string', line 69, column 2 to line 74, column 3)",
+  " (in 'string', line 44, column 9 to column 10)",
+  " (in 'string', line 44, column 2 to column 24)",
+  " (in 'string', line 45, column 9 to column 15)",
+  " (in 'string', line 45, column 2 to column 27)",
+  " (in 'string', line 46, column 2 to column 24)",
+  " (in 'string', line 47, column 2 to column 25)",
   " (in 'string', line 48, column 2 to column 24)",
-  " (in 'string', line 49, column 2 to column 28)",
-  " (in 'string', line 50, column 2 to column 31)",
-  " (in 'string', line 52, column 4 to column 50)",
-  " (in 'string', line 53, column 4 to column 44)",
-  " (in 'string', line 51, column 12 to line 54, column 3)",
-  " (in 'string', line 51, column 2 to line 54, column 3)",
-  " (in 'string', line 56, column 4 to column 53)",
-  " (in 'string', line 60, column 6 to column 43)",
-  " (in 'string', line 61, column 6 to column 41)",
-  " (in 'string', line 59, column 23 to line 62, column 5)",
-  " (in 'string', line 59, column 11 to line 62, column 5)",
-  " (in 'string', line 58, column 6 to column 45)",
-  " (in 'string', line 57, column 16 to line 59, column 5)",
-  " (in 'string', line 57, column 4 to line 62, column 5)",
-  " (in 'string', line 55, column 17 to line 63, column 3)",
-  " (in 'string', line 55, column 2 to line 63, column 3)",
+  " (in 'string', line 49, column 2 to column 24)",
+  " (in 'string', line 50, column 2 to column 28)",
+  " (in 'string', line 51, column 2 to column 31)",
+  " (in 'string', line 53, column 4 to column 50)",
+  " (in 'string', line 54, column 4 to column 44)",
+  " (in 'string', line 52, column 12 to line 55, column 3)",
+  " (in 'string', line 52, column 2 to line 55, column 3)",
+  " (in 'string', line 57, column 4 to column 53)",
+  " (in 'string', line 61, column 6 to column 43)",
+  " (in 'string', line 62, column 6 to column 41)",
+  " (in 'string', line 60, column 23 to line 63, column 5)",
+  " (in 'string', line 60, column 11 to line 63, column 5)",
+  " (in 'string', line 59, column 6 to column 45)",
+  " (in 'string', line 58, column 16 to line 60, column 5)",
+  " (in 'string', line 58, column 4 to line 63, column 5)",
+  " (in 'string', line 56, column 17 to line 64, column 3)",
+  " (in 'string', line 56, column 2 to line 64, column 3)",
   " (in 'string', line 8, column 2 to column 17)",
   " (in 'string', line 9, column 9 to column 10)",
   " (in 'string', line 9, column 2 to column 19)",
@@ -92,20 +92,20 @@ static constexpr std::array<const char*, 80> locations_array__ =
   " (in 'string', line 17, column 9 to column 15)",
   " (in 'string', line 17, column 2 to column 26)",
   " (in 'string', line 18, column 2 to column 11)",
-  " (in 'string', line 18, column 12 to column 21)",
-  " (in 'string', line 18, column 22 to column 31)",
-  " (in 'string', line 18, column 32 to column 41)",
+  " (in 'string', line 18, column 12 to column 30)",
   " (in 'string', line 19, column 2 to column 11)",
-  " (in 'string', line 19, column 12 to column 21)",
-  " (in 'string', line 20, column 2 to column 12)",
-  " (in 'string', line 20, column 13 to column 23)",
-  " (in 'string', line 21, column 2 to column 16)",
-  " (in 'string', line 21, column 17 to column 31)",
-  " (in 'string', line 22, column 2 to column 11)",
-  " (in 'string', line 22, column 12 to column 21)",
-  " (in 'string', line 31, column 9 to column 15)",
-  " (in 'string', line 66, column 9 to column 15)",
+  " (in 'string', line 19, column 12 to column 30)",
+  " (in 'string', line 20, column 2 to column 11)",
+  " (in 'string', line 20, column 12 to column 30)",
+  " (in 'string', line 21, column 2 to column 21)",
+  " (in 'string', line 21, column 22 to column 41)",
+  " (in 'string', line 22, column 2 to column 25)",
+  " (in 'string', line 22, column 26 to column 49)",
+  " (in 'string', line 23, column 2 to column 11)",
+  " (in 'string', line 23, column 12 to column 30)",
+  " (in 'string', line 32, column 9 to column 15)",
   " (in 'string', line 67, column 9 to column 15)",
+  " (in 'string', line 68, column 9 to column 15)",
   " (in 'string', line 4, column 4 to column 82)",
   " (in 'string', line 3, column 72 to line 5, column 3)"};
 template <typename T0__, typename T1__, typename T2__, typename T3__,
@@ -404,6 +404,8 @@ public:
       ss0 = std::numeric_limits<double>::quiet_NaN();
       current_statement__ = 64;
       ss0 = context__.vals_r("ss0")[(1 - 1)];
+      current_statement__ = 64;
+      stan::math::check_greater_or_equal(function__, "ss0", ss0, 0);
       current_statement__ = 65;
       context__.validate_dims("data initialization", "mds", "double",
         std::vector<size_t>{});
@@ -416,6 +418,8 @@ public:
       sds = std::numeric_limits<double>::quiet_NaN();
       current_statement__ = 66;
       sds = context__.vals_r("sds")[(1 - 1)];
+      current_statement__ = 66;
+      stan::math::check_greater_or_equal(function__, "sds", sds, 0);
       current_statement__ = 67;
       context__.validate_dims("data initialization", "mh1", "double",
         std::vector<size_t>{});
@@ -428,30 +432,40 @@ public:
       sh1 = std::numeric_limits<double>::quiet_NaN();
       current_statement__ = 68;
       sh1 = context__.vals_r("sh1")[(1 - 1)];
+      current_statement__ = 68;
+      stan::math::check_greater_or_equal(function__, "sh1", sh1, 0);
       current_statement__ = 69;
       context__.validate_dims("data initialization", "ph0a", "double",
         std::vector<size_t>{});
       ph0a = std::numeric_limits<double>::quiet_NaN();
       current_statement__ = 69;
       ph0a = context__.vals_r("ph0a")[(1 - 1)];
+      current_statement__ = 69;
+      stan::math::check_greater_or_equal(function__, "ph0a", ph0a, 0);
       current_statement__ = 70;
       context__.validate_dims("data initialization", "ph0b", "double",
         std::vector<size_t>{});
       ph0b = std::numeric_limits<double>::quiet_NaN();
       current_statement__ = 70;
       ph0b = context__.vals_r("ph0b")[(1 - 1)];
+      current_statement__ = 70;
+      stan::math::check_greater_or_equal(function__, "ph0b", ph0b, 0);
       current_statement__ = 71;
       context__.validate_dims("data initialization", "mingamma", "double",
         std::vector<size_t>{});
       mingamma = std::numeric_limits<double>::quiet_NaN();
       current_statement__ = 71;
       mingamma = context__.vals_r("mingamma")[(1 - 1)];
+      current_statement__ = 71;
+      stan::math::check_greater_or_equal(function__, "mingamma", mingamma, 0);
       current_statement__ = 72;
       context__.validate_dims("data initialization", "maxgamma", "double",
         std::vector<size_t>{});
       maxgamma = std::numeric_limits<double>::quiet_NaN();
       current_statement__ = 72;
       maxgamma = context__.vals_r("maxgamma")[(1 - 1)];
+      current_statement__ = 72;
+      stan::math::check_greater_or_equal(function__, "maxgamma", maxgamma, 0);
       current_statement__ = 73;
       context__.validate_dims("data initialization", "msd", "double",
         std::vector<size_t>{});
@@ -464,6 +478,8 @@ public:
       ssd = std::numeric_limits<double>::quiet_NaN();
       current_statement__ = 74;
       ssd = context__.vals_r("ssd")[(1 - 1)];
+      current_statement__ = 74;
+      stan::math::check_greater_or_equal(function__, "ssd", ssd, 0);
       current_statement__ = 75;
       stan::math::validate_non_negative_index("alpha", "n_elic", n_elic);
       current_statement__ = 76;

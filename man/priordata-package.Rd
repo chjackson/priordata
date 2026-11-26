@@ -6,12 +6,26 @@
 \alias{priordata}
 \title{The 'priordata' package.}
 \description{
-A DESCRIPTION OF THE PACKAGE
+Tools for making and using prior data in Bayesian models
 }
 \references{
 Stan Development Team (NA). RStan: the R interface to Stan. R package version 2.32.7. https://mc-stan.org
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/chjackson/priordata}
+  \item \url{https://chjackson.github.io/priordata/}
+  \item Report bugs at \url{https://github.com/chjackson/priordata/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Christopher Jackson \email{chris.jackson@mrc-bsu.cam.ac.uk}
+
+Authors:
+\itemize{
+  \item Christopher Jackson \email{chris.jackson@mrc-bsu.cam.ac.uk}
+}
 
 }

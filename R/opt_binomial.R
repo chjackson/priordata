@@ -8,7 +8,7 @@
 ##' points used in one iteration of the greedy search.  The loss is
 ##' computed for all points inside this neighbourhood. 
 ##'
-##' @inheritParams ???
+##' @inheritParams pdata_to_sam_binomial
 ##' 
 ##' @return list with components
 ##'
@@ -22,15 +22,11 @@
 ##'
 ##' `opt` (for convenience) data frame with one row, the row of `loss` with
 ##' the minimum loss
-##'
-##' TODO switch between mixprior and true
-##' consistent interface between binomial and normal 
 ##' 
 ##'
 ##' @md
-##' @noRd 
-binomial_opt_greedy <- function(pdata_init, model_fn, mixprior, elicited, w=5,
-                                loss=TRUE, sam=TRUE, ecdf=TRUE){
+##' @export
+binomial_opt_greedy <- function(pdata_init, model_fn, mixprior, elicited, w=5){
   minloss_new <- minloss_old <- Inf 
   pdata_curr <- pdata_init 
   losses_done <- data.frame(y=numeric(), n=numeric(), loss=numeric())
@@ -91,20 +87,31 @@ neighbourhood <- function(pdata, w){
 #' Calculate loss for a range of proposed binomial data y, n 
 #' 
 #' @param pdata data frame with one row for each proposed prior dataset
+#' TODO MORE ?? INITIAL VALUE?? 
 #'
 #' @param model_fn Function with one argument, a 1-row data frame or
 #'   list with components y and n, and returning a sample from the
 #'   posterior given just this dataset and no other data.  This sample
 #'   is to be equated with the elicited information.
 #'
-#' @param mixprior TODO document normal mixture prior specification, to be used
-#' if we don't have access to the model. Either model_fn or mixprior should
-#' be supplied. 
+#' @param mixprior Specification of a mixture of normal distributions
+#'   used to approximate the "vague" prior for the parameter of
+#'   interest, that is the prior that excludes the "expert"
+#'   information.  A list or data frame with components \code{means},
+#'   \code{sds} and \code{probs}, each a vector giving the normal
+#'   means, SDs and mixture weights for each mixture component.
 #'
-#' @param elicited TODO
-#' 
+#'   Used if and only if \code{model_fn} is not specified. 
+#'
+#' @inheritParams loss_post
+#'
+#' @param ecdf_x Vector of probabilities at which to evaluate the CDF.
+#' By default, \code{ppoints(100)}.
+#'
 #' @return tidy data frame with the loss for each proposed dataset given
-#' the supplied elicited data
+#' the supplied elicited data.
+#'
+#' @export
 pdata_to_sam_binomial <- function(pdata, model_fn=NULL, mixprior=NULL,
                                   elicited, ecdf_x=NULL, loss="mad"){
   nyn <- nrow(pdata)

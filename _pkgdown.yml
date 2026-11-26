@@ -1,10 +1,21 @@
-url: ~
+url: https://chjackson.github.io/priordata/
 template:
   bootstrap: 5
 reference:
-- title: Functions to do ... 
+- title: Computing prior data
 - contents:
- - FN NAME 
-- title: Functions to do ... 
+  - priordata_conjugate_binomial
+  - priordata_conjugate_normal
+  - mle_fit_beta
+  - mle_fit_normal
+  - binomial_opt_greedy
+  - pdata_to_sam_binomial
+  - normal_objective
+- title: Human height model
 - contents:
- - FN NAME 
+  - PB1
+  - height_standat
+  - height_model_fn
+- title: Package overview
+- contents:
+  - priordata-package
