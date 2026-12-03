@@ -16,6 +16,11 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/example_binary.html">Examples of prior data: binary outcomes</a></li>
+    <li><a class="dropdown-item" href="../articles/example_normal.html">Examples of prior data: normal outcomes</a></li>
+  </ul></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/chjackson/priordata/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -42,28 +47,42 @@
 
       <dl><dt>
 
+          <code><a href="priordata_opt_binomial.html">priordata_opt_binomial()</a></code>
+
+        </dt>
+        <dd>Find optimal prior data for a binomial probability by numerical search</dd>
+
+        <dt>
+
+          <code><a href="priordata_opt_normal.html">priordata_opt_normal()</a></code>
+
+        </dt>
+        <dd>Find optimal prior data for the expectation of a continuous outcome</dd>
+
+        <dt>
+
           <code><a href="priordata_conjugate_binomial.html">priordata_conjugate_binomial()</a></code>
 
         </dt>
-        <dd>Obtain binomial prior data by conjugacy given elicited quantiles and a sample from the vague prior</dd>
+        <dd>Obtain binomial prior data by conjugacy given elicited quantiles and a sample from the vague prior.</dd>
 
         <dt>
 
           <code><a href="priordata_conjugate_normal.html">priordata_conjugate_normal()</a></code>
 
         </dt>
-        <dd>Obtain normal prior data by conjugacy given elicited quantiles and a sample from the vague prior</dd>
+        <dd>Obtain normal prior data by conjugacy given elicited quantiles and a sample from the vague prior.</dd>
 
         <dt>
 
-          <code><a href="mle_fit_beta.html">mle_fit_beta()</a></code>
+          <code><a href="sample_fit_beta.html">sample_fit_beta()</a></code>
 
         </dt>
         <dd>Fit a Beta distribution to a Monte Carlo sample</dd>
 
         <dt>
 
-          <code><a href="mle_fit_normal.html">mle_fit_normal()</a></code>
+          <code><a href="sample_fit_normal.html">sample_fit_normal()</a></code>
 
         </dt>
         <dd>Fit a Normal distribution to a Monte Carlo sample</dd>
@@ -74,34 +93,50 @@
 
         </dt>
         <dd>Greedy optimisation procedure to find optimal binomially-distributed prior data representing elicited judgements about a probability</dd>
+      </dl></div><div class="section level2">
+      <h2 id="checking-prior-data">Checking prior data<a class="anchor" aria-label="anchor" href="#checking-prior-data"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="post_cdf_binomial.html">post_cdf_binomial()</a></code>
+
+        </dt>
+        <dd>Posterior CDF of a binomial probability given vague prior and prior data alone</dd>
 
         <dt>
 
-          <code><a href="pdata_to_sam_binomial.html">pdata_to_sam_binomial()</a></code>
+          <code><a href="post_cdf_normal.html">post_cdf_normal()</a></code>
 
         </dt>
-        <dd>Calculate loss for a range of proposed binomial data y, n</dd>
+        <dd>Posterior CDF of a normal mean given vague prior and prior data alone</dd>
 
         <dt>
 
-          <code><a href="normal_objective.html">normal_objective()</a></code>
+          <code><a href="loss_cdf_binomial.html">loss_cdf_binomial()</a></code>
 
         </dt>
-        <dd>Objective function for searching for optimal prior data that minimises loss between posterior and elicited information</dd>
+        <dd>Loss for binomial prior data, estimated by importance sampling</dd>
 
         <dt>
 
-          <code><a href="loss_post.html">loss_post()</a></code>
+          <code><a href="loss_cdf_normal.html">loss_cdf_normal()</a></code>
 
         </dt>
-        <dd>Loss representing disagreement between elicited information about an arbitrary quantity and a sample from a posterior resulting from a "prior data" representation.</dd>
+        <dd>Loss for normal prior data, estimated by importance sampling</dd>
 
         <dt>
 
-          <code><a href="mcse_loss.html">mcse_loss()</a></code>
+          <code><a href="lossfn.html">lossfn()</a></code>
 
         </dt>
-        <dd>Monte Carlo standard error for loss estimate in loss_post</dd>
+        <dd>Loss used to compare elicited information about quantity of interest with the proposed equivalent under the prior data model</dd>
       </dl></div><div class="section level2">
       <h2 id="human-height-model">Human height model<a class="anchor" aria-label="anchor" href="#human-height-model"></a></h2>
 
@@ -121,17 +156,10 @@
 
         <dt>
 
-          <code><a href="height_standat.html">height_standat()</a></code>
+          <code><a href="height_prior_sample.html">height_prior_sample()</a></code>
 
         </dt>
-        <dd>Construct data for Stan implementation of Preece-Baines height model</dd>
-
-        <dt>
-
-          <code><a href="height_model_fn.html">height_model_fn()</a></code>
-
-        </dt>
-        <dd>Posterior given prior data and no observed data in the Preece-Baines height model</dd>
+        <dd>Draw a sample from the prior for mean height in the Preece-Baines nonlinear growth model</dd>
       </dl></div><div class="section level2">
       <h2 id="package-overview">Package overview<a class="anchor" aria-label="anchor" href="#package-overview"></a></h2>
 

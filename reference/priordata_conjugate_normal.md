@@ -1,7 +1,11 @@
-# Obtain normal prior data by conjugacy given elicited quantiles and a sample from the vague prior
+# Obtain normal prior data by conjugacy given elicited quantiles and a sample from the vague prior.
 
-Obtain normal prior data by conjugacy given elicited quantiles and a
-sample from the vague prior
+The normal is fitted to the vague prior sample by setting the mean to
+the median, and setting the SD to the difference between the 2.5% and
+97.5% quantiles divided by `qnorm(0.975)`.
+
+The normal is fitted to the elicited quantiles by least squares on the
+CDF scale (as in `fitdist` from the `SHELF` package).
 
 ## Usage
 
@@ -13,13 +17,14 @@ priordata_conjugate_normal(sample_prior, elicited)
 
 - sample_prior:
 
-  Vector of samples of the probability of interest from the vague prior
+  Vector of samples of the quantity of interest from the vague prior.
 
 - elicited:
 
-  List of elicited information about a quantity, with components
+  Data frame with columns `quantiles` and `probs`, giving points on the
+  elicited CDF.
 
-  `quantiles` Vector of possible values for the quantity
+## Value
 
-  `probs` Vector of probabilities that the quantity is less than this
-  quantile
+A data frame with components `ybar` and `se`, the empirical mean and
+standard error comprising the prior data.
