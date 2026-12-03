@@ -12,7 +12,9 @@ priordata_conjugate_normal(sample_prior, elicited)
 from the vague prior.}
 
 \item{elicited}{Data frame with columns \code{quantiles} and \code{probs},
-giving points on the elicited CDF.}
+giving points on the elicited CDF.  The quantiles must include at
+least one credible limit below 0.4 (40\%) and at least one above
+0.6 (60\%).}
 }
 \value{
 A data frame with components \code{ybar} and \code{se}, the empirical mean and standard error comprising the prior data.

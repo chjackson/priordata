@@ -17,7 +17,7 @@ loss_cdf_normal(
 \arguments{
 \item{pdata}{Prior data, defined by an empirical mean and its
 standard error: a list or data frame with components \code{ybar} and
-\code{se}, as returned by \code{\link[=priordata_conjugate_normal]{priordata_conjugate_normal()}}.}
+\code{se}.}
 
 \item{sample_prior}{Either a vector of samples of the quantity of
 interest from the vague prior, or a function with no arguments
@@ -26,9 +26,11 @@ it is called.  If a function, it is called once for the estimate,
 and once for each bootstrap replicate if \code{mcse = "boot"}.}
 
 \item{elicited}{Data frame with columns \code{quantiles} and \code{probs},
-giving points on the elicited CDF.}
+giving points on the elicited CDF.  The quantiles must include at
+least one credible limit below 0.4 (40\%) and at least one above
+0.6 (60\%).}
 
-\item{loss}{\code{"mad"}, \code{"mse"} or \code{"rmse"}.}
+\item{loss}{\code{"mad"} for mean absolute deviation, \code{"mse"} for mean squared error or \code{"rmse"} for root mean squared error.}
 
 \item{mcse}{Method for the Monte Carlo standard error of the loss:
 
@@ -44,7 +46,8 @@ Slower, but accounts for the nonlinearity of the loss.
 
 \item{B}{Number of bootstrap replicates, if \code{mcse = "boot"}.}
 
-\item{diag}{Return importance sampling diagnostics, in particular Pareto k-hat.}
+\item{diag}{If \code{TRUE}, then importance sampling diagnostics, as returned
+by \code{\link[loo:psis]{loo::psis()}}, are included in the \code{"psis"} attribute of the result.}
 }
 \value{
 As \code{\link[=loss_cdf_binomial]{loss_cdf_binomial()}}.

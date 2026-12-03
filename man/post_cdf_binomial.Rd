@@ -20,7 +20,9 @@ that returns a new, independent vector of such samples each time
 it is called.  If a function, it is called once for the estimate,
 and once for each bootstrap replicate if \code{mcse = "boot"}.}
 
-\item{pdata}{Prior data (y and n)}
+\item{pdata}{Prior data, as a list or data frame with components
+\code{y} and \code{n}, giving an outcome count and denominator
+respectively.}
 
 \item{q}{Vector of points at which to evaluate the posterior CDF.}
 
@@ -40,7 +42,8 @@ deviation of independent repeats of the estimate.
 
 \item{B}{Number of bootstrap replicates, if \code{mcse = "boot"}.}
 
-\item{diag}{Return importance sampling diagnostics, in particular Pareto k-hat.}
+\item{diag}{If \code{TRUE}, then importance sampling diagnostics, as returned
+by \code{\link[loo:psis]{loo::psis()}}, are included in the \code{"psis"} attribute of the result.}
 }
 \value{
 Vector of the same length as \code{q}, giving the posterior CDF

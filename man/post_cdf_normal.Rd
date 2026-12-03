@@ -22,7 +22,7 @@ and once for each bootstrap replicate if \code{mcse = "boot"}.}
 
 \item{pdata}{Prior data, defined by an empirical mean and its
 standard error: a list or data frame with components \code{ybar} and
-\code{se}, as returned by \code{\link[=priordata_conjugate_normal]{priordata_conjugate_normal()}}.}
+\code{se}.}
 
 \item{q}{Vector of points at which to evaluate the posterior CDF.}
 
@@ -42,7 +42,8 @@ deviation of independent repeats of the estimate.
 
 \item{B}{Number of bootstrap replicates, if \code{mcse = "boot"}.}
 
-\item{diag}{Return importance sampling diagnostics, in particular Pareto k-hat.}
+\item{diag}{If \code{TRUE}, then importance sampling diagnostics, as returned
+by \code{\link[loo:psis]{loo::psis()}}, are included in the \code{"psis"} attribute of the result.}
 }
 \value{
 As \code{\link[=post_cdf_binomial]{post_cdf_binomial()}}.

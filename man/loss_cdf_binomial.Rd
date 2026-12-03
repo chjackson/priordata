@@ -15,7 +15,9 @@ loss_cdf_binomial(
 )
 }
 \arguments{
-\item{pdata}{Prior data (y and n)}
+\item{pdata}{Prior data, as a list or data frame with components
+\code{y} and \code{n}, giving an outcome count and denominator
+respectively.}
 
 \item{sample_prior}{Either a vector of samples of the quantity of
 interest from the vague prior, or a function with no arguments
@@ -24,9 +26,11 @@ it is called.  If a function, it is called once for the estimate,
 and once for each bootstrap replicate if \code{mcse = "boot"}.}
 
 \item{elicited}{Data frame with columns \code{quantiles} and \code{probs},
-giving points on the elicited CDF.}
+giving points on the elicited CDF.  The quantiles must include at
+least one credible limit below 0.4 (40\%) and at least one above
+0.6 (60\%).}
 
-\item{loss}{\code{"mad"}, \code{"mse"} or \code{"rmse"}.}
+\item{loss}{\code{"mad"} for mean absolute deviation, \code{"mse"} for mean squared error or \code{"rmse"} for root mean squared error.}
 
 \item{mcse}{Method for the Monte Carlo standard error of the loss:
 
@@ -42,7 +46,8 @@ Slower, but accounts for the nonlinearity of the loss.
 
 \item{B}{Number of bootstrap replicates, if \code{mcse = "boot"}.}
 
-\item{diag}{Return importance sampling diagnostics, in particular Pareto k-hat.}
+\item{diag}{If \code{TRUE}, then importance sampling diagnostics, as returned
+by \code{\link[loo:psis]{loo::psis()}}, are included in the \code{"psis"} attribute of the result.}
 }
 \value{
 The loss, with attribute \code{"mcse"} (unless \code{mcse = "none"}).
@@ -55,6 +60,6 @@ matters when it is comparable to the loss.
 \description{
 Compares the posterior CDF from combining the vague prior with the
 prior data, estimated by \code{\link[=post_cdf_binomial]{post_cdf_binomial()}}, with the elicited
-CDF at the elicited quantiles, and gives the Monte Carlo standard
-error of the loss.
+CDF at the elicited quantiles, and returns the loss with its Monte
+Carlo standard error.
 }

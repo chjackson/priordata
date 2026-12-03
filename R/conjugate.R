@@ -50,8 +50,6 @@ sample_fit_beta <- function(sample_prior, probs = seq(0.01, 0.99, by = 0.01)){
 #' the `SHELF` package).  See \code{\link{sample_fit_beta}} for the fit
 #' to the sample.
 #'
-#' The elicited information must include at least one credible limit
-#' below 0.4 (40%) and at least one above 0.6 (60%). 
 #'
 #' @inheritParams priordata_params
 #'
@@ -79,8 +77,14 @@ priordata_conjugate_binomial <- function(sample_prior, elicited=NULL, beta_elic=
 
 ##' Fit a Normal distribution to a Monte Carlo sample
 ##'
+##' @description
 ##' Used by \code{\link{priordata_conjugate_normal}} to determine
 ##' prior data for an expectation, using a conjugate approximation.
+##'
+##' @details The Normal is fitted to the sample here by taking the
+##'   mean as the median sample, and the SD as the difference between
+##'   the 0.975 and 0.025 quantile, divided by about 4 (the
+##'   difference between the corresponding normal quantiles).
 ##'
 ##' @inheritParams priordata_params
 ##'

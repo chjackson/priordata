@@ -34,7 +34,8 @@
 #'
 #' @param B Number of bootstrap replicates, if `mcse = "boot"`.
 #'
-#' @param diag Return importance sampling diagnostics, in particular Pareto k-hat.
+#' @param diag If `TRUE`, then importance sampling diagnostics, as returned
+#' by [loo::psis()], are included in the `"psis"` attribute of the result.
 #'
 #' @return Vector of the same length as `q`, giving the posterior CDF
 #'   at each point.  Unless `mcse = "none"`, the attribute `"mcse"`

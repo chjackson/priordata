@@ -3,8 +3,8 @@
 #'
 #' Compares the posterior CDF from combining the vague prior with the
 #' prior data, estimated by [post_cdf_binomial()], with the elicited
-#' CDF at the elicited quantiles, and gives the Monte Carlo standard
-#' error of the loss.
+#' CDF at the elicited quantiles, and returns the loss with its Monte
+#' Carlo standard error.
 #'
 #' @inheritParams post_cdf_binomial
 #' @inheritParams priordata_params
@@ -113,7 +113,7 @@ loss_is <- function(sample_prior, loglik, elicited, loss, mcse, B,
 #'
 #' @param true true quantity, typically the elicited CDF at those points
 #'
-#' @param loss \code{"mad"}, \code{"mse"} or \code{"rmse"}.
+#' @inheritParams priordata_params
 #' 
 #' @export
 lossfn <- function(proposed, true, loss="mad"){

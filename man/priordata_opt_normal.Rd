@@ -17,18 +17,28 @@ priordata_opt_normal(
 from the vague prior.}
 
 \item{elicited}{Data frame with columns \code{quantiles} and \code{probs},
-giving points on the elicited CDF.}
+giving points on the elicited CDF.  The quantiles must include at
+least one credible limit below 0.4 (40\%) and at least one above
+0.6 (60\%).}
 
-\item{loss}{\code{"mad"}, \code{"mse"} or \code{"rmse"}.}
+\item{loss}{\code{"mad"} for mean absolute deviation, \code{"mse"} for mean squared error or \code{"rmse"} for root mean squared error.}
+
+\item{optim_control}{List of control options passed as the \code{control}
+argument to \code{\link[=optim]{optim()}}.}
+
+\item{...}{Further arguments passed to \code{\link[=optim]{optim()}}.}
 }
 \value{
 A data frame with one row, giving the optimal prior data.
 }
 \description{
-Starts at the conjugate solution and searches for an
-improvement using the Nelder-Mead method.  To save and explore
-the optimisation process, call \code{normal_opt()} directly.
-
-Uses the importance sampling posterior based on the vague prior
-and binomial likelihood for a single outcome
+Starts at the conjugate approximation to the prior data
+(\code{\link{priordata_conjugate_normal}}) and searches for an
+improvement using the Nelder-Mead method.
+}
+\details{
+The loss is defined by comparing the elicited CDF values
+with the posterior CDF values at the same quantiles.  The posterior
+is the one produced by combining the prior data with the vague
+prior.  Posterior CDF values are estimated by importance sampling.
 }

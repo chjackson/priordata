@@ -12,9 +12,12 @@ priordata_conjugate_binomial(sample_prior, elicited = NULL, beta_elic = NULL)
 from the vague prior.}
 
 \item{elicited}{Data frame with columns \code{quantiles} and \code{probs},
-giving points on the elicited CDF.}
+giving points on the elicited CDF.  The quantiles must include at
+least one credible limit below 0.4 (40\%) and at least one above
+0.6 (60\%).}
 
-\item{beta_elic}{TODOC}
+\item{beta_elic}{List with components \code{a} and \code{b} giving parameters
+of an elicited Beta prior.}
 }
 \value{
 A data frame with the deduced prior data (as \code{y},\code{n}), and the
@@ -25,7 +28,4 @@ Beta distributions are fitted to both the sample and the elicited
 quantiles by least squares on the CDF scale (as in \code{fitdist} from
 the \code{SHELF} package).  See \code{\link{sample_fit_beta}} for the fit
 to the sample.
-
-The elicited information must include at least one credible limit
-below 0.4 (40\%) and at least one above 0.6 (60\%).
 }

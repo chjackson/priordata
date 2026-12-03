@@ -23,9 +23,8 @@ close to age of fastest growth).}
 \value{
 Expected height at each age (vector), defined as
 
-\deqn{
-h1 - 2*(h1 - h0) / (exp(s0*(age - gamma)) + exp(s1*(age - gamma)))
-}
+\deqn{h(t) = h_1 - \frac{2(h_1 - h_0)}{\exp\{s_0(t - \gamma)\} + \exp\{s_1(t - \gamma)\}}}{
+  h(t) = h1 - 2(h1 - h0) / (exp(s0 (t - gamma)) + exp(s1 (t - gamma)))}
 }
 \description{
 Preece-Baines nonlinear growth model for human height

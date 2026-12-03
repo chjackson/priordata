@@ -17,3 +17,9 @@ A data frame with components \code{mu} and \code{sigma}, the mean and standard d
 Used by \code{\link{priordata_conjugate_normal}} to determine
 prior data for an expectation, using a conjugate approximation.
 }
+\details{
+The Normal is fitted to the sample here by taking the
+mean as the median sample, and the SD as the difference between
+the 0.975 and 0.025 quantile, divided by about 4 (the
+difference between the corresponding normal quantiles).
+}

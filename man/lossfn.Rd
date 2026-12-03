@@ -12,7 +12,7 @@ lossfn(proposed, true, loss = "mad")
 
 \item{true}{true quantity, typically the elicited CDF at those points}
 
-\item{loss}{\code{"mad"}, \code{"mse"} or \code{"rmse"}.}
+\item{loss}{\code{"mad"} for mean absolute deviation, \code{"mse"} for mean squared error or \code{"rmse"} for root mean squared error.}
 }
 \description{
 Loss used to compare elicited information about quantity of

@@ -4,7 +4,9 @@
 \alias{priordata_params_binomial}
 \title{Arguments shared across priordata functions relating to binary outcomes}
 \arguments{
-\item{pdata}{Prior data (y and n)}
+\item{pdata}{Prior data, as a list or data frame with components
+\code{y} and \code{n}, giving an outcome count and denominator
+respectively.}
 }
 \description{
 Arguments shared across priordata functions relating to binary outcomes

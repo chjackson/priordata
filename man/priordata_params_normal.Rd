@@ -6,7 +6,7 @@
 \arguments{
 \item{pdata}{Prior data, defined by an empirical mean and its
 standard error: a list or data frame with components \code{ybar} and
-\code{se}, as returned by \code{\link[=priordata_conjugate_normal]{priordata_conjugate_normal()}}.}
+\code{se}.}
 }
 \description{
 Arguments shared across priordata functions relating to normal outcomes

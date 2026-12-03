@@ -1,15 +1,22 @@
 ##' Find optimal prior data for the expectation of a continuous outcome
 ##'
-##' @description Starts at the conjugate solution and searches for an
-##'   improvement using the Nelder-Mead method.  To save and explore
-##'   the optimisation process, call `normal_opt()` directly.
+##' @description Starts at the conjugate approximation to the prior data
+##'   (\code{\link{priordata_conjugate_normal}}) and searches for an
+##'   improvement using the Nelder-Mead method.
 ##'
-##' Uses the importance sampling posterior based on the vague prior
-##' and binomial likelihood for a single outcome
+##' @details The loss is defined by comparing the elicited CDF values
+##' with the posterior CDF values at the same quantiles.  The posterior
+##' is the one produced by combining the prior data with the vague
+##' prior.  Posterior CDF values are estimated by importance sampling. 
 ##'
 ##' @inheritParams priordata_params
-##' @inheritParams normal_opt
 ##'
+##' @param optim_control List of control options passed as the `control`
+##' argument to [optim()].
+##'
+##' @param ... Further arguments passed to [optim()].
+##'
+##' 
 ##' @return A data frame with one row, giving the optimal prior data.
 ##' 
 ##' @export

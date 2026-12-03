@@ -25,13 +25,13 @@ at age \code{gamma}, expressed as a proportion of \code{h1}.
 
 \code{msd}, \code{ssd} mean and standard deviation of error SD}
 
-\item{age}{Vector of ages  ?? or scalar}
+\item{age}{Vector of ages}
 
 \item{pred}{If \code{"indiv"}, then the individual-level height is sampled, including
 the error.   If \code{"mean"} then the average height is sampled.}
 }
 \value{
-Data frame in long format with columns for age, height and draw
+Data frame in long format with columns for \code{age}, \code{height} and \code{draw}.
 }
 \description{
 Draw a sample from the prior for mean height in the Preece-Baines nonlinear growth model

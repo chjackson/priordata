@@ -1,6 +1,7 @@
 url: https://chjackson.github.io/priordata/
 template:
   bootstrap: 5
+  math-rendering: mathjax
 reference:
 - title: Computing prior data
 - contents:
@@ -10,7 +11,6 @@ reference:
   - priordata_conjugate_normal
   - sample_fit_beta
   - sample_fit_normal
-  - binomial_opt_greedy
 - title: Checking prior data
 - contents:
   - post_cdf_binomial

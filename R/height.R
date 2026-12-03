@@ -22,9 +22,9 @@
 #'
 #' @return Expected height at each age (vector), defined as
 #'
-#' \deqn{
-#' h1 - 2*(h1 - h0) / (exp(s0*(age - gamma)) + exp(s1*(age - gamma)))
-#' }
+#' \deqn{h(t) = h_1 - \frac{2(h_1 - h_0)}{\exp\{s_0(t - \gamma)\} + \exp\{s_1(t - \gamma)\}}}{
+#'   h(t) = h1 - 2(h1 - h0) / (exp(s0 (t - gamma)) + exp(s1 (t - gamma)))}
+#' 
 #'
 #' @export
 PB1 <- function(age, h0, h1, s0, s1, gamma){
@@ -36,7 +36,6 @@ PB1 <- function(age, h0, h1, s0, s1, gamma){
 #' @param n Number of draws
 #'
 #' @param priors List of prior parameters:
-#' 
 #' 
 #' `mh1`, `sh1` mean and standard deviation of `log(h1)`, where `h1` is the 
 #' asymptotic fully-grown height
@@ -52,12 +51,12 @@ PB1 <- function(age, h0, h1, s0, s1, gamma){
 #' 
 #' `msd`, `ssd` mean and standard deviation of error SD
 #'
-#' @param age Vector of ages  ?? or scalar
+#' @param age Vector of ages
 #'
 #' @param pred If `"indiv"`, then the individual-level height is sampled, including
 #' the error.   If `"mean"` then the average height is sampled. 
 #' 
-#' @return Data frame in long format with columns for age, height and draw 
+#' @return Data frame in long format with columns for `age`, `height` and `draw`.
 #'
 #' @export 
 height_prior_sample <- function(n=1, priors=NULL, age=NULL,

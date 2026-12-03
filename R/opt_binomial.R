@@ -1,53 +1,82 @@
-##' Find optimal prior data for a binomial probability by numerical search
+##' Find optimal prior data for the probability of a binary outcome
 ##'
-##' @description Starts at the conjugate solution and searches for an improvement
-##' using a greedy optimisation algorithm.  To save and explore the
-##' optimisation process, call `binomial_opt_greedy()` directly.
+##' @description Starts at the conjugate approximation to the prior data (\code{\link{priordata_conjugate_binomial}}) and searches for an improvement
+##' using a greedy optimisation algorithm.
 ##'
-##' Uses the importance sampling posterior based on the vague prior
-##' and binomial likelihood for a single outcome
+##' @details The loss is defined by comparing the elicited CDF values
+##' with the posterior CDF values at the same quantiles.  The posterior
+##' is produced by combining the prior data with the vague
+##' prior.  Posterior CDF values are estimated by importance sampling. 
 ##'
 ##' @inheritParams priordata_params
-##' @inheritParams binomial_opt_greedy
 ##'
-##' @return A data frame with one row, giving the optimal prior data.
-##' 
-##' @export
-priordata_opt_binomial <- function(sample_prior, elicited, w = 5, loss = "mad", verbose=FALSE){
-  pdata_conj <- priordata_conjugate_binomial(sample_prior, elicited)
-  binomial_opt_greedy(pdata_conj, sample_prior, elicited, w, loss, verbose)$opt
-}
-
-##' Greedy optimisation procedure to find optimal binomially-distributed
-##' prior data representing elicited judgements about a probability
-##' 
-##' @param pdata_init data frame with components y n giving
+##' @param pdata_init Data frame with components y n giving
 ##'  initial values
-##'
+##' 
 ##' @param w half-width of window used to define the neighbourhood of
 ##' points used in one iteration of the greedy search.  The loss is
 ##' computed for all points inside this neighbourhood. 
 ##' 
-##' @param verbose logical: if TRUE, print progress of the search 
+##' @param verbose logical: if `TRUE`, print progress of the search
 ##'
-##' @inheritParams priordata_params
-##' 
-##' @return list with components
+##' @param diag logical: return optimisation diagnostics
 ##'
-##' `loss` data frame with components y, n and loss, giving loss for each y,n pair
+##' @param cdf_x Vector of values for the outcome probability at which
+##'   to evaluate the CDF, when \code{diag=TRUE}.  By default,
+##'   \code{ppoints(100)}.
+##'
+##' @return A data frame with one row, giving the optimal prior data.
+##'
+##' If \code{diag=TRUE} then an attribute \code{"diag"} is added, 
+##' a list with components:
+##'
+##' `loss` data frame with components `y`, `n` and `loss`, giving loss for each `y`, `n` pair visited 
 ##'
 ##' `sam` data frame of MCMC samples for the parameter of interest, with
-##' one row per y, n and MCMC sample.
+##' one row per `y`, `n` and MCMC sample
 ##'
-##' `cdf` data frame with components y, n, x and cdf, giving CDF of the
-##'  parameter of interest at the ordinate given by x
+##' `cdf` data frame with components `y`, `n`, `x` and `cdf`, giving CDF of the
+##'  parameter of interest at the ordinate given by `x`
 ##'
 ##' `opt`: data frame with one row, the row of `loss` with the minimum loss
 ##' 
-##'
-##' @md
 ##' @export
-binomial_opt_greedy <- function(pdata_init, sample_prior, elicited, w=5, loss="mad", verbose=FALSE){
+priordata_opt_binomial <- function(sample_prior, elicited, pdata_init=NULL,
+                                   w = 5, loss = "mad", verbose=FALSE,
+                                   diag = FALSE, cdf_x=NULL){
+  if (is.null(pdata_init))
+    pdata_init <- priordata_conjugate_binomial(sample_prior, elicited)
+  optres <- binomial_opt_greedy(pdata_init, sample_prior, elicited, w, loss, verbose, cdf_x)
+  res <- optres$opt
+  if (diag) {
+    optres$opt <- NULL
+    attr(res, "diag") <- optres
+  }
+  res
+}
+
+##' Find optimal prior data for the probability of a binary outcome
+##'
+##' A lower-level interface used for checking the optimisation
+##' involved in `priordata_opt_binomial`, or if a different initial
+##' value is needed.
+##'
+##' @inheritParams priordata_params
+##' 
+##' @return A list with components:
+##'
+##' `loss` data frame with components `y`, `n` and `loss`, giving loss for each `y``,`n` pair visited 
+##'
+##' `sam` data frame of MCMC samples for the parameter of interest, with
+##' one row per `y`, `n` and MCMC sample
+##'
+##' `cdf` data frame with components `y`, `n`, `x` and `cdf`, giving CDF of the
+##'  parameter of interest at the ordinate given by `x`
+##'
+##' `opt`: data frame with one row, the row of `loss` with the minimum loss
+##'
+##' @noRd
+binomial_opt_greedy <- function(pdata_init, sample_prior, elicited, w=5, loss="mad", verbose=FALSE, cdf_x=NULL){
   pdata_curr <- pdata_init
   minloss_old <- Inf
   minloss_new <- loss_cdf_binomial(pdata_curr, sample_prior, elicited, loss=loss)
@@ -62,7 +91,7 @@ binomial_opt_greedy <- function(pdata_init, sample_prior, elicited, w=5, loss="m
                   w, pdata_curr$y, pdata_curr$n, minloss_old))
     neigh <- neighbourhood(pdata_curr, w)
     neigh_new <- setdiff_df(neigh, losses_done[,c("y","n")])
-    res <- losses_cdfs_binomial(neigh_new, sample_prior, elicited, loss=loss, mcse="none")
+    res <- losses_cdfs_binomial(neigh_new, sample_prior, elicited, loss=loss, mcse="none", cdf_x)
     losses_done <- rbind(losses_done, res$loss)
     cdf_done <- rbind(cdf_done, res$cdf)
     opti <- which.min(losses_done$loss)
@@ -111,9 +140,6 @@ neighbourhood <- function(pdata, w){
 #'
 #' @inheritParams priordata_params
 #' @inheritParams loss_cdf_binomial
-#'
-#' @param cdf_x Vector of probabilities at which to evaluate the CDF.
-#' By default, \code{ppoints(100)}.
 #'
 #' @return List of two components:
 #'
