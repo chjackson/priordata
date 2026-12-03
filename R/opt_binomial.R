@@ -1,3 +1,23 @@
+##' Find optimal prior data for a binomial probability by numerical search
+##'
+##' @description Starts at the conjugate solution and searches for an improvement
+##' using a greedy optimisation algorithm.  To save and explore the
+##' optimisation process, call `binomial_opt_greedy()` directly.
+##'
+##' Uses the importance sampling posterior based on the vague prior
+##' and binomial likelihood for a single outcome
+##'
+##' @inheritParams priordata_params
+##' @inheritParams binomial_opt_greedy
+##'
+##' @return A data frame with one row, giving the optimal prior data.
+##' 
+##' @export
+priordata_opt_binomial <- function(sample_prior, elicited, w = 5, loss = "mad", verbose=FALSE){
+  pdata_conj <- priordata_conjugate_binomial(sample_prior, elicited)
+  binomial_opt_greedy(pdata_conj, sample_prior, elicited, w, loss, verbose)$opt
+}
+
 ##' Greedy optimisation procedure to find optimal binomially-distributed
 ##' prior data representing elicited judgements about a probability
 ##' 
@@ -7,8 +27,10 @@
 ##' @param w half-width of window used to define the neighbourhood of
 ##' points used in one iteration of the greedy search.  The loss is
 ##' computed for all points inside this neighbourhood. 
+##' 
+##' @param verbose logical: if TRUE, print progress of the search 
 ##'
-##' @inheritParams pdata_to_sam_binomial
+##' @inheritParams priordata_params
 ##' 
 ##' @return list with components
 ##'
@@ -17,42 +39,41 @@
 ##' `sam` data frame of MCMC samples for the parameter of interest, with
 ##' one row per y, n and MCMC sample.
 ##'
-##' `ecdf` data frame with components y, n, x and ecdf, giving ECDF of the
+##' `cdf` data frame with components y, n, x and cdf, giving CDF of the
 ##'  parameter of interest at the ordinate given by x
 ##'
-##' `opt` (for convenience) data frame with one row, the row of `loss` with
-##' the minimum loss
+##' `opt`: data frame with one row, the row of `loss` with the minimum loss
 ##' 
 ##'
 ##' @md
 ##' @export
-binomial_opt_greedy <- function(pdata_init, model_fn, mixprior, elicited, w=5){
-  minloss_new <- minloss_old <- Inf 
-  pdata_curr <- pdata_init 
+binomial_opt_greedy <- function(pdata_init, sample_prior, elicited, w=5, loss="mad", verbose=FALSE){
+  pdata_curr <- pdata_init
+  minloss_old <- Inf
+  minloss_new <- loss_cdf_binomial(pdata_curr, sample_prior, elicited, loss=loss)
   losses_done <- data.frame(y=numeric(), n=numeric(), loss=numeric())
-  sam_done <- data.frame(y=numeric(), n=numeric(), sam=numeric())
-  ecdf_done <- data.frame(y=numeric(), n=numeric(), x=numeric(), ecdf=numeric())
+  cdf_done <- data.frame(y=numeric(), n=numeric(), x=numeric(), cdf=numeric())
 
-  while((minloss_new < minloss_old)
-        || is.infinite(minloss_new))
+  while (minloss_new < minloss_old)
   {
+    minloss_old <- minloss_new
+    if (verbose) 
+      cat(sprintf("Searching +-%s around: y=%s, n=%s, loss=%s\n", 
+                  w, pdata_curr$y, pdata_curr$n, minloss_old))
     neigh <- neighbourhood(pdata_curr, w)
     neigh_new <- setdiff_df(neigh, losses_done[,c("y","n")])
-    res <- pdata_to_sam_binomial(neigh_new, model_fn,
-                                        mixprior, elicited)
+    res <- losses_cdfs_binomial(neigh_new, sample_prior, elicited, loss=loss, mcse="none")
     losses_done <- rbind(losses_done, res$loss)
-    sam_done <- rbind(sam_done, res$sam)
-    ecdf_done <- rbind(ecdf_done, res$ecdf)
+    cdf_done <- rbind(cdf_done, res$cdf)
     opti <- which.min(losses_done$loss)
-    minloss_old <- minloss_new
     minloss_new <- losses_done[opti,"loss"]
     pdata_curr <-  losses_done[opti,c("y","n")]
-    cat(sprintf("y=%s, n=%s, loss=%s\n", 
-                pdata_curr$y, pdata_curr$n, minloss_new))
+    if (verbose) 
+      cat(sprintf("Best in neighbourhood: y=%s, n=%s, loss=%s\n", 
+                  pdata_curr$y, pdata_curr$n, minloss_new))
   }
   list(loss=losses_done,
-       sam=sam_done,
-       ecdf=ecdf_done,
+       cdf=cdf_done,
        opt=losses_done[opti,])
 }
 
@@ -84,59 +105,44 @@ neighbourhood <- function(pdata, w){
   dat[dat$y <= dat$n,]
 }
 
-#' Calculate loss for a range of proposed binomial data y, n 
+#' Calculate loss and fitted CDFs for a range of proposed binomial data y, n 
 #' 
-#' @param pdata data frame with one row for each proposed prior dataset
-#' TODO MORE ?? INITIAL VALUE?? 
+#' @param pdata Data frame with one row for each proposed prior dataset.
 #'
-#' @param model_fn Function with one argument, a 1-row data frame or
-#'   list with components y and n, and returning a sample from the
-#'   posterior given just this dataset and no other data.  This sample
-#'   is to be equated with the elicited information.
+#' @inheritParams priordata_params
+#' @inheritParams loss_cdf_binomial
 #'
-#' @param mixprior Specification of a mixture of normal distributions
-#'   used to approximate the "vague" prior for the parameter of
-#'   interest, that is the prior that excludes the "expert"
-#'   information.  A list or data frame with components \code{means},
-#'   \code{sds} and \code{probs}, each a vector giving the normal
-#'   means, SDs and mixture weights for each mixture component.
-#'
-#'   Used if and only if \code{model_fn} is not specified. 
-#'
-#' @inheritParams loss_post
-#'
-#' @param ecdf_x Vector of probabilities at which to evaluate the CDF.
+#' @param cdf_x Vector of probabilities at which to evaluate the CDF.
 #' By default, \code{ppoints(100)}.
 #'
-#' @return tidy data frame with the loss for each proposed dataset given
-#' the supplied elicited data.
+#' @return List of two components:
 #'
-#' @export
-pdata_to_sam_binomial <- function(pdata, model_fn=NULL, mixprior=NULL,
-                                  elicited, ecdf_x=NULL, loss="mad"){
+#' `loss` Data frame with each row giving a different proposed prior dataset
+#' and the corresponding loss.
+#' 
+#' `cdf` A stack of data frames, each one giving CDF values at the elicited
+#' points for each prior dataset. 
+#'
+#' @noRd
+losses_cdfs_binomial <- function(pdata, sample_prior, elicited,
+                                 loss="mad", mcse="none", cdf_x=NULL){
   nyn <- nrow(pdata)
-  sams <- ecdfs <- lossdf <- vector(nyn, mode="list")
-  if (is.null(ecdf_x)) ecdf_x <- ppoints(100)
+  sams <- cdfs <- lossdf <- mcsedf <- vector(nyn, mode="list")
+  if (is.null(cdf_x)) cdf_x <- ppoints(100)
   for (i in seq_len(nyn)){
     y <- pdata$y[i] 
     n <- pdata$n[i]
     pdi <- list(y=y, n=n)
-    sam <- mcmc_binomial(pdi, mixprior, model_fn)
-    lossdf[[i]] <- data.frame(y=y, n=n,
-                            loss = loss_post(sam, elicited, loss=loss))
-    sams[[i]] <- data.frame(y=y, n=n, sam=sam)
-    ecdfs[[i]] <- data.frame(y=y, n=n, x=ecdf_x, ecdf = ecdf(sam)(ecdf_x))
+    loss_cdf <- loss_cdf_binomial(pdi, sample_prior, elicited, loss=loss, mcse=mcse)
+    lossdf[[i]] <- data.frame(y=y, n=n, loss=loss_cdf)
+    cdf_y <- post_cdf_binomial(sample_prior, pdi, cdf_x, mcse=mcse)
+    cdfs[[i]] <- data.frame(y=y, n=n, x=cdf_x, cdf = cdf_y)
+    if (mcse!="none"){
+      lossdf[[i]]$mcse <- attr(loss_cdf,"mcse")
+      cdfs[[i]]$mcse <- attr(cdf_y,"mcse")
+    }
   }
-  sams <- do.call("rbind", sams)
-  ecdfs <- do.call("rbind", ecdfs)
+  cdfs <- do.call("rbind", cdfs)
   lossdf <- do.call("rbind", lossdf)
-  list(sam=sams, ecdf=ecdfs, loss=lossdf)
-}
-
-mcmc_binomial <- function(pdata, mixprior, model_fn){
-  if (!is.null(model_fn)){
-    sam <- model_fn(pdata)
-  } else 
-    sam <- mcmc_mixture_binomial(pdata, mixprior)
-  sam
+  list(loss=lossdf, cdf=cdfs)
 }

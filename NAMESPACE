@@ -2,39 +2,35 @@
 
 export(PB1)
 export(binomial_opt_greedy)
-export(height_model_fn)
-export(height_standat)
-export(loss_post)
-export(mcse_loss)
-export(mle_fit_beta)
-export(mle_fit_normal)
-export(normal_objective)
-export(pdata_to_sam_binomial)
+export(height_prior_sample)
+export(loss_cdf_binomial)
+export(loss_cdf_normal)
+export(lossfn)
+export(post_cdf_binomial)
+export(post_cdf_normal)
 export(priordata_conjugate_binomial)
 export(priordata_conjugate_normal)
-import(Rcpp)
-import(methods)
-importFrom(RcppParallel,RcppParallelLibs)
-importFrom(betareg,betareg)
-importFrom(flexmix,
-  parameters,
-  prior
-)
-importFrom(rstan,sampling)
-importFrom(rstantools,rstan_config)
+export(priordata_opt_binomial)
+export(priordata_opt_normal)
+export(sample_fit_beta)
+export(sample_fit_normal)
 importFrom(stats,
   coef,
+  dbinom,
   dnorm,
   ecdf,
   median,
   optim,
+  pbeta,
   plogis,
+  pnorm,
   ppoints,
   qnorm,
   quantile,
   rbeta,
+  reshape,
   rnorm,
   runif,
-  sd
+  sd,
+  var
 )
-useDynLib(priordata, .registration = TRUE)

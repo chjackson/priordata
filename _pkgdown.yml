@@ -4,20 +4,24 @@ template:
 reference:
 - title: Computing prior data
 - contents:
+  - priordata_opt_binomial
+  - priordata_opt_normal
   - priordata_conjugate_binomial
   - priordata_conjugate_normal
-  - mle_fit_beta
-  - mle_fit_normal
+  - sample_fit_beta
+  - sample_fit_normal
   - binomial_opt_greedy
-  - pdata_to_sam_binomial
-  - normal_objective
-  - loss_post
-  - mcse_loss
+- title: Checking prior data
+- contents:
+  - post_cdf_binomial
+  - post_cdf_normal
+  - loss_cdf_binomial
+  - loss_cdf_normal
+  - lossfn
 - title: Human height model
 - contents:
   - PB1
-  - height_standat
-  - height_model_fn
+  - height_prior_sample
 - title: Package overview
 - contents:
   - priordata-package

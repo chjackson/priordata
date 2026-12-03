@@ -1,35 +1,9 @@
-## TODO document defaults 
-
-default_priors <- c(ms0=0, ss0=0.5,
+.default_priors <- c(ms0=0, ss0=0.5,
                     mds=0, sds=0.5,
                     mh1=log(100), sh1=0.7,
                     ph0a=1, ph0b=1,
                     mingamma=0, maxgamma=20,
-                    msd=0, ssd=0.2) # assume height measured accurately. andrew used.
-
-basepars <- c("h0","h1","s0","s1","gamma","sd_height")
-
-no_data <- list(n=0,
-                height=as.array(numeric()),
-                age=as.array(numeric()))
-
-no_elic <- list(n_elic=0, age_elic=as.array(numeric()),
-                ybar_elic=as.array(numeric()), se_elic=as.array(numeric()),
-                pred=0)
-
-height_prior_sample <- function(n=1, priors=NULL, age=NULL){
-  p <- as.list(default_priors)
-  for (i in seq_along(priors)) p[[i]] <- priors[[i]]
-  h1 <- exp(rnorm(n, p$mh1, p$sh1))
-  ph0 <- exp(rbeta(n, p$ph0a, p$ph0b))
-  h0 <- h1*ph0
-  s0 <- exp(rnorm(n, p$ms0, p$ss0))
-  ds <- exp(rnorm(n, p$mds, p$sds))
-  s1 <- s0 + ds
-  gamma <- runif(n, p$mingamma, p$maxgamma)
-  if (is.null(age)) age <- seq(0, 30, by=0.1)
-  PB1(age, h0, h1, s0, s1, gamma)
-}
+                    msd=0, ssd=0.2)
 
 #' Preece-Baines nonlinear growth model for human height
 #'
@@ -57,86 +31,58 @@ PB1 <- function(age, h0, h1, s0, s1, gamma){
   h1 - 2*(h1 - h0) / (exp(s0*(age - gamma)) + exp(s1*(age - gamma)))
 }
 
-#' Construct data for Stan implementation of Preece-Baines height model
+#' Draw a sample from the prior for mean height in the Preece-Baines nonlinear growth model
 #'
-#' @param obsdata Observed data: list or data frame with components
-#'   age and height
+#' @param n Number of draws
 #'
-#' @param priors List of prior parameters (TODO DOC)
-#'
-#' @param pdata Prior data: data frame or list with components `age`
-#'   `ybar` and `se`, giving empirical mean and standard error of
-#'   height at each age.
-#'
-#' @param age_pred Ages at which to produce predictions.
-#'
-#' @param pred Produce predictions (\code{TRUE} or \code{FALSE}).
-#'
-#' @export
-height_standat <- function(obsdata,
-                           priors=NULL,
-                           pdata=NULL,
-                           age_pred = seq(0, 25, by=0.5),
-                           pred = TRUE
-                           ){
-  if (is.null(obsdata)) {
-    standat <- no_data
-  } else {
-    standat <- as.list(obsdata)
-    standat$min_gamma <- min(standat$age)
-    standat$max_gamma <- max(standat$age)
-    standat$n <- length(standat$age)
-  }
-
-  priors_use <- default_priors
-  for (i in seq_along(priors))
-    priors_use[names(priors)[[i]]] <- priors[[i]]
-  standat <- c(standat, priors_use)
-
-  standat$n_pred <- length(age_pred)
-  standat$age_pred <- as.array(age_pred)
-
-  if (is.null(pdata))
-    pdata_use <- no_elic
-  else {
-    pdata_use <- list(
-      age_elic = as.array(pdata$age),
-      ybar_elic = as.array(pdata$ybar),
-      se_elic = as.array(pdata$se),
-      n_elic = length(pdata$age),
-      pred = as.numeric(pred)
-    )
-  }
-  standat <- c(standat, pdata_use)
-
-  standat
-}
-
-
-#' Posterior given prior data and no observed data in the
-#' Preece-Baines height model
-#'
-#' @inheritParams height_standat
-#'
-#' @param agei Vector of ages at which to sample the posterior
-#'   predictive distribution of height
-#'
-#' @param ... Passed to \code{rstan::sampling}.
-#'
-#' @return A sample from the posterior.  The R-hat convergence diagnostics
-#' and HMC sampling diagnostics are included in an attribute \code{"diags"}.
+#' @param priors List of prior parameters:
 #' 
-#' @export
-height_model_fn <- function(pdata, agei, ...){
-  pdata$age <- agei
-  standat_y <- height_standat(obsdata=NULL, pdata=pdata, age_pred = agei)
-  stanfit <- sampling(stanmodels$height, data=standat_y, ...)
-
-  sample_post <- posterior::extract_variable(stanfit, "height_pred[1]")
-  attr(sample_post, "diags") <- c(
-    age = agei,
-    rhat = posterior::rhat(sample_post),
-    pdiv = get_divergences(stanfit)
-  )
-  sample_post
+#' 
+#' `mh1`, `sh1` mean and standard deviation of `log(h1)`, where `h1` is the 
+#' asymptotic fully-grown height
+#' 
+#' `ph0a`, `ph0b` shape parameters for beta distribution of `h0`, the height 
+#' at age `gamma`, expressed as a proportion of `h1`.
+#' 
+#' `ms0`, `ss0` mean and standard deviation of `log(s0)`
+#' 
+#' `mds`, `sds` mean and standard deviation of `log(s1)`
+#'
+#' `mingamma`, `maxgamma` minimum and maximum values for uniform distribution of `gamma`
+#' 
+#' `msd`, `ssd` mean and standard deviation of error SD
+#'
+#' @param age Vector of ages  ?? or scalar
+#'
+#' @param pred If `"indiv"`, then the individual-level height is sampled, including
+#' the error.   If `"mean"` then the average height is sampled. 
+#' 
+#' @return Data frame in long format with columns for age, height and draw 
+#'
+#' @export 
+height_prior_sample <- function(n=1, priors=NULL, age=NULL,
+                                pred = "indiv"){
+  p <- as.list(.default_priors)
+  p[names(priors)] <- priors
+  h1 <- exp(rnorm(n, p$mh1, p$sh1))
+  ph0 <- rbeta(n, p$ph0a, p$ph0b)
+  h0 <- h1*ph0
+  s0 <- exp(rnorm(n, p$ms0, p$ss0))
+  ds <- exp(rnorm(n, p$mds, p$sds))
+  s1 <- s0 + ds
+  error_sd <- exp(rnorm(n, p$msd, p$ssd))
+  gamma <- runif(n, p$mingamma, p$maxgamma)
+  if (is.null(age)) age <- seq(0, 30, by=1)
+  res <- matrix(nrow=n, ncol=length(age))
+  for (i in seq_along(age)){
+    m <- PB1(age[i], h0, h1, s0, s1, gamma)
+    res[,i] <- if (pred=="mean") m else rnorm(n, m, error_sd)
+  }                     
+  reshape(as.data.frame(res),
+          direction="long",
+          varying=seq_along(age),
+          v.names="height",
+          timevar="age",
+          idvar="draw",
+          times=age)
 }

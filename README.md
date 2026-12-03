@@ -9,40 +9,41 @@ In an analysis with prior data:
 
 2. The prior data and the observed data are analysed jointly under a prior that excludes the judgements specified in step 1.  Typically this will be a vague prior.
 
-This technique is particularly useful when we cannot easily elicit priors for the model parameters, but we can elicit a prior for some function of those parameters.  For example, in a parametric survival model, where we can obtain a prior for the survival probability, but not the parameters of the model.
+This technique is particularly useful when we cannot easily elicit priors for the model parameters, but we can elicit a prior for some function of those parameters.
 
-The `priordata` package includes tools to aid with constructing and using prior data. 
+For example, in very flexible or nonlinear models, such as flexible parametric survival models, the parameters generally do not have applied meanings.   On the other hand, in most applications, we know a little beforehand about what we are studying.  In survival analysis, we might be able to make judgements about survival probabilities at some time, or the survival time. 
+
+The `priordata` package provides tools to construct prior data.
+
+This allows the user to jointly model the prior data with their observed data, for example in a probabilistic programming language such as Stan (the `priordata` package does not do this part).
 
 The methods will be explained fully in a paper, to be made available soon as a preprint.
 
 
 ## What we need to use prior data
 
-In a prior data analysis, we supply information about a quantity of interest $\phi$ that is a function of the model parameters.
+To construct prior data for a quantity of interest $\phi$, a function of the model parameters, we need to supply:
 
-To construct the prior data, we need to supply:
+(a) elicited information for $\phi$, as a set of quantiles and probabilities (e.g. a median and 95\% credible interval). 
 
-(a) elicited information for $\phi$, provided as a set of quantiles and probabilities (e.g. a median and 95\% credible interval). 
-
-(b) a sample from a prior distribution for $\phi$ which _excludes_ that elicited information.  That is produced by defining a prior $p_v()$ for the model parameters (typically vague) and using Monte Carlo simulation to deduce the prior for $\phi$.
+(b) a sample from a prior distribution for $\phi$ which _excludes_ that elicited information.  That is produced by defining a prior $p_v()$ for the model parameters (typically vague), sampling from it and transforming to a sample for $\phi$.
 
 
 ## Functions provided in the priordata package
 
-The package provides two methods of obtaining the prior data from these inputs.
+The main functions are:
 
-(1) approximating inputs (a) and (b) with Beta or Normal conjugate distributions: `priordata_conjugate_binomial()` and `priordata_conjugate_normal()`.   These call intermediate functions `mle_fit_beta()` and `mle_fit_normal()` to do the approximation.
+* `priordata_opt_binomial(sample_prior, elicited)` used when $\phi$ is an binary outcome probability,
 
-(2) using optimisation to find prior data that optimally fits the elicited quantiles. This uses MCMC to deduce the true posterior given the prior $p_v()$ and a proposed $y$, and chooses $y$ to minimises the loss between the posterior and the elicited information.
+* `priordata_opt_normal(sample_prior, elicited)` used when $\phi$ is the expectation of a continuous quantity.
 
-    * Where the quantity $\phi$ is a probability, so the prior data is Binomial, the function `binomial_opt_greedy()` can be used.  This is a 2D optimisation over a discrete space of counts and denominators defining $y$. 
-	
-	* Where $\phi$ is an expectation, so the prior data is a mean and standard error, an example script is provided that does a 2D Bayesian optimisation over this mean and standard error, using the `mlrMBO` package.
+These return the prior data that best fit the elicited information.
 
-For the optimisation methods, the user should either 
+In each of these, `sample_prior` is a sample from the prior of $\phi$, and `elicited` is a list with components `probs` and `quantiles`. 
 
-* supply a function `model_fn` that takes the prior data $y$ and produces a sample from the exact posterior given $y$, or 
 
-* use a mixture of normals to approximate to the prior for $\phi$ implied by $p_v()$.  The package then provides Stan-based code to deduce the posterior given by this mixture prior and the prior data $y$.   This is intended for use if `model_fn` would be too expensive to evaluate.
+The vignettes give worked examples of constructing, checking and using prior data:
 
-The package also provides functions for the Preece-Baines height model, that are used as an example here and in the paper.
+* `vignette("example_normal", package = "priordata")` for a [binary outcome](articles/example_binary.html) probability.
+
+* `vignette("example_normal", package = "priordata")` for a [continuous outcome](articles/example_normal.html) expectation.
