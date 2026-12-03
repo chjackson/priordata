@@ -31,24 +31,19 @@ interpret. The generalized gamma model is an example.
 Using the parameterisation as in `dgengamma` in the `flexsurv` package,
 this has survivor function:
 
-``` math
- S(t|\mu,\sigma,Q) =  \left\{
-\begin{array}{ll}
-S_G(\frac{\exp(Qw)}{Q^2} ~ | ~   \frac{1}{Q^2}, 1)  &   (Q > 0 )\\
-1 - S_G(\frac{\exp(Qw)}{Q^2}  ~ |  ~  \frac{1}{Q^2}, 1)  &   (Q < 0)\\
-S_L(t ~ | ~ \mu, \sigma) &  (Q = 0)
-\end{array}
-\right.
-```
+\\ S(t\|\mu,\sigma,Q) = \left\\ \begin{array}{ll}
+S_G(\frac{\exp(Qw)}{Q^2} ~ \| ~ \frac{1}{Q^2}, 1) & (Q \> 0 )\\ 1 -
+S_G(\frac{\exp(Qw)}{Q^2} ~ \| ~ \frac{1}{Q^2}, 1) & (Q \< 0)\\ S_L(t ~
+\| ~ \mu, \sigma) & (Q = 0) \end{array} \right. \\
 
-where $`w = (\log(t) - \mu)/\sigma`$, $`S_G(t | a,1)`$ is the survivor
-function of the gamma distribution with shape $`a`$ and scale $`1`$,
-$`S_L(t |\mu,\sigma)`$ is the survivor function of the log-normal
-distribution with log-scale mean $`\mu`$ and standard deviation
-$`\sigma`$, $`\mu,Q`$ have unrestricted range, and $`\sigma`$ is
+where \\w = (\log(t) - \mu)/\sigma\\, \\S_G(t \| a,1)\\ is the survivor
+function of the gamma distribution with shape \\a\\ and scale \\1\\,
+\\S_L(t \|\mu,\sigma)\\ is the survivor function of the log-normal
+distribution with log-scale mean \\\mu\\ and standard deviation
+\\\sigma\\, \\\mu,Q\\ have unrestricted range, and \\\sigma\\ is
 positive.
 
-The three parameters $`\mu`$, $`\sigma`$ and $`Q`$ do not have direct
+The three parameters \\\mu\\, \\\sigma\\ and \\Q\\ do not have direct
 interpretations.
 
 We suppose we have “elicited” information about the 5-year survival that
@@ -71,8 +66,8 @@ A workflow for using this information as “prior data” involves:
 
 ## Specify the vague priors and verify their vagueness
 
-First we specify vague priors $`p_v()`$ for the parameters, using the
-typical normal distributions with large variances (for $`\sigma`$, this
+First we specify vague priors \\p_v()\\ for the parameters, using the
+typical normal distributions with large variances (for \\\sigma\\, this
 is on the log scale)
 
 We simulate a large sample of values from these priors.
@@ -121,7 +116,7 @@ Deriving prior data needs two ingredients:
 
 2.  a sample from the vague prior for that quantity
 
-Here the quantity of interest $`\phi`$ is the 5-year survival
+Here the quantity of interest \\\phi\\ is the 5-year survival
 probability. The elicited data are supplied as a list of points on the
 elicited distribution (“quantiles”) and probabilities that the elicited
 quantity is less than those points (“probs”). For a 90% credible
@@ -132,7 +127,7 @@ interval of 20% to 60% for the survival probability, we supply
 elicited <- data.frame(quantiles = c(0.2, 0.6), probs = c(0.05, 0.95))
 ```
 
-We obtain the following sample from the vague prior for $`\phi`$
+We obtain the following sample from the vague prior for \\\phi\\
 
 ``` r
 
@@ -150,9 +145,9 @@ sample. This is implemented in the function
 [`priordata_conjugate_binomial()`](https://chjackson.github.io/priordata/reference/priordata_conjugate_binomial.md)
 from the `priordata` package. The Beta distributions are fitted to the
 elicited and sample quantiles by least squares on the CDF scale (as in
-`fitdist` from the `SHELF` package). The prior data $`(y,n)`$ are
-deduced as that which updates the prior $`Beta(a,b)`$ to the conjugate
-posterior $`Beta(a+y, b+n-y)`$, rounding the solution to the nearest
+`fitdist` from the `SHELF` package). The prior data \\(y,n)\\ are
+deduced as that which updates the prior \\Beta(a,b)\\ to the conjugate
+posterior \\Beta(a+y, b+n-y)\\, rounding the solution to the nearest
 integer.
 
 ``` r
@@ -174,7 +169,7 @@ estimated by optimisation. This is provided in
 [`priordata_opt_binomial()`](https://chjackson.github.io/priordata/reference/priordata_opt_binomial.md).
 
 This starts at the conjugate solution, and searches for the pair of
-$`(y,n)`$ that gives the best fit of the resulting posterior to the
+\\(y,n)\\ that gives the best fit of the resulting posterior to the
 elicited information.
 
 Fit is defined (by default) by the mean absolute deviation of the
@@ -243,7 +238,7 @@ For this procedure to be reliable, a large enough sample should be
 generated from the prior.
 
 We can check the accuracy of importance sampling for a given prior
-sample by examining the $`\hat{k}`$ diagnostic from
+sample by examining the \\\hat{k}\\ diagnostic from
 [`loo::psis()`](https://mc-stan.org/loo/reference/psis.html). If this
 check succeeds, we can report the Monte Carlo standard error of the CDF
 estimates.
@@ -270,7 +265,7 @@ cdf_diag
     All Pareto k estimates are good (k < 0.7).
     See help('pareto-k-diagnostic') for details.
 
-Here the $`\hat{k}`$ diagnostic is below 0.7, so the importance sampling
+Here the \\\hat{k}\\ diagnostic is below 0.7, so the importance sampling
 is reliable. The Monte Carlo standard errors for the CDF estimates of
 (0.053,0.945) are (0.0034,0.004) confirming that the posterior based on
 the optimal prior data agrees with the nominal probabilities of 0.05 and
@@ -295,15 +290,15 @@ such as Stan.
 
 For example, take the generalised gamma survival model described above.
 We have survival times (observed or censored) for individuals
-$`i=1,\ldots,n`$ that we want to model as
+\\i=1,\ldots,n\\ that we want to model as
 
-$`x_i \sim GenGamma(\mu, \sigma, Q)`$
+\\x_i \sim GenGamma(\mu, \sigma, Q)\\
 
 and have converted the elicited 10-year survival probability to a prior
-dataset $`(y,n)`$, the number of survivors $`y`$ in a synthetic sample
-of $`n`$. The prior data are included in the model as
+dataset \\(y,n)\\, the number of survivors \\y\\ in a synthetic sample
+of \\n\\. The prior data are included in the model as
 
-$`y \sim Binomial(n, S(10|\mu,\sigma,Q))`$
+\\y \sim Binomial(n, S(10\|\mu,\sigma,Q))\\
 
-where $`S()`$ indicates the survival probability at 10 years given the
+where \\S()\\ indicates the survival probability at 10 years given the
 parameters of the generalised gamma distribution.

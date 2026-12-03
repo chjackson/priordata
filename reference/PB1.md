@@ -39,5 +39,5 @@ PB1(age, h0, h1, s0, s1, gamma)
 
 Expected height at each age (vector), defined as
 
-\$\$ h1 - 2\*(h1 - h0) / (exp(s0\*(age - gamma)) + exp(s1\*(age -
-gamma))) \$\$
+\$\$h(t) = h_1 - \frac{2(h_1 - h_0)}{\exp\\s_0(t - \gamma)\\ +
+\exp\\s_1(t - \gamma)\\}\$\$

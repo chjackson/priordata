@@ -30,7 +30,8 @@ post_cdf_binomial(
 
 - pdata:
 
-  Prior data (y and n)
+  Prior data, as a list or data frame with components `y` and `n`,
+  giving an outcome count and denominator respectively.
 
 - q:
 
@@ -58,7 +59,9 @@ post_cdf_binomial(
 
 - diag:
 
-  Return importance sampling diagnostics, in particular Pareto k-hat.
+  If `TRUE`, then importance sampling diagnostics, as returned by
+  [`loo::psis()`](https://mc-stan.org/loo/reference/psis.html), are
+  included in the `"psis"` attribute of the result.
 
 ## Value
 

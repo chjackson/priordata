@@ -3,8 +3,8 @@
 Compares the posterior CDF from combining the vague prior with the prior
 data, estimated by
 [`post_cdf_binomial()`](https://chjackson.github.io/priordata/reference/post_cdf_binomial.md),
-with the elicited CDF at the elicited quantiles, and gives the Monte
-Carlo standard error of the loss.
+with the elicited CDF at the elicited quantiles, and returns the loss
+with its Monte Carlo standard error.
 
 ## Usage
 
@@ -24,7 +24,8 @@ loss_cdf_binomial(
 
 - pdata:
 
-  Prior data (y and n)
+  Prior data, as a list or data frame with components `y` and `n`,
+  giving an outcome count and denominator respectively.
 
 - sample_prior:
 
@@ -37,11 +38,13 @@ loss_cdf_binomial(
 - elicited:
 
   Data frame with columns `quantiles` and `probs`, giving points on the
-  elicited CDF.
+  elicited CDF. The quantiles must include at least one credible limit
+  below 0.4 (40%) and at least one above 0.6 (60%).
 
 - loss:
 
-  `"mad"`, `"mse"` or `"rmse"`.
+  `"mad"` for mean absolute deviation, `"mse"` for mean squared error or
+  `"rmse"` for root mean squared error.
 
 - mcse:
 
@@ -64,7 +67,9 @@ loss_cdf_binomial(
 
 - diag:
 
-  Return importance sampling diagnostics, in particular Pareto k-hat.
+  If `TRUE`, then importance sampling diagnostics, as returned by
+  [`loo::psis()`](https://mc-stan.org/loo/reference/psis.html), are
+  included in the `"psis"` attribute of the result.
 
 ## Value
 

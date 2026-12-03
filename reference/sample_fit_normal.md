@@ -21,3 +21,10 @@ sample_fit_normal(sample_prior)
 
 A data frame with components `mu` and `sigma`, the mean and standard
 deviation of the fitted Normal.
+
+## Details
+
+The Normal is fitted to the sample here by taking the mean as the median
+sample, and the SD as the difference between the 0.975 and 0.025
+quantile, divided by about 4 (the difference between the corresponding
+normal quantiles).

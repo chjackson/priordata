@@ -22,7 +22,8 @@ priordata_conjugate_normal(sample_prior, elicited)
 - elicited:
 
   Data frame with columns `quantiles` and `probs`, giving points on the
-  elicited CDF.
+  elicited CDF. The quantiles must include at least one credible limit
+  below 0.4 (40%) and at least one above 0.6 (60%).
 
 ## Value
 

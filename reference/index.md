@@ -3,8 +3,7 @@
 ## Computing prior data
 
 - [`priordata_opt_binomial()`](https://chjackson.github.io/priordata/reference/priordata_opt_binomial.md)
-  : Find optimal prior data for a binomial probability by numerical
-  search
+  : Find optimal prior data for the probability of a binary outcome
 - [`priordata_opt_normal()`](https://chjackson.github.io/priordata/reference/priordata_opt_normal.md)
   : Find optimal prior data for the expectation of a continuous outcome
 - [`priordata_conjugate_binomial()`](https://chjackson.github.io/priordata/reference/priordata_conjugate_binomial.md)
@@ -17,9 +16,6 @@
   : Fit a Beta distribution to a Monte Carlo sample
 - [`sample_fit_normal()`](https://chjackson.github.io/priordata/reference/sample_fit_normal.md)
   : Fit a Normal distribution to a Monte Carlo sample
-- [`binomial_opt_greedy()`](https://chjackson.github.io/priordata/reference/binomial_opt_greedy.md)
-  : Greedy optimisation procedure to find optimal binomially-distributed
-  prior data representing elicited judgements about a probability
 
 ## Checking prior data
 

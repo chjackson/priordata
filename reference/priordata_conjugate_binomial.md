@@ -6,9 +6,6 @@ quantiles by least squares on the CDF scale (as in `fitdist` from the
 [`sample_fit_beta`](https://chjackson.github.io/priordata/reference/sample_fit_beta.md)
 for the fit to the sample.
 
-The elicited information must include at least one credible limit below
-0.4 (40%) and at least one above 0.6 (60%).
-
 ## Usage
 
 ``` r
@@ -24,11 +21,13 @@ priordata_conjugate_binomial(sample_prior, elicited = NULL, beta_elic = NULL)
 - elicited:
 
   Data frame with columns `quantiles` and `probs`, giving points on the
-  elicited CDF.
+  elicited CDF. The quantiles must include at least one credible limit
+  below 0.4 (40%) and at least one above 0.6 (60%).
 
 - beta_elic:
 
-  TODOC
+  List with components `a` and `b` giving parameters of an elicited Beta
+  prior.
 
 ## Value
 

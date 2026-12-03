@@ -6,4 +6,5 @@ Arguments shared across priordata functions relating to binary outcomes
 
 - pdata:
 
-  Prior data (y and n)
+  Prior data, as a list or data frame with components `y` and `n`,
+  giving an outcome count and denominator respectively.

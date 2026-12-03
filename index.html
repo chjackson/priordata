@@ -5,7 +5,13 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Expressing prior judgements as data for Bayesian modelling • priordata</title>
-<script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- mathjax math --><script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script><script>
+  window.MathJax = {
+    chtml: {
+      fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
+    }
+  };
+</script><script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
@@ -68,10 +74,10 @@
 <div class="section level2">
 <h2 id="what-we-need-to-use-prior-data">What we need to use prior data<a class="anchor" aria-label="anchor" href="#what-we-need-to-use-prior-data"></a>
 </h2>
-<p>To construct prior data for a quantity of interest <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>, a function of the model parameters, we need to supply:</p>
+<p>To construct prior data for a quantity of interest <span class="math inline">\(\phi\)</span>, a function of the model parameters, we need to supply:</p>
 <ol style="list-style-type: lower-alpha">
-<li><p>elicited information for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>, as a set of quantiles and probabilities (e.g. a median and 95% credible interval).</p></li>
-<li><p>a sample from a prior distribution for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math> which <em>excludes</em> that elicited information. That is produced by defining a prior <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>v</mi></msub><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_v()</annotation></semantics></math> for the model parameters (typically vague), sampling from it and transforming to a sample for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>.</p></li>
+<li><p>elicited information for <span class="math inline">\(\phi\)</span>, as a set of quantiles and probabilities (e.g. a median and 95% credible interval).</p></li>
+<li><p>a sample from a prior distribution for <span class="math inline">\(\phi\)</span> which <em>excludes</em> that elicited information. That is produced by defining a prior <span class="math inline">\(p_v()\)</span> for the model parameters (typically vague), sampling from it and transforming to a sample for <span class="math inline">\(\phi\)</span>.</p></li>
 </ol>
 </div>
 <div class="section level2">
@@ -79,11 +85,11 @@
 </h2>
 <p>The main functions are:</p>
 <ul>
-<li><p><code>priordata_opt_binomial(sample_prior, elicited)</code> used when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math> is an binary outcome probability,</p></li>
-<li><p><code>priordata_opt_normal(sample_prior, elicited)</code> used when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math> is the expectation of a continuous quantity.</p></li>
+<li><p><code>priordata_opt_binomial(sample_prior, elicited)</code> used when <span class="math inline">\(\phi\)</span> is an binary outcome probability,</p></li>
+<li><p><code>priordata_opt_normal(sample_prior, elicited)</code> used when <span class="math inline">\(\phi\)</span> is the expectation of a continuous quantity.</p></li>
 </ul>
 <p>These return the prior data that best fit the elicited information.</p>
-<p>In each of these, <code>sample_prior</code> is a sample from the prior of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>, and <code>elicited</code> is a list with components <code>probs</code> and <code>quantiles</code>.</p>
+<p>In each of these, <code>sample_prior</code> is a sample from the prior of <span class="math inline">\(\phi\)</span>, and <code>elicited</code> is a list with components <code>probs</code> and <code>quantiles</code>.</p>
 <p>The vignettes give worked examples of constructing, checking and using prior data:</p>
 <ul>
 <li><p><code><a href="articles/example_normal.html">vignette("example_normal", package = "priordata")</a></code> for a <a href="articles/example_binary.html">binary outcome</a> probability.</p></li>

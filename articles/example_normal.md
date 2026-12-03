@@ -1,8 +1,6 @@
 # Examples of prior data: normal outcomes
 
-``` math
-\newcommand{\btheta}{\boldsymbol{\theta}}
-```
+\\ \newcommand{\btheta}{\boldsymbol{\theta}} \\
 
 This vignette gives a simple example of expressing priors as data using
 the `priordata` package.
@@ -30,37 +28,36 @@ outcome](https://chjackson.github.io/priordata/articles/example_binary.md).
 
 ## Preece-Baines human growth model
 
-A commmonly-used nonlinear model for height $`y`$ at age $`t`$
-(originally from Preece and Baines ([1978](#ref-preece1978new))) is
-$`y = h(t) + \epsilon`$, with $`\epsilon \sim N(0,\sigma^2)`$ and
+A commmonly-used nonlinear model for height \\y\\ at age \\t\\
+(originally from Preece and Baines ([1978](#ref-preece1978new))) is \\y
+= h(t) + \epsilon\\, with \\\epsilon \sim N(0,\sigma^2)\\ and
 
-``` math
-h(t) = h_1 - \frac{2(h_1 - h_0)}{\exp\{s_0(t - \gamma)\} + \exp\{s_1(t-\gamma)\}}
-```
+\\h(t) = h_1 - \frac{2(h_1 - h_0)}{\exp\\s_0(t - \gamma)\\ +
+\exp\\s_1(t-\gamma)\\}\\
 
-$`h_1`$ is the (asymptotically) fully-grown height, where $`h_0`$ is the
-height at some age $`\gamma`$ before reaching $`h_1`$, $`\gamma`$ is
-close to (but not equal to) the age of fastest growth, and $`s_0,s_1`$
+\\h_1\\ is the (asymptotically) fully-grown height, where \\h_0\\ is the
+height at some age \\\gamma\\ before reaching \\h_1\\, \\\gamma\\ is
+close to (but not equal to) the age of fastest growth, and \\s_0,s_1\\
 are related to the rates of growth in early childhood and in
 adolescence.
 
-The parameters are re-expressed as \$\btheta = (h_1, p_h, s_0, \delta_s,
-\gamma, \sigma)\$, with $`h_0=h_1 p_h`$, $`0< p_h < 1`$,
-$`s_1 = s_0 + \delta_s`$, $`\delta_s > 0`$, to enforce the constraints
-$`0 < h_0 < h_1`$ and $`s_1 > s_0`$. $`\gamma`$ is constrained to be
-between age 0 and 30 years.
+The parameters are re-expressed as \\\btheta = (h_1, p_h, s_0, \delta_s,
+\gamma, \sigma)\\, with \\h_0=h_1 p_h\\, \\0\< p_h \< 1\\, \\s_1 = s_0 +
+\delta_s\\, \\\delta_s \> 0\\, to enforce the constraints \\0 \< h_0 \<
+h_1\\ and \\s_1 \> s_0\\. \\\gamma\\ is constrained to be between age 0
+and 30 years.
 
 ## Elicited information for height
 
 We have the following elicited mean and standard deviation for height at
 ages 2, 8, 13, 18 and 30 years:
 
-> Note: The quantity of interest $`\phi`$ here that we have elicited is
+> Note: The quantity of interest \\\phi\\ here that we have elicited is
 > a prediction for an individual, not an average. So the elicited mean
 > and SD encapsulate all of: expectations about an individual’s height,
 > beliefs about the variation between individuals in height, and
 > uncertainty about the parameters of the height model. We want to
-> convert it into a prior dataset $`\overline{y},se`$, which we conceive
+> convert it into a prior dataset \\\overline{y},se\\, which we conceive
 > as a summarised synthetic dataset that the expert has oberved to come
 > up with their belief.
 
@@ -123,12 +120,12 @@ dp <- list(
 )
 ```
 
-We specify the following vague priors for the parameters \$\btheta\$:
-log-normal$`(\log(100), 0.7)`$ for $`h_1`$, log-normal$`(0, 0.5)`$ for
-$`s_0`$, log-normal$`(0, 0.5)`$ for $`\delta_s`$, Beta$`(1, 1)`$ for
-$`p_h`$, and U$`(0, 20)`$ for $`\gamma`$. These were designed to be as
+We specify the following vague priors for the parameters \\\btheta\\:
+log-normal\\(\log(100), 0.7)\\ for \\h_1\\, log-normal\\(0, 0.5)\\ for
+\\s_0\\, log-normal\\(0, 0.5)\\ for \\\delta_s\\, Beta\\(1, 1)\\ for
+\\p_h\\, and U\\(0, 20)\\ for \\\gamma\\. These were designed to be as
 weak as possible while avoiding computational overflow. We also suppose
-the measurement error $`\sigma`$ is expected to be low, with a
+the measurement error \\\sigma\\ is expected to be low, with a
 log-normal(0, 0.2) prior.
 
 We draw a sample from these priors, and convert them to priors for an
@@ -197,7 +194,7 @@ This is done using optimisation, inside the function
 > Internally, this uses the R function
 > [`optim()`](https://rdrr.io/r/stats/optim.html) to search over the
 > two-dimensional space of potential prior datasets
-> $`\overline{y},\log(se)`$. The search finds the data for which the
+> \\\overline{y},\log(se)\\. The search finds the data for which the
 > posterior best matches the elicited summaries when combined in a
 > Bayesian update with the vague prior.
 
@@ -215,11 +212,11 @@ pdata_opt
 ```
 
       age      ybar       se
-    1   2  87.43713 3.214556
-    2   8 130.61176 5.594570
-    3  13 160.87328 7.800656
-    4  18 172.46111 9.170449
-    5  30 171.92337 4.968611
+    1   2  88.70425 3.407119
+    2   8 129.26252 5.164069
+    3  13 160.88947 7.593807
+    4  18 172.91846 9.063502
+    5  30 172.46914 4.915022
 
 ## Checking the fit of the prior data
 
@@ -278,50 +275,50 @@ these posterior CDFs.
 Once the prior data have been derived, they can be included in an
 analysis of observed data, by jointly analysing the prior data and
 observed data under the vague prior. Suppose we want to analyse
-individual observations of height $`x_m`$ at ages $`t_m`$, from data
-points $`m=1,2,\ldots`$ taken from one or more individuals, ignoring
+individual observations of height \\x_m\\ at ages \\t_m\\, from data
+points \\m=1,2,\ldots\\ taken from one or more individuals, ignoring
 heterogeneity between individuals for the purpose of this illustration.
 
 In a prior data analysis, the individual observations are modelled
-jointly with the prior data, under shared parameters \$\btheta\$.
+jointly with the prior data, under shared parameters \\\btheta\\.
 
 The individual data are modelled here using the nonlinear growth model
 with normal error.
 
-\$x_m \sim N(h(t_m; \btheta), \sigma^2)\$
+\\x_m \sim N(h(t_m; \btheta), \sigma^2)\\
 
 The contribution of the prior data for a normal outcome will look
 slightly different depending on whether the elicited quantity is an
 *average* or an *individual-level* outcome.
 
-In both cases, $`\overline{y}`$ is modelled as normal with a mean given
-by the elicited quantity, and SD of $`se`$. The $`(\overline{y},se)`$
+In both cases, \\\overline{y}\\ is modelled as normal with a mean given
+by the elicited quantity, and SD of \\se\\. The \\(\overline{y},se)\\
 are conceived as the mean (with associated standard error) of a sample
 of imagined observations of a quantity of interest, where a larger
 sample gives a more confident elicitation, with a lower standard error
-$`se`$.
+\\se\\.
 
 - In the example above, the elicited quantity of interest was an
   *individual-level* outcome, so there is a two-level model for the
-  prior data at ages $`a_n: n=1,\ldots,5`$. First
+  prior data at ages \\a_n: n=1,\ldots,5\\. First
 
-  $`\overline{y}_n \sim N(\alpha_n, se_n)`$,
+  \\\overline{y}\_n \sim N(\alpha_n, se_n)\\,
 
-  where $`\alpha_n`$ is the actual height of an as-yet unobserved
+  where \\\alpha_n\\ is the actual height of an as-yet unobserved
   individual, which follows the model
 
-  \$\alpha_n \sim N(h(a_n, \btheta), \sigma)\$.
+  \\\alpha_n \sim N(h(a_n, \btheta), \sigma)\\.
 
 - If the quantity of interest was an *average*, this would collapse to a
   one-level model
 
-  \$\overline{y}\_n \sim N(h(a_n, \btheta), se_n)\$
+  \\\overline{y}\_n \sim N(h(a_n, \btheta), se_n)\\
 
-  Note the observational-level error term $`\sigma`$ from the parameters
+  Note the observational-level error term \\\sigma\\ from the parameters
   does not come into the one-level model.
 
-The $`x_m`$ and $`\overline{y}_n`$ can then be specified in Stan (or
-similar) using a model with shared parameters \$\btheta\$.
+The \\x_m\\ and \\\overline{y}\_n\\ can then be specified in Stan (or
+similar) using a model with shared parameters \\\btheta\\.
 
 Preece, MA, and MJ Baines. 1978. “A New Family of Mathematical Models
 Describing the Human Growth Curve.” *Annals of Human Biology* 5 (1):

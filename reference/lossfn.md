@@ -22,4 +22,5 @@ lossfn(proposed, true, loss = "mad")
 
 - loss:
 
-  `"mad"`, `"mse"` or `"rmse"`.
+  `"mad"` for mean absolute deviation, `"mse"` for mean squared error or
+  `"rmse"` for root mean squared error.

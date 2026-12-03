@@ -36,7 +36,7 @@ height_prior_sample(n = 1, priors = NULL, age = NULL, pred = "indiv")
 
 - age:
 
-  Vector of ages ?? or scalar
+  Vector of ages
 
 - pred:
 
@@ -45,4 +45,4 @@ height_prior_sample(n = 1, priors = NULL, age = NULL, pred = "indiv")
 
 ## Value
 
-Data frame in long format with columns for age, height and draw
+Data frame in long format with columns for `age`, `height` and `draw`.

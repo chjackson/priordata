@@ -33,30 +33,30 @@ soon as a preprint.
 
 ## What we need to use prior data
 
-To construct prior data for a quantity of interest $`\phi`$, a function
+To construct prior data for a quantity of interest \\\phi\\, a function
 of the model parameters, we need to supply:
 
-1.  elicited information for $`\phi`$, as a set of quantiles and
+1.  elicited information for \\\phi\\, as a set of quantiles and
     probabilities (e.g. a median and 95% credible interval).
 
-2.  a sample from a prior distribution for $`\phi`$ which *excludes*
+2.  a sample from a prior distribution for \\\phi\\ which *excludes*
     that elicited information. That is produced by defining a prior
-    $`p_v()`$ for the model parameters (typically vague), sampling from
-    it and transforming to a sample for $`\phi`$.
+    \\p_v()\\ for the model parameters (typically vague), sampling from
+    it and transforming to a sample for \\\phi\\.
 
 ## Functions provided in the priordata package
 
 The main functions are:
 
-- `priordata_opt_binomial(sample_prior, elicited)` used when $`\phi`$ is
+- `priordata_opt_binomial(sample_prior, elicited)` used when \\\phi\\ is
   an binary outcome probability,
 
-- `priordata_opt_normal(sample_prior, elicited)` used when $`\phi`$ is
+- `priordata_opt_normal(sample_prior, elicited)` used when \\\phi\\ is
   the expectation of a continuous quantity.
 
 These return the prior data that best fit the elicited information.
 
-In each of these, `sample_prior` is a sample from the prior of $`\phi`$,
+In each of these, `sample_prior` is a sample from the prior of \\\phi\\,
 and `elicited` is a list with components `probs` and `quantiles`.
 
 The vignettes give worked examples of constructing, checking and using

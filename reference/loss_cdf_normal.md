@@ -25,8 +25,7 @@ loss_cdf_normal(
 - pdata:
 
   Prior data, defined by an empirical mean and its standard error: a
-  list or data frame with components `ybar` and `se`, as returned by
-  [`priordata_conjugate_normal()`](https://chjackson.github.io/priordata/reference/priordata_conjugate_normal.md).
+  list or data frame with components `ybar` and `se`.
 
 - sample_prior:
 
@@ -39,11 +38,13 @@ loss_cdf_normal(
 - elicited:
 
   Data frame with columns `quantiles` and `probs`, giving points on the
-  elicited CDF.
+  elicited CDF. The quantiles must include at least one credible limit
+  below 0.4 (40%) and at least one above 0.6 (60%).
 
 - loss:
 
-  `"mad"`, `"mse"` or `"rmse"`.
+  `"mad"` for mean absolute deviation, `"mse"` for mean squared error or
+  `"rmse"` for root mean squared error.
 
 - mcse:
 
@@ -66,7 +67,9 @@ loss_cdf_normal(
 
 - diag:
 
-  Return importance sampling diagnostics, in particular Pareto k-hat.
+  If `TRUE`, then importance sampling diagnostics, as returned by
+  [`loo::psis()`](https://mc-stan.org/loo/reference/psis.html), are
+  included in the `"psis"` attribute of the result.
 
 ## Value
 
