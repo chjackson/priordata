@@ -89,13 +89,16 @@ and once for each bootstrap replicate if <code>mcse = "boot"</code>.</p></dd>
 
 <dt id="arg-elicited">elicited<a class="anchor" aria-label="anchor" href="#arg-elicited"></a></dt>
 <dd><p>Data frame with columns <code>quantiles</code> and <code>probs</code>,
-giving points on the elicited CDF.  The quantiles must include at
-least one credible limit below 0.4 (40%) and at least one above
-0.6 (60%).</p></dd>
+giving points on the elicited CDF: <code>probs</code> is the elicited
+probability that the quantity of interest is less than
+<code>quantiles</code>.  Both columns must be in ascending order, and <code>probs</code>
+must include at least one value below 0.4 and at least one above
+0.6.</p></dd>
 
 
 <dt id="arg-loss">loss<a class="anchor" aria-label="anchor" href="#arg-loss"></a></dt>
-<dd><p><code>"mad"</code> for mean absolute deviation, <code>"mse"</code> for mean squared error or <code>"rmse"</code> for root mean squared error.</p></dd>
+<dd><p><code>"mad"</code> for mean absolute deviation, <code>"mse"</code> for mean
+squared error or <code>"rmse"</code> for root mean squared error.</p></dd>
 
 
 <dt id="arg-mcse">mcse<a class="anchor" aria-label="anchor" href="#arg-mcse"></a></dt>
@@ -124,8 +127,9 @@ by <code><a href="https://mc-stan.org/loo/reference/psis.html" class="external-l
 With <code>mcse = "boot"</code> and <code>sample_prior</code> given as a vector, the
 attribute <code>"bias"</code> holds the bootstrap estimate of the bias, the
 mean of the bootstrap losses minus the loss.  Noise in the CDF
-estimates always inflates the loss, so this is positive, and
-matters when it is comparable to the loss.</p>
+estimates inflates the loss on average, since all the losses are
+convex, so this is typically positive.  It matters when it is
+comparable to the loss.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

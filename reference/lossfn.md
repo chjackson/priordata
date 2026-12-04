@@ -1,7 +1,9 @@
-# Loss used to compare elicited information about quantity of interest with the proposed equivalent under the prior data model
+# Loss comparing elicited and proposed information about the quantity of interest
 
-Loss used to compare elicited information about quantity of interest
-with the proposed equivalent under the prior data model
+Summarises the differences between two vectors as a single number: the
+mean absolute deviation, mean squared error or root mean squared error.
+Used to measure how well the posterior from the vague prior and a
+proposed prior dataset agrees with the elicited information.
 
 ## Usage
 
@@ -13,14 +15,18 @@ lossfn(proposed, true, loss = "mad")
 
 - proposed:
 
-  proposed quantity, typically the CDF under the prior data model at a
-  series of points
+  Proposed quantity, typically the posterior CDF under the proposed
+  prior data at a series of points.
 
 - true:
 
-  true quantity, typically the elicited CDF at those points
+  Target quantity, typically the elicited CDF at those points.
 
 - loss:
 
   `"mad"` for mean absolute deviation, `"mse"` for mean squared error or
   `"rmse"` for root mean squared error.
+
+## Value
+
+The loss, a single number.

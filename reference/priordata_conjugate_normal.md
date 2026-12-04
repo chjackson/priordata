@@ -1,11 +1,15 @@
-# Obtain normal prior data by conjugacy given elicited quantiles and a sample from the vague prior.
+# Obtain normal prior data by conjugacy given elicited quantiles and a sample from the vague prior
 
-The normal is fitted to the vague prior sample by setting the mean to
-the median, and setting the SD to the difference between the 2.5% and
-97.5% quantiles divided by `qnorm(0.975)`.
+A normal distribution is fitted to the vague prior sample as described
+in
+[`sample_fit_normal()`](https://chjackson.github.io/priordata/reference/sample_fit_normal.md),
+and another is fitted to the elicited quantiles by least squares on the
+CDF scale (as in `fitdist` from the `SHELF` package). The prior data
+`(ybar, se)` are those that update the first normal to the second by the
+conjugate normal-normal update with known variance.
 
-The normal is fitted to the elicited quantiles by least squares on the
-CDF scale (as in `fitdist` from the `SHELF` package).
+The elicited distribution must have a smaller SD than the normal fitted
+to the vague prior sample, otherwise an error is given.
 
 ## Usage
 
@@ -21,9 +25,11 @@ priordata_conjugate_normal(sample_prior, elicited)
 
 - elicited:
 
-  Data frame with columns `quantiles` and `probs`, giving points on the
-  elicited CDF. The quantiles must include at least one credible limit
-  below 0.4 (40%) and at least one above 0.6 (60%).
+  Either a data frame with columns `quantiles` and `probs`, as described
+  in
+  [`priordata_opt_normal()`](https://chjackson.github.io/priordata/reference/priordata_opt_normal.md),
+  or a list with components `mean` and `sd` (in that order), giving the
+  mean and SD of an elicited normal distribution directly.
 
 ## Value
 

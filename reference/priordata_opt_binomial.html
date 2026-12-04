@@ -5,9 +5,11 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Find optimal prior data for the probability of a binary outcome — priordata_opt_binomial"><meta name="description" content="Starts at the conjugate approximation to the prior data (priordata_conjugate_binomial) and searches for an improvement
-using a greedy optimisation algorithm."><meta property="og:description" content="Starts at the conjugate approximation to the prior data (priordata_conjugate_binomial) and searches for an improvement
-using a greedy optimisation algorithm."></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Find optimal prior data for the probability of a binary outcome — priordata_opt_binomial"><meta name="description" content="Starts at the conjugate approximation to the prior
+data (priordata_conjugate_binomial()) and searches for an
+improvement using a greedy optimisation algorithm."><meta property="og:description" content="Starts at the conjugate approximation to the prior
+data (priordata_conjugate_binomial()) and searches for an
+improvement using a greedy optimisation algorithm."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -46,8 +48,9 @@ using a greedy optimisation algorithm."></head><body>
     </div>
 
     <div class="ref-description section level2">
-    <p>Starts at the conjugate approximation to the prior data (<code><a href="priordata_conjugate_binomial.html">priordata_conjugate_binomial</a></code>) and searches for an improvement
-using a greedy optimisation algorithm.</p>
+    <p>Starts at the conjugate approximation to the prior
+data (<code><a href="priordata_conjugate_binomial.html">priordata_conjugate_binomial()</a></code>) and searches for an
+improvement using a greedy optimisation algorithm.</p>
     </div>
 
     <div class="section level2">
@@ -75,57 +78,61 @@ from the vague prior.</p></dd>
 
 <dt id="arg-elicited">elicited<a class="anchor" aria-label="anchor" href="#arg-elicited"></a></dt>
 <dd><p>Data frame with columns <code>quantiles</code> and <code>probs</code>,
-giving points on the elicited CDF.  The quantiles must include at
-least one credible limit below 0.4 (40%) and at least one above
-0.6 (60%).</p></dd>
+giving points on the elicited CDF: <code>probs</code> is the elicited
+probability that the quantity of interest is less than
+<code>quantiles</code>.  Both columns must be in ascending order, and <code>probs</code>
+must include at least one value below 0.4 and at least one above
+0.6.</p></dd>
 
 
 <dt id="arg-pdata-init">pdata_init<a class="anchor" aria-label="anchor" href="#arg-pdata-init"></a></dt>
-<dd><p>Data frame with components y n giving
-initial values</p></dd>
+<dd><p>Data frame with components <code>y</code> and <code>n</code> giving
+the initial values for the search.  By default, the conjugate
+approximation from <code><a href="priordata_conjugate_binomial.html">priordata_conjugate_binomial()</a></code>.</p></dd>
 
 
 <dt id="arg-w">w<a class="anchor" aria-label="anchor" href="#arg-w"></a></dt>
-<dd><p>half-width of window used to define the neighbourhood of
-points used in one iteration of the greedy search.  The loss is
-computed for all points inside this neighbourhood.</p></dd>
+<dd><p>Half-width of the window used to define the neighbourhood
+of points used in one iteration of the greedy search.  The loss
+is computed for all points inside this neighbourhood.</p></dd>
 
 
 <dt id="arg-loss">loss<a class="anchor" aria-label="anchor" href="#arg-loss"></a></dt>
-<dd><p><code>"mad"</code> for mean absolute deviation, <code>"mse"</code> for mean squared error or <code>"rmse"</code> for root mean squared error.</p></dd>
+<dd><p><code>"mad"</code> for mean absolute deviation, <code>"mse"</code> for mean
+squared error or <code>"rmse"</code> for root mean squared error.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
-<dd><p>logical: if <code>TRUE</code>, print progress of the search</p></dd>
+<dd><p>Logical: if <code>TRUE</code>, print progress of the search.</p></dd>
 
 
 <dt id="arg-diag">diag<a class="anchor" aria-label="anchor" href="#arg-diag"></a></dt>
-<dd><p>logical: return optimisation diagnostics</p></dd>
+<dd><p>Logical: return optimisation diagnostics.</p></dd>
 
 
 <dt id="arg-cdf-x">cdf_x<a class="anchor" aria-label="anchor" href="#arg-cdf-x"></a></dt>
 <dd><p>Vector of values for the outcome probability at which
-to evaluate the CDF, when <code>diag=TRUE</code>.  By default,
+to evaluate the CDF, when <code>diag = TRUE</code>.  By default,
 <code>ppoints(100)</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A data frame with one row, giving the optimal prior data.</p>
-<p>If <code>diag=TRUE</code> then an attribute <code>"diag"</code> is added,
-a list with components:</p>
-<p><code>loss</code> data frame with components <code>y</code>, <code>n</code> and <code>loss</code>, giving loss for each <code>y</code>, <code>n</code> pair visited</p>
-<p><code>sam</code> data frame of MCMC samples for the parameter of interest, with
-one row per <code>y</code>, <code>n</code> and MCMC sample</p>
-<p><code>cdf</code> data frame with components <code>y</code>, <code>n</code>, <code>x</code> and <code>cdf</code>, giving CDF of the
-parameter of interest at the ordinate given by <code>x</code></p>
-<p><code>opt</code>: data frame with one row, the row of <code>loss</code> with the minimum loss</p>
+    <p>A data frame with one row and columns <code>y</code> and <code>n</code>, the
+optimal prior data, and <code>loss</code>, the loss achieved by them.</p>
+<p>If <code>diag = TRUE</code> then an attribute <code>"diag"</code> is added, a list with
+components:</p>
+<p><code>loss</code>: data frame with components <code>y</code>, <code>n</code> and <code>loss</code>, giving the
+loss for each <code>y</code>, <code>n</code> pair visited.</p>
+<p><code>cdf</code>: data frame with components <code>y</code>, <code>n</code>, <code>x</code> and <code>cdf</code>, giving
+the posterior CDF of the quantity of interest at each value <code>x</code>
+from <code>cdf_x</code>, for each <code>y</code>, <code>n</code> pair visited.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The loss is defined by comparing the elicited CDF values
-with the posterior CDF values at the same quantiles.  The posterior
-is produced by combining the prior data with the vague
+with the posterior CDF values at the same quantiles.  The
+posterior is produced by combining the prior data with the vague
 prior.  Posterior CDF values are estimated by importance sampling.</p>
     </div>
 

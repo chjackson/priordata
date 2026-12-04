@@ -1,8 +1,10 @@
-# Find optimal prior data for the expectation of a continuous outcome
+# Find optimal prior data for a continuous quantity of interest
 
 Starts at the conjugate approximation to the prior data
-([`priordata_conjugate_normal`](https://chjackson.github.io/priordata/reference/priordata_conjugate_normal.md))
-and searches for an improvement using the Nelder-Mead method.
+([`priordata_conjugate_normal()`](https://chjackson.github.io/priordata/reference/priordata_conjugate_normal.md))
+and searches for an improvement using the Nelder-Mead method. The
+quantity of interest may be an expectation or an individual-level
+outcome.
 
 ## Usage
 
@@ -10,6 +12,7 @@ and searches for an improvement using the Nelder-Mead method.
 priordata_opt_normal(
   sample_prior,
   elicited,
+  pdata_init = NULL,
   loss = "mad",
   optim_control = NULL,
   ...
@@ -25,8 +28,10 @@ priordata_opt_normal(
 - elicited:
 
   Data frame with columns `quantiles` and `probs`, giving points on the
-  elicited CDF. The quantiles must include at least one credible limit
-  below 0.4 (40%) and at least one above 0.6 (60%).
+  elicited CDF: `probs` is the elicited probability that the quantity of
+  interest is less than `quantiles`. Both columns must be in ascending
+  order, and `probs` must include at least one value below 0.4 and at
+  least one above 0.6.
 
 - loss:
 
@@ -45,7 +50,8 @@ priordata_opt_normal(
 
 ## Value
 
-A data frame with one row, giving the optimal prior data.
+A data frame with one row and columns `ybar` and `se`, the optimal prior
+data.
 
 ## Details
 

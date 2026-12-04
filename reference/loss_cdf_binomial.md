@@ -38,8 +38,10 @@ loss_cdf_binomial(
 - elicited:
 
   Data frame with columns `quantiles` and `probs`, giving points on the
-  elicited CDF. The quantiles must include at least one credible limit
-  below 0.4 (40%) and at least one above 0.6 (60%).
+  elicited CDF: `probs` is the elicited probability that the quantity of
+  interest is less than `quantiles`. Both columns must be in ascending
+  order, and `probs` must include at least one value below 0.4 and at
+  least one above 0.6.
 
 - loss:
 
@@ -76,6 +78,6 @@ loss_cdf_binomial(
 The loss, with attribute `"mcse"` (unless `mcse = "none"`). With
 `mcse = "boot"` and `sample_prior` given as a vector, the attribute
 `"bias"` holds the bootstrap estimate of the bias, the mean of the
-bootstrap losses minus the loss. Noise in the CDF estimates always
-inflates the loss, so this is positive, and matters when it is
-comparable to the loss.
+bootstrap losses minus the loss. Noise in the CDF estimates inflates the
+loss on average, since all the losses are convex, so this is typically
+positive. It matters when it is comparable to the loss.

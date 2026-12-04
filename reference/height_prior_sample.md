@@ -1,7 +1,9 @@
-# Draw a sample from the prior for mean height in the Preece-Baines nonlinear growth model
+# Sample heights from the prior predictive distribution of the Preece-Baines growth model
 
-Draw a sample from the prior for mean height in the Preece-Baines
-nonlinear growth model
+Draws parameters of the Preece-Baines model
+([`PB1()`](https://chjackson.github.io/priordata/reference/PB1.md)) from
+their priors, and returns the implied height at each age, either for an
+individual (including the error) or the expected height.
 
 ## Usage
 
@@ -13,36 +15,40 @@ height_prior_sample(n = 1, priors = NULL, age = NULL, pred = "indiv")
 
 - n:
 
-  Number of draws
+  Number of draws.
 
 - priors:
 
-  List of prior parameters:
+  List of prior parameters. Any that are omitted take the default value
+  given in brackets.
 
-  `mh1`, `sh1` mean and standard deviation of `log(h1)`, where `h1` is
-  the asymptotic fully-grown height
+  `mh1`, `sh1` (`log(100)`, 0.7): mean and standard deviation of
+  `log(h1)`, where `h1` is the asymptotic fully-grown height.
 
-  `ph0a`, `ph0b` shape parameters for beta distribution of `h0`, the
-  height at age `gamma`, expressed as a proportion of `h1`.
+  `ph0a`, `ph0b` (1, 1): shape parameters of the Beta distribution of
+  `h0 / h1`, the height at age `gamma` expressed as a proportion of
+  `h1`.
 
-  `ms0`, `ss0` mean and standard deviation of `log(s0)`
+  `ms0`, `ss0` (0, 0.5): mean and standard deviation of `log(s0)`.
 
-  `mds`, `sds` mean and standard deviation of `log(s1)`
+  `mds`, `sds` (0, 0.5): mean and standard deviation of `log(s1 - s0)`.
 
-  `mingamma`, `maxgamma` minimum and maximum values for uniform
-  distribution of `gamma`
+  `mingamma`, `maxgamma` (0, 20): minimum and maximum of the uniform
+  distribution of `gamma`.
 
-  `msd`, `ssd` mean and standard deviation of error SD
+  `msd`, `ssd` (0, 0.2): mean and standard deviation of the log of the
+  error standard deviation.
 
 - age:
 
-  Vector of ages
+  Vector of ages. By default, `0:30`.
 
 - pred:
 
-  If `"indiv"`, then the individual-level height is sampled, including
-  the error. If `"mean"` then the average height is sampled.
+  If `"indiv"` (the default), then the individual-level height is
+  sampled, including the error. If `"mean"` then the expected height is
+  sampled.
 
 ## Value
 
-Data frame in long format with columns for `age`, `height` and `draw`.
+Data frame in long format with columns `age`, `height` and `draw`.

@@ -1,7 +1,7 @@
 # Fit a Beta distribution to a Monte Carlo sample
 
 Used by
-[`priordata_conjugate_binomial`](https://chjackson.github.io/priordata/reference/priordata_conjugate_binomial.md)
+[`priordata_conjugate_binomial()`](https://chjackson.github.io/priordata/reference/priordata_conjugate_binomial.md)
 to determine prior data for an outcome probability, using a conjugate
 approximation.
 
@@ -33,7 +33,7 @@ The Beta is fitted by least squares: the shape parameters minimise the
 sum of squared differences between the Beta CDF and the probabilities
 `probs`, evaluated at the sample quantiles for those probabilities. This
 is the same criterion used to fit the elicited quantiles in
-[`priordata_conjugate_binomial`](https://chjackson.github.io/priordata/reference/priordata_conjugate_binomial.md).
+[`priordata_conjugate_binomial()`](https://chjackson.github.io/priordata/reference/priordata_conjugate_binomial.md).
 Unlike maximum likelihood, it is well defined when the sample contains
 values of exactly 0 or 1, which happens when a vague prior gives
 probabilities that are numerically indistinguishable from 0 or 1.

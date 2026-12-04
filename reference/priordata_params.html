@@ -59,18 +59,22 @@ from the vague prior.</p></dd>
 
 <dt id="arg-elicited">elicited<a class="anchor" aria-label="anchor" href="#arg-elicited"></a></dt>
 <dd><p>Data frame with columns <code>quantiles</code> and <code>probs</code>,
-giving points on the elicited CDF.  The quantiles must include at
-least one credible limit below 0.4 (40%) and at least one above
-0.6 (60%).</p></dd>
+giving points on the elicited CDF: <code>probs</code> is the elicited
+probability that the quantity of interest is less than
+<code>quantiles</code>.  Both columns must be in ascending order, and <code>probs</code>
+must include at least one value below 0.4 and at least one above
+0.6.</p></dd>
 
 
 <dt id="arg-beta-elic">beta_elic<a class="anchor" aria-label="anchor" href="#arg-beta-elic"></a></dt>
-<dd><p>List with components <code>a</code> and <code>b</code> giving parameters
-of an elicited Beta prior.</p></dd>
+<dd><p>List with components <code>a</code> and <code>b</code> giving the
+parameters of a Beta distribution representing the elicited
+information, used instead of <code>elicited</code>.</p></dd>
 
 
 <dt id="arg-loss">loss<a class="anchor" aria-label="anchor" href="#arg-loss"></a></dt>
-<dd><p><code>"mad"</code> for mean absolute deviation, <code>"mse"</code> for mean squared error or <code>"rmse"</code> for root mean squared error.</p></dd>
+<dd><p><code>"mad"</code> for mean absolute deviation, <code>"mse"</code> for mean
+squared error or <code>"rmse"</code> for root mean squared error.</p></dd>
 
 </dl></div>
 

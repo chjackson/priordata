@@ -1,7 +1,7 @@
 # Find optimal prior data for the probability of a binary outcome
 
 Starts at the conjugate approximation to the prior data
-([`priordata_conjugate_binomial`](https://chjackson.github.io/priordata/reference/priordata_conjugate_binomial.md))
+([`priordata_conjugate_binomial()`](https://chjackson.github.io/priordata/reference/priordata_conjugate_binomial.md))
 and searches for an improvement using a greedy optimisation algorithm.
 
 ## Usage
@@ -28,18 +28,22 @@ priordata_opt_binomial(
 - elicited:
 
   Data frame with columns `quantiles` and `probs`, giving points on the
-  elicited CDF. The quantiles must include at least one credible limit
-  below 0.4 (40%) and at least one above 0.6 (60%).
+  elicited CDF: `probs` is the elicited probability that the quantity of
+  interest is less than `quantiles`. Both columns must be in ascending
+  order, and `probs` must include at least one value below 0.4 and at
+  least one above 0.6.
 
 - pdata_init:
 
-  Data frame with components y n giving initial values
+  Data frame with components `y` and `n` giving the initial values for
+  the search. By default, the conjugate approximation from
+  [`priordata_conjugate_binomial()`](https://chjackson.github.io/priordata/reference/priordata_conjugate_binomial.md).
 
 - w:
 
-  half-width of window used to define the neighbourhood of points used
-  in one iteration of the greedy search. The loss is computed for all
-  points inside this neighbourhood.
+  Half-width of the window used to define the neighbourhood of points
+  used in one iteration of the greedy search. The loss is computed for
+  all points inside this neighbourhood.
 
 - loss:
 
@@ -48,34 +52,31 @@ priordata_opt_binomial(
 
 - verbose:
 
-  logical: if `TRUE`, print progress of the search
+  Logical: if `TRUE`, print progress of the search.
 
 - diag:
 
-  logical: return optimisation diagnostics
+  Logical: return optimisation diagnostics.
 
 - cdf_x:
 
   Vector of values for the outcome probability at which to evaluate the
-  CDF, when `diag=TRUE`. By default, `ppoints(100)`.
+  CDF, when `diag = TRUE`. By default, `ppoints(100)`.
 
 ## Value
 
-A data frame with one row, giving the optimal prior data.
+A data frame with one row and columns `y` and `n`, the optimal prior
+data, and `loss`, the loss achieved by them.
 
-If `diag=TRUE` then an attribute `"diag"` is added, a list with
+If `diag = TRUE` then an attribute `"diag"` is added, a list with
 components:
 
-`loss` data frame with components `y`, `n` and `loss`, giving loss for
-each `y`, `n` pair visited
+`loss`: data frame with components `y`, `n` and `loss`, giving the loss
+for each `y`, `n` pair visited.
 
-`sam` data frame of MCMC samples for the parameter of interest, with one
-row per `y`, `n` and MCMC sample
-
-`cdf` data frame with components `y`, `n`, `x` and `cdf`, giving CDF of
-the parameter of interest at the ordinate given by `x`
-
-`opt`: data frame with one row, the row of `loss` with the minimum loss
+`cdf`: data frame with components `y`, `n`, `x` and `cdf`, giving the
+posterior CDF of the quantity of interest at each value `x` from
+`cdf_x`, for each `y`, `n` pair visited.
 
 ## Details
 
