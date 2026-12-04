@@ -8,7 +8,7 @@ individual (including the error) or the expected height.
 ## Usage
 
 ``` r
-height_prior_sample(n = 1, priors = NULL, age = NULL, pred = "indiv")
+height_prior_sample(n = 1, priors = NULL, age = NULL, dist = "pred")
 ```
 
 ## Arguments
@@ -43,11 +43,11 @@ height_prior_sample(n = 1, priors = NULL, age = NULL, pred = "indiv")
 
   Vector of ages. By default, `0:30`.
 
-- pred:
+- dist:
 
-  If `"indiv"` (the default), then the individual-level height is
-  sampled, including the error. If `"mean"` then the expected height is
-  sampled.
+  If `"pred"` (the default), this samples from the predictive
+  distribution of individual-level height, including the error. If
+  `"mean"` then the expected height is sampled.
 
 ## Value
 
