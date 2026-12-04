@@ -1,29 +1,32 @@
-##' Find optimal prior data for the expectation of a continuous outcome
-##'
-##' @description Starts at the conjugate approximation to the prior data
-##'   (\code{\link{priordata_conjugate_normal}}) and searches for an
-##'   improvement using the Nelder-Mead method.
-##'
-##' @details The loss is defined by comparing the elicited CDF values
-##' with the posterior CDF values at the same quantiles.  The posterior
-##' is the one produced by combining the prior data with the vague
-##' prior.  Posterior CDF values are estimated by importance sampling. 
-##'
-##' @inheritParams priordata_params
-##'
-##' @param optim_control List of control options passed as the `control`
-##' argument to [optim()].
-##'
-##' @param ... Further arguments passed to [optim()].
-##'
-##' 
-##' @return A data frame with one row, giving the optimal prior data.
-##' 
-##' @export
-priordata_opt_normal <- function(sample_prior, elicited, loss = "mad",
-                                 optim_control=NULL, ...){
-  pdata_conj <- priordata_conjugate_normal(sample_prior, elicited)
-  normal_opt(pdata_conj, sample_prior, elicited, loss, optim_control, ...)
+#' Find optimal prior data for a continuous quantity of interest
+#'
+#' @description Starts at the conjugate approximation to the prior
+#'   data ([priordata_conjugate_normal()]) and searches for an
+#'   improvement using the Nelder-Mead method.  The quantity of
+#'   interest may be an expectation or an individual-level outcome.
+#'
+#' @details The loss is defined by comparing the elicited CDF values
+#'   with the posterior CDF values at the same quantiles.  The
+#'   posterior is the one produced by combining the prior data with
+#'   the vague prior.  Posterior CDF values are estimated by importance
+#'   sampling.
+#'
+#' @inheritParams priordata_params
+#'
+#' @param optim_control List of control options passed as the
+#'   `control` argument to [optim()].
+#'
+#' @param ... Further arguments passed to [optim()].
+#'
+#' @return A data frame with one row and columns `ybar` and `se`, the
+#'   optimal prior data.
+#'
+#' @export
+priordata_opt_normal <- function(sample_prior, elicited, pdata_init=NULL,
+                                 loss = "mad", optim_control=NULL, ...){
+  if (is.null(pdata_init))
+    pdata_init <- priordata_conjugate_normal(sample_prior, elicited)
+  normal_opt(pdata_init, sample_prior, elicited, loss, optim_control, ...)
 }
 
 

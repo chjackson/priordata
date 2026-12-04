@@ -8,14 +8,18 @@
 from the vague prior.}
 
 \item{elicited}{Data frame with columns \code{quantiles} and \code{probs},
-giving points on the elicited CDF.  The quantiles must include at
-least one credible limit below 0.4 (40\%) and at least one above
-0.6 (60\%).}
+giving points on the elicited CDF: \code{probs} is the elicited
+probability that the quantity of interest is less than
+\code{quantiles}.  Both columns must be in ascending order, and \code{probs}
+must include at least one value below 0.4 and at least one above
+0.6.}
 
-\item{beta_elic}{List with components \code{a} and \code{b} giving parameters
-of an elicited Beta prior.}
+\item{beta_elic}{List with components \code{a} and \code{b} giving the
+parameters of a Beta distribution representing the elicited
+information, used instead of \code{elicited}.}
 
-\item{loss}{\code{"mad"} for mean absolute deviation, \code{"mse"} for mean squared error or \code{"rmse"} for root mean squared error.}
+\item{loss}{\code{"mad"} for mean absolute deviation, \code{"mse"} for mean
+squared error or \code{"rmse"} for root mean squared error.}
 }
 \description{
 Arguments shared across priordata functions

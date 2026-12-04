@@ -52,7 +52,8 @@ As \code{\link[=post_cdf_binomial]{post_cdf_binomial()}}.
 Computed by self-normalised importance sampling, with the sample
 from the vague prior as the proposal. The prior data are an
 empirical mean \code{ybar} with standard error \code{se}, so the likelihood
-of each prior draw \code{theta} is that of \code{ybar ~ N(theta, se)}.  The
+of each prior draw \code{theta} is that of \code{ybar ~ N(theta, se)}, a
+normal distribution with mean \code{theta} and standard deviation \code{se}.  The
 posterior CDF at \code{q} is estimated by the weighted proportion of
 prior draws that are less than or equal to \code{q}.
 }

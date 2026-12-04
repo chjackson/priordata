@@ -55,7 +55,8 @@ post_cdf_binomial <- function(sample_prior, pdata, q,
 #' Computed by self-normalised importance sampling, with the sample
 #' from the vague prior as the proposal. The prior data are an
 #' empirical mean `ybar` with standard error `se`, so the likelihood
-#' of each prior draw `theta` is that of `ybar ~ N(theta, se)`.  The
+#' of each prior draw `theta` is that of `ybar ~ N(theta, se)`, a
+#' normal distribution with mean `theta` and standard deviation `se`.  The
 #' posterior CDF at `q` is estimated by the weighted proportion of
 #' prior draws that are less than or equal to `q`.
 #'

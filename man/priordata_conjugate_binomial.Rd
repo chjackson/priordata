@@ -3,7 +3,7 @@
 \name{priordata_conjugate_binomial}
 \alias{priordata_conjugate_binomial}
 \title{Obtain binomial prior data by conjugacy given elicited quantiles
-and a sample from the vague prior.}
+and a sample from the vague prior}
 \usage{
 priordata_conjugate_binomial(sample_prior, elicited = NULL, beta_elic = NULL)
 }
@@ -12,20 +12,33 @@ priordata_conjugate_binomial(sample_prior, elicited = NULL, beta_elic = NULL)
 from the vague prior.}
 
 \item{elicited}{Data frame with columns \code{quantiles} and \code{probs},
-giving points on the elicited CDF.  The quantiles must include at
-least one credible limit below 0.4 (40\%) and at least one above
-0.6 (60\%).}
+giving points on the elicited CDF: \code{probs} is the elicited
+probability that the quantity of interest is less than
+\code{quantiles}.  Both columns must be in ascending order, and \code{probs}
+must include at least one value below 0.4 and at least one above
+0.6.}
 
-\item{beta_elic}{List with components \code{a} and \code{b} giving parameters
-of an elicited Beta prior.}
+\item{beta_elic}{List with components \code{a} and \code{b} giving the
+parameters of a Beta distribution representing the elicited
+information, used instead of \code{elicited}.}
 }
 \value{
-A data frame with the deduced prior data (as \code{y},\code{n}), and the
-parameters of the Beta prior and posterior.
+A data frame with one row and columns \code{y} and \code{n} (the
+prior data, rounded to the nearest integer), \code{aprior} and
+\code{bprior} (the parameters of the Beta fitted to the vague prior
+sample), and \code{apost} and \code{bpost} (the parameters of the Beta
+fitted to the elicited information).
 }
 \description{
 Beta distributions are fitted to both the sample and the elicited
 quantiles by least squares on the CDF scale (as in \code{fitdist} from
-the \code{SHELF} package).  See \code{\link{sample_fit_beta}} for the fit
-to the sample.
+the \code{SHELF} package).  See \code{\link[=sample_fit_beta]{sample_fit_beta()}} for the fit to the
+sample.  The prior data \verb{(y, n)} are those that update the
+Beta(\code{aprior}, \code{bprior}) fitted to the vague prior to the
+Beta(\code{apost}, \code{bpost}) fitted to the elicited information, that is
+\code{y = apost - aprior} and \code{n - y = bpost - bprior}, rounded to the
+nearest integer.
+
+If the elicited distribution is less informative than the vague
+prior, \code{y} or \code{n - y} is negative, and a warning is given.
 }

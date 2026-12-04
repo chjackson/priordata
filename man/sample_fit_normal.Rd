@@ -2,7 +2,7 @@
 % Please edit documentation in R/conjugate.R
 \name{sample_fit_normal}
 \alias{sample_fit_normal}
-\title{Fit a Normal distribution to a Monte Carlo sample}
+\title{Fit a normal distribution to a Monte Carlo sample}
 \usage{
 sample_fit_normal(sample_prior)
 }
@@ -11,15 +11,16 @@ sample_fit_normal(sample_prior)
 from the vague prior.}
 }
 \value{
-A data frame with components \code{mu} and \code{sigma}, the mean and standard deviation of the fitted Normal.
+A data frame with components \code{mu} and \code{sigma}, the mean and
+standard deviation of the fitted normal.
 }
 \description{
-Used by \code{\link{priordata_conjugate_normal}} to determine
-prior data for an expectation, using a conjugate approximation.
+Used by \code{\link[=priordata_conjugate_normal]{priordata_conjugate_normal()}} to determine prior data for
+a continuous quantity of interest, using a conjugate approximation.
 }
 \details{
-The Normal is fitted to the sample here by taking the
-mean as the median sample, and the SD as the difference between
-the 0.975 and 0.025 quantile, divided by about 4 (the
-difference between the corresponding normal quantiles).
+The normal is fitted to the sample by taking the mean as
+the sample median, and the SD as the difference between the 0.975
+and 0.025 sample quantiles, divided by \code{qnorm(0.975) - qnorm(0.025)} (about 3.92), the difference between the
+corresponding standard normal quantiles.
 }

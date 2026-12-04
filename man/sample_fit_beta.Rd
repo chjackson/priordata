@@ -14,21 +14,20 @@ from the vague prior.}
 Beta CDF is fitted to.}
 }
 \value{
-A data frame with components \code{a} and \code{b}, the shape parameters of
-the fitted Beta.
+A data frame with components \code{a} and \code{b}, the shape
+parameters of the fitted Beta.
 }
 \description{
-Used by \code{\link{priordata_conjugate_binomial}} to determine
-prior data for an outcome probability, using a conjugate
-approximation.
+Used by \code{\link[=priordata_conjugate_binomial]{priordata_conjugate_binomial()}} to determine prior data
+for an outcome probability, using a conjugate approximation.
 }
 \details{
 The Beta is fitted by least squares: the shape parameters minimise
 the sum of squared differences between the Beta CDF and the
 probabilities \code{probs}, evaluated at the sample quantiles for those
 probabilities.  This is the same criterion used to fit the elicited
-quantiles in \code{\link{priordata_conjugate_binomial}}.  Unlike
-maximum likelihood, it is well defined when the sample contains
-values of exactly 0 or 1, which happens when a vague prior gives
+quantiles in \code{\link[=priordata_conjugate_binomial]{priordata_conjugate_binomial()}}.  Unlike maximum
+likelihood, it is well defined when the sample contains values of
+exactly 0 or 1, which happens when a vague prior gives
 probabilities that are numerically indistinguishable from 0 or 1.
 }

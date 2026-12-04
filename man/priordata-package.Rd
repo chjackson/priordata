@@ -4,9 +4,9 @@
 \name{priordata-package}
 \alias{priordata-package}
 \alias{priordata}
-\title{The 'priordata' package.}
+\title{priordata: Expressing prior judgements as data for Bayesian modelling}
 \description{
-Tools for making and using prior data in Bayesian models
+Tools to aid with constructing and using prior data. In a Bayesian analysis with prior data, expert judgements for some quantity of interest are converted to synthetic data known as "prior data". The prior data is defined as the data that would update some vague prior to the expert judgements. The prior data can then be analysed jointly with observed data under this vague prior.
 }
 \seealso{
 Useful links:

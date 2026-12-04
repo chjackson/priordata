@@ -2,11 +2,12 @@
 % Please edit documentation in R/opt_normal.R
 \name{priordata_opt_normal}
 \alias{priordata_opt_normal}
-\title{Find optimal prior data for the expectation of a continuous outcome}
+\title{Find optimal prior data for a continuous quantity of interest}
 \usage{
 priordata_opt_normal(
   sample_prior,
   elicited,
+  pdata_init = NULL,
   loss = "mad",
   optim_control = NULL,
   ...
@@ -17,28 +18,34 @@ priordata_opt_normal(
 from the vague prior.}
 
 \item{elicited}{Data frame with columns \code{quantiles} and \code{probs},
-giving points on the elicited CDF.  The quantiles must include at
-least one credible limit below 0.4 (40\%) and at least one above
-0.6 (60\%).}
+giving points on the elicited CDF: \code{probs} is the elicited
+probability that the quantity of interest is less than
+\code{quantiles}.  Both columns must be in ascending order, and \code{probs}
+must include at least one value below 0.4 and at least one above
+0.6.}
 
-\item{loss}{\code{"mad"} for mean absolute deviation, \code{"mse"} for mean squared error or \code{"rmse"} for root mean squared error.}
+\item{loss}{\code{"mad"} for mean absolute deviation, \code{"mse"} for mean
+squared error or \code{"rmse"} for root mean squared error.}
 
-\item{optim_control}{List of control options passed as the \code{control}
-argument to \code{\link[=optim]{optim()}}.}
+\item{optim_control}{List of control options passed as the
+\code{control} argument to \code{\link[=optim]{optim()}}.}
 
 \item{...}{Further arguments passed to \code{\link[=optim]{optim()}}.}
 }
 \value{
-A data frame with one row, giving the optimal prior data.
+A data frame with one row and columns \code{ybar} and \code{se}, the
+optimal prior data.
 }
 \description{
-Starts at the conjugate approximation to the prior data
-(\code{\link{priordata_conjugate_normal}}) and searches for an
-improvement using the Nelder-Mead method.
+Starts at the conjugate approximation to the prior
+data (\code{\link[=priordata_conjugate_normal]{priordata_conjugate_normal()}}) and searches for an
+improvement using the Nelder-Mead method.  The quantity of
+interest may be an expectation or an individual-level outcome.
 }
 \details{
 The loss is defined by comparing the elicited CDF values
-with the posterior CDF values at the same quantiles.  The posterior
-is the one produced by combining the prior data with the vague
-prior.  Posterior CDF values are estimated by importance sampling.
+with the posterior CDF values at the same quantiles.  The
+posterior is the one produced by combining the prior data with
+the vague prior.  Posterior CDF values are estimated by importance
+sampling.
 }

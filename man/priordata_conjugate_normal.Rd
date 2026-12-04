@@ -3,7 +3,7 @@
 \name{priordata_conjugate_normal}
 \alias{priordata_conjugate_normal}
 \title{Obtain normal prior data by conjugacy given elicited quantiles
-and a sample from the vague prior.}
+and a sample from the vague prior}
 \usage{
 priordata_conjugate_normal(sample_prior, elicited)
 }
@@ -11,19 +11,23 @@ priordata_conjugate_normal(sample_prior, elicited)
 \item{sample_prior}{Vector of samples of the quantity of interest
 from the vague prior.}
 
-\item{elicited}{Data frame with columns \code{quantiles} and \code{probs},
-giving points on the elicited CDF.  The quantiles must include at
-least one credible limit below 0.4 (40\%) and at least one above
-0.6 (60\%).}
+\item{elicited}{Either a data frame with columns \code{quantiles} and
+\code{probs}, as described in \code{\link[=priordata_opt_normal]{priordata_opt_normal()}}, or a list with
+components \code{mean} and \code{sd} (in that order), giving the mean and
+SD of an elicited normal distribution directly.}
 }
 \value{
-A data frame with components \code{ybar} and \code{se}, the empirical mean and standard error comprising the prior data.
+A data frame with components \code{ybar} and \code{se}, the empirical
+mean and standard error comprising the prior data.
 }
 \description{
-The normal is fitted to the vague prior sample by setting the mean
-to the median, and setting the SD to the difference between the
-2.5\% and 97.5\% quantiles divided by \code{qnorm(0.975)}.
+A normal distribution is fitted to the vague prior sample as
+described in \code{\link[=sample_fit_normal]{sample_fit_normal()}}, and another is fitted to the
+elicited quantiles by least squares on the CDF scale (as in
+\code{fitdist} from the \code{SHELF} package).  The prior data \verb{(ybar, se)}
+are those that update the first normal to the second by the
+conjugate normal-normal update with known variance.
 
-The normal is fitted to the elicited quantiles by least squares on
-the CDF scale (as in \code{fitdist} from the \code{SHELF} package).
+The elicited distribution must have a smaller SD than the normal
+fitted to the vague prior sample, otherwise an error is given.
 }

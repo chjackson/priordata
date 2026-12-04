@@ -26,11 +26,14 @@ it is called.  If a function, it is called once for the estimate,
 and once for each bootstrap replicate if \code{mcse = "boot"}.}
 
 \item{elicited}{Data frame with columns \code{quantiles} and \code{probs},
-giving points on the elicited CDF.  The quantiles must include at
-least one credible limit below 0.4 (40\%) and at least one above
-0.6 (60\%).}
+giving points on the elicited CDF: \code{probs} is the elicited
+probability that the quantity of interest is less than
+\code{quantiles}.  Both columns must be in ascending order, and \code{probs}
+must include at least one value below 0.4 and at least one above
+0.6.}
 
-\item{loss}{\code{"mad"} for mean absolute deviation, \code{"mse"} for mean squared error or \code{"rmse"} for root mean squared error.}
+\item{loss}{\code{"mad"} for mean absolute deviation, \code{"mse"} for mean
+squared error or \code{"rmse"} for root mean squared error.}
 
 \item{mcse}{Method for the Monte Carlo standard error of the loss:
 

@@ -2,19 +2,28 @@
 % Please edit documentation in R/loss.R
 \name{lossfn}
 \alias{lossfn}
-\title{Loss used to compare elicited information about quantity of
-interest with the proposed equivalent under the prior data model}
+\title{Loss comparing elicited and proposed information about the quantity
+of interest}
 \usage{
 lossfn(proposed, true, loss = "mad")
 }
 \arguments{
-\item{proposed}{proposed quantity, typically the CDF under the prior data model at a series of points}
+\item{proposed}{Proposed quantity, typically the posterior CDF
+under the proposed prior data at a series of points.}
 
-\item{true}{true quantity, typically the elicited CDF at those points}
+\item{true}{Target quantity, typically the elicited CDF at those
+points.}
 
-\item{loss}{\code{"mad"} for mean absolute deviation, \code{"mse"} for mean squared error or \code{"rmse"} for root mean squared error.}
+\item{loss}{\code{"mad"} for mean absolute deviation, \code{"mse"} for mean
+squared error or \code{"rmse"} for root mean squared error.}
+}
+\value{
+The loss, a single number.
 }
 \description{
-Loss used to compare elicited information about quantity of
-interest with the proposed equivalent under the prior data model
+Summarises the differences between two vectors as a single number:
+the mean absolute deviation, mean squared error or root mean
+squared error.  Used to measure how well the posterior from the
+vague prior and a proposed prior dataset agrees with the elicited
+information.
 }

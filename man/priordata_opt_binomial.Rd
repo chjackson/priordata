@@ -20,50 +20,53 @@ priordata_opt_binomial(
 from the vague prior.}
 
 \item{elicited}{Data frame with columns \code{quantiles} and \code{probs},
-giving points on the elicited CDF.  The quantiles must include at
-least one credible limit below 0.4 (40\%) and at least one above
-0.6 (60\%).}
+giving points on the elicited CDF: \code{probs} is the elicited
+probability that the quantity of interest is less than
+\code{quantiles}.  Both columns must be in ascending order, and \code{probs}
+must include at least one value below 0.4 and at least one above
+0.6.}
 
-\item{pdata_init}{Data frame with components y n giving
-initial values}
+\item{pdata_init}{Data frame with components \code{y} and \code{n} giving
+the initial values for the search.  By default, the conjugate
+approximation from \code{\link[=priordata_conjugate_binomial]{priordata_conjugate_binomial()}}.}
 
-\item{w}{half-width of window used to define the neighbourhood of
-points used in one iteration of the greedy search.  The loss is
-computed for all points inside this neighbourhood.}
+\item{w}{Half-width of the window used to define the neighbourhood
+of points used in one iteration of the greedy search.  The loss
+is computed for all points inside this neighbourhood.}
 
-\item{loss}{\code{"mad"} for mean absolute deviation, \code{"mse"} for mean squared error or \code{"rmse"} for root mean squared error.}
+\item{loss}{\code{"mad"} for mean absolute deviation, \code{"mse"} for mean
+squared error or \code{"rmse"} for root mean squared error.}
 
-\item{verbose}{logical: if \code{TRUE}, print progress of the search}
+\item{verbose}{Logical: if \code{TRUE}, print progress of the search.}
 
-\item{diag}{logical: return optimisation diagnostics}
+\item{diag}{Logical: return optimisation diagnostics.}
 
 \item{cdf_x}{Vector of values for the outcome probability at which
-to evaluate the CDF, when \code{diag=TRUE}.  By default,
+to evaluate the CDF, when \code{diag = TRUE}.  By default,
 \code{ppoints(100)}.}
 }
 \value{
-A data frame with one row, giving the optimal prior data.
+A data frame with one row and columns \code{y} and \code{n}, the
+optimal prior data, and \code{loss}, the loss achieved by them.
 
-If \code{diag=TRUE} then an attribute \code{"diag"} is added,
-a list with components:
+If \code{diag = TRUE} then an attribute \code{"diag"} is added, a list with
+components:
 
-\code{loss} data frame with components \code{y}, \code{n} and \code{loss}, giving loss for each \code{y}, \code{n} pair visited
+\code{loss}: data frame with components \code{y}, \code{n} and \code{loss}, giving the
+loss for each \code{y}, \code{n} pair visited.
 
-\code{sam} data frame of MCMC samples for the parameter of interest, with
-one row per \code{y}, \code{n} and MCMC sample
-
-\code{cdf} data frame with components \code{y}, \code{n}, \code{x} and \code{cdf}, giving CDF of the
-parameter of interest at the ordinate given by \code{x}
-
-\code{opt}: data frame with one row, the row of \code{loss} with the minimum loss
+\code{cdf}: data frame with components \code{y}, \code{n}, \code{x} and \code{cdf}, giving
+the posterior CDF of the quantity of interest at each value \code{x}
+from \code{cdf_x}, for each \code{y}, \code{n} pair visited.
 }
 \description{
-Starts at the conjugate approximation to the prior data (\code{\link{priordata_conjugate_binomial}}) and searches for an improvement
-using a greedy optimisation algorithm.
+Starts at the conjugate approximation to the prior
+data (\code{\link[=priordata_conjugate_binomial]{priordata_conjugate_binomial()}}) and searches for an
+improvement using a greedy optimisation algorithm.
 }
 \details{
 The loss is defined by comparing the elicited CDF values
-with the posterior CDF values at the same quantiles.  The posterior
-is produced by combining the prior data with the vague
+with the posterior CDF values at the same quantiles.  The
+posterior is produced by combining the prior data with the vague
 prior.  Posterior CDF values are estimated by importance sampling.
 }

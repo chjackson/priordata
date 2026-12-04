@@ -68,15 +68,15 @@ fit_beta_lsq <- function(vals, probs, start){
   res
 }
 
-##' Fit a Normal distribution to elicited probabilities
+##' Fit a normal distribution to elicited probabilities
 ##'
 ##' Simplified version of `SHELF::fitdist`, restricted to a single expert
-##' and a Normal distribution.  Gives the same answer as
+##' and a normal distribution.  Gives the same answer as
 ##' `SHELF::fitdist(vals, probs)$Normal`.
 ##'
 ##' The mean and standard deviation are chosen to minimise the sum of
 ##' squared differences between the elicited probabilities and the
-##' Normal CDF at `vals`.
+##' normal CDF at `vals`.
 ##'
 ##' @param vals Vector of elicited values (e.g. quantiles), in ascending
 ##'   order.
@@ -94,9 +94,9 @@ fit_normal_elic <- function(vals, probs){
   fit_normal_lsq(el$vals, el$probs, start = c(el$mean, sqrt(el$var)))
 }
 
-##' Least-squares fit of a Normal distribution to points on its CDF
+##' Least-squares fit of a normal distribution to points on its CDF
 ##'
-##' The Normal counterpart of `fit_beta_lsq()`: finds the Normal
+##' The normal counterpart of `fit_beta_lsq()`: finds the normal
 ##' distribution whose CDF is closest, in the sum of squares, to the
 ##' given points.  It is the same objective as `SHELF::fitdist`,
 ##' minimised by Nelder-Mead over the mean and log standard deviation.
@@ -104,7 +104,7 @@ fit_normal_elic <- function(vals, probs){
 ##' @param vals Vector of values.
 ##'
 ##' @param probs Vector of the same length as `vals`, giving the target
-##'   values of the Normal CDF at `vals`.
+##'   values of the normal CDF at `vals`.
 ##'
 ##' @param start Starting values for the mean and standard deviation.
 ##'
@@ -118,18 +118,18 @@ fit_normal_lsq <- function(vals, probs, start){
   }
   fit <- optim(c(start[1], log(start[2])), normal_error)
   if (fit$convergence != 0)
-    warning("optim did not converge when fitting the Normal distribution")
+    warning("optim did not converge when fitting the normal distribution")
 
   res <- list(mu = fit$par[1], sigma = exp(fit$par[2]))
   attr(res, "ssq") <- fit$value
   res
 }
 
-##' Check elicited values and probabilities, and approximate them by a Normal
+##' Check elicited values and probabilities, and approximate them by a normal
 ##'
 ##' Shared by `fit_beta_elic()` and `fit_normal_elic()`.  Applies the
 ##' same checks as `SHELF::fitdist`, drops probabilities of exactly 0
-##' or 1, and computes the mean and variance of the Normal distribution
+##' or 1, and computes the mean and variance of the normal distribution
 ##' passing through the outermost remaining points, which are used as
 ##' starting values for the fits.
 ##'

@@ -2,37 +2,47 @@
 % Please edit documentation in R/height.R
 \name{height_prior_sample}
 \alias{height_prior_sample}
-\title{Draw a sample from the prior for mean height in the Preece-Baines nonlinear growth model}
+\title{Sample heights from the prior predictive distribution of the
+Preece-Baines growth model}
 \usage{
 height_prior_sample(n = 1, priors = NULL, age = NULL, pred = "indiv")
 }
 \arguments{
-\item{n}{Number of draws}
+\item{n}{Number of draws.}
 
-\item{priors}{List of prior parameters:
+\item{priors}{List of prior parameters.  Any that are omitted take
+the default value given in brackets.
 
-\code{mh1}, \code{sh1} mean and standard deviation of \code{log(h1)}, where \code{h1} is the
-asymptotic fully-grown height
+\code{mh1}, \code{sh1} (\code{log(100)}, 0.7): mean and standard deviation of
+\code{log(h1)}, where \code{h1} is the asymptotic fully-grown height.
 
-\code{ph0a}, \code{ph0b} shape parameters for beta distribution of \code{h0}, the height
-at age \code{gamma}, expressed as a proportion of \code{h1}.
+\code{ph0a}, \code{ph0b} (1, 1): shape parameters of the Beta distribution
+of \code{h0 / h1}, the height at age \code{gamma} expressed as a proportion
+of \code{h1}.
 
-\code{ms0}, \code{ss0} mean and standard deviation of \code{log(s0)}
+\code{ms0}, \code{ss0} (0, 0.5): mean and standard deviation of \code{log(s0)}.
 
-\code{mds}, \code{sds} mean and standard deviation of \code{log(s1)}
+\code{mds}, \code{sds} (0, 0.5): mean and standard deviation of
+\code{log(s1 - s0)}.
 
-\code{mingamma}, \code{maxgamma} minimum and maximum values for uniform distribution of \code{gamma}
+\code{mingamma}, \code{maxgamma} (0, 20): minimum and maximum of the uniform
+distribution of \code{gamma}.
 
-\code{msd}, \code{ssd} mean and standard deviation of error SD}
+\code{msd}, \code{ssd} (0, 0.2): mean and standard deviation of the log of
+the error standard deviation.}
 
-\item{age}{Vector of ages}
+\item{age}{Vector of ages.  By default, \code{0:30}.}
 
-\item{pred}{If \code{"indiv"}, then the individual-level height is sampled, including
-the error.   If \code{"mean"} then the average height is sampled.}
+\item{pred}{If \code{"indiv"} (the default), then the individual-level
+height is sampled, including the error.  If \code{"mean"} then the
+expected height is sampled.}
 }
 \value{
-Data frame in long format with columns for \code{age}, \code{height} and \code{draw}.
+Data frame in long format with columns \code{age}, \code{height} and
+\code{draw}.
 }
 \description{
-Draw a sample from the prior for mean height in the Preece-Baines nonlinear growth model
+Draws parameters of the Preece-Baines model (\code{\link[=PB1]{PB1()}}) from their
+priors, and returns the implied height at each age, either for an
+individual (including the error) or the expected height.
 }

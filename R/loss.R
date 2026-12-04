@@ -25,8 +25,9 @@
 #'   With `mcse = "boot"` and `sample_prior` given as a vector, the
 #'   attribute `"bias"` holds the bootstrap estimate of the bias, the
 #'   mean of the bootstrap losses minus the loss.  Noise in the CDF
-#'   estimates always inflates the loss, so this is positive, and
-#'   matters when it is comparable to the loss.
+#'   estimates inflates the loss on average, since all the losses are
+#'   convex, so this is typically positive.  It matters when it is
+#'   comparable to the loss.
 #'
 #' @export
 loss_cdf_binomial <- function(pdata, sample_prior, elicited, loss = "mad",
@@ -106,20 +107,31 @@ loss_is <- function(sample_prior, loglik, elicited, loss, mcse, B,
 }
 
 
-#' Loss used to compare elicited information about quantity of
-#' interest with the proposed equivalent under the prior data model
+#' Loss comparing elicited and proposed information about the quantity
+#' of interest
 #'
-#' @param proposed proposed quantity, typically the CDF under the prior data model at a series of points
+#' Summarises the differences between two vectors as a single number:
+#' the mean absolute deviation, mean squared error or root mean
+#' squared error.  Used to measure how well the posterior from the
+#' vague prior and a proposed prior dataset agrees with the elicited
+#' information.
 #'
-#' @param true true quantity, typically the elicited CDF at those points
+#' @param proposed Proposed quantity, typically the posterior CDF
+#'   under the proposed prior data at a series of points.
+#'
+#' @param true Target quantity, typically the elicited CDF at those
+#'   points.
 #'
 #' @inheritParams priordata_params
-#' 
+#'
+#' @return The loss, a single number.
+#'
 #' @export
 lossfn <- function(proposed, true, loss="mad"){
   switch(loss,
          "mse" = mean((proposed - true)^2),
          "rmse" = sqrt(mean((proposed - true)^2)),
-         "mad" = mean(abs(proposed - true))
+         "mad" = mean(abs(proposed - true)),
+         stop("`loss` must be \"mad\", \"mse\" or \"rmse\"")
          )
 }
