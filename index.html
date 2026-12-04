@@ -66,6 +66,7 @@
 <li><p>Prior probability judgements for some quantity of interest are converted to a synthetic dataset known as <strong>prior data</strong>.</p></li>
 <li><p>The prior data and the observed data are analysed jointly under a prior that excludes the judgements specified in step 1. Typically this will be a vague prior.</p></li>
 </ol>
+<p>Thus we can interpret the prior data as what the expert observed to update their judgements from the vague prior to the informed judgement.</p>
 <p>This technique is particularly useful when we cannot easily elicit priors for the model parameters, but we can elicit a prior for some function of those parameters.</p>
 <p>For example, in very flexible or nonlinear models, such as flexible parametric survival models, the parameters generally do not have applied meanings. On the other hand, in most applications, we know a little beforehand about what we are studying. In survival analysis, we might be able to make judgements about survival probabilities at some time, or the survival time.</p>
 <p>The <code>priordata</code> package provides tools to construct prior data.</p>
@@ -77,7 +78,7 @@
 <p>To construct prior data for a quantity of interest <span class="math inline">\(\phi\)</span>, a function of the model parameters, we need to supply:</p>
 <ol style="list-style-type: lower-alpha">
 <li><p>elicited information for <span class="math inline">\(\phi\)</span>, as a set of quantiles and probabilities (e.g. a median and 95% credible interval).</p></li>
-<li><p>a sample from a prior distribution for <span class="math inline">\(\phi\)</span> which <em>excludes</em> that elicited information. That is produced by defining a prior <span class="math inline">\(p_v()\)</span> for the model parameters (typically vague), sampling from it and transforming to a sample for <span class="math inline">\(\phi\)</span>.</p></li>
+<li><p>a sample from a prior distribution for <span class="math inline">\(\phi\)</span> which <em>excludes</em> that elicited information. This is produced by defining a prior <span class="math inline">\(p_v()\)</span> for the model parameters (typically vague), sampling from it and transforming to a sample for <span class="math inline">\(\phi\)</span>.</p></li>
 </ol>
 </div>
 <div class="section level2">
@@ -85,15 +86,15 @@
 </h2>
 <p>The main functions are:</p>
 <ul>
-<li><p><code>priordata_opt_binomial(sample_prior, elicited)</code> used when <span class="math inline">\(\phi\)</span> is an binary outcome probability,</p></li>
+<li><p><code>priordata_opt_binomial(sample_prior, elicited)</code> used when <span class="math inline">\(\phi\)</span> is a binary outcome probability,</p></li>
 <li><p><code>priordata_opt_normal(sample_prior, elicited)</code> used when <span class="math inline">\(\phi\)</span> is the expectation of a continuous quantity.</p></li>
 </ul>
 <p>These return the prior data that best fit the elicited information.</p>
-<p>In each of these, <code>sample_prior</code> is a sample from the prior of <span class="math inline">\(\phi\)</span>, and <code>elicited</code> is a list with components <code>probs</code> and <code>quantiles</code>.</p>
+<p>In each of these, <code>sample_prior</code> is a sample from the prior of <span class="math inline">\(\phi\)</span>, and <code>elicited</code> is a data frame or list with components <code>probs</code> and <code>quantiles</code>.</p>
 <p>The vignettes give worked examples of constructing, checking and using prior data:</p>
 <ul>
-<li><p><code><a href="articles/example_normal.html">vignette("example_normal", package = "priordata")</a></code> for a <a href="articles/example_binary.html">binary outcome</a> probability.</p></li>
-<li><p><code><a href="articles/example_normal.html">vignette("example_normal", package = "priordata")</a></code> for a <a href="articles/example_normal.html">continuous outcome</a> expectation.</p></li>
+<li><p><code><a href="articles/example_binary.html">vignette("example_binary", package = "priordata")</a></code> for a <a href="https://chjackson.github.io/priordata/articles/example_binary.html">binary outcome</a> probability.</p></li>
+<li><p><code><a href="articles/example_normal.html">vignette("example_normal", package = "priordata")</a></code> for a <a href="https://chjackson.github.io/priordata/articles/example_normal.html">continuous outcome</a> expectation.</p></li>
 </ul>
 </div>
 </div>

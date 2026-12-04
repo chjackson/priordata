@@ -1,6 +1,6 @@
 # Examples of prior data: normal outcomes
 
-\\ \newcommand{\btheta}{\boldsymbol{\theta}} \\
+\\ \newcommand{\btheta}{𝜽} \\
 
 This vignette gives a simple example of expressing priors as data using
 the `priordata` package.
@@ -17,9 +17,9 @@ programming language such as Stan.
 The prior data is any dataset that would update the vague prior to the
 substantive information.
 
-Here we illustrate the use of prior data to express judgements about the
-**expectation of a continuous outcome**, where this is a complex
-function of the parameters of a nonlinear model.
+Here we illustrate the use of prior data to express judgements about a
+**continuous outcome** (an expectation or individual-level value) where
+this is a complex function of the parameters of a nonlinear model.
 
 See
 [`vignette("example_binary", package = "priordata")`](https://chjackson.github.io/priordata/articles/example_binary.md)
@@ -28,7 +28,7 @@ outcome](https://chjackson.github.io/priordata/articles/example_binary.md).
 
 ## Preece-Baines human growth model
 
-A commmonly-used nonlinear model for height \\y\\ at age \\t\\
+A commonly-used nonlinear model for height \\y\\ at age \\t\\
 (originally from Preece and Baines ([1978](#ref-preece1978new))) is \\y
 = h(t) + \epsilon\\, with \\\epsilon \sim N(0,\sigma^2)\\ and
 
@@ -44,8 +44,7 @@ adolescence.
 The parameters are re-expressed as \\\btheta = (h_1, p_h, s_0, \delta_s,
 \gamma, \sigma)\\, with \\h_0=h_1 p_h\\, \\0\< p_h \< 1\\, \\s_1 = s_0 +
 \delta_s\\, \\\delta_s \> 0\\, to enforce the constraints \\0 \< h_0 \<
-h_1\\ and \\s_1 \> s_0\\. \\\gamma\\ is constrained to be between age 0
-and 30 years.
+h_1\\ and \\s_1 \> s_0\\.
 
 ## Elicited information for height
 
@@ -58,18 +57,8 @@ ages 2, 8, 13, 18 and 30 years:
 > beliefs about the variation between individuals in height, and
 > uncertainty about the parameters of the height model. We want to
 > convert it into a prior dataset \\\overline{y},se\\, which we conceive
-> as a summarised synthetic dataset that the expert has oberved to come
+> as a summarised synthetic dataset that the expert has observed to come
 > up with their belief.
-
-``` r
-
-height_elic <- data.frame(
-  age = c(2, 8, 13, 18, 30),
-  mean = c(88, 130, 160, 172, 172),
-  sd = c(3.5, 5.5, 8, 9.5, 5)
-) |>
-  dplyr::mutate(lower = mean - 1.96 * sd, upper = mean + 1.96 * sd)
-```
 
 For the `priordata` package, we need the elicited information in the
 form of probabilities and quantiles for an elicited distribution. This
@@ -150,7 +139,7 @@ Show code
 ``` r
 
 plot_height_vague_priors <- function(priorsample_ht_age){
-  brks <- labs <- c(20, 50, 100, 150, 200)
+  brks <- labs <- c(50, 100, 150, 200)
 
   sla <- priorsample_ht_age |> group_by(age) 
   interval95 <- sla |> median_qi(height)
@@ -176,12 +165,12 @@ plot_height_vague_priors <- function(priorsample_ht_age){
 plot_height_vague_priors(priorsample_ht_age)
 ```
 
-![](example_normal_files/figure-html/unnamed-chunk-4-1.png)
+![](example_normal_files/figure-html/unnamed-chunk-5-1.png)
 
 ## Deriving prior data
 
 For each of the five ages in the elicited information, the prior data is
-derived given two sources of information about individual height in that
+derived given two sources of information about individual height at that
 age:
 
 - a sample from the vague prior, `sample_prior`
@@ -212,20 +201,21 @@ pdata_opt
 ```
 
       age      ybar       se
-    1   2  88.70425 3.407119
-    2   8 129.26252 5.164069
-    3  13 160.88947 7.593807
-    4  18 172.91846 9.063502
-    5  30 172.46914 4.915022
+    1   2  88.26682 3.462297
+    2   8 129.71877 4.900031
+    3  13 160.24740 7.878941
+    4  18 173.40686 9.230862
+    5  30 172.47666 4.972565
 
 ## Checking the fit of the prior data
 
-Similarly to the [binomial
+Similarly to the [binary
 example](https://chjackson.github.io/priordata/articles/example_binary.md),
 the function
 [`post_cdf_normal()`](https://chjackson.github.io/priordata/reference/post_cdf_normal.md)
 can be used to evaluate the CDF of a posterior resulting from a
-combination of a vague prior with prior data for a normal expectation.
+combination of a vague prior with prior data in a model for a continuous
+outcome.
 
 This is used below to construct a plot checking that the prior data
 reproduces the elicited median and credible intervals (when combined
@@ -260,11 +250,11 @@ ggplot(cdfs, aes(x=x, y=cdf, group=age, col=age)) +
              size=3)
 ```
 
-![](example_normal_files/figure-html/unnamed-chunk-6-1.png)
+![](example_normal_files/figure-html/unnamed-chunk-7-1.png)
 
 Note the slightly jagged lines due to Monte Carlo error. Smoother
 estimates could be produced with a larger sample from the vague prior.
-As explained in the [binomial
+As explained in the [binary
 example](https://chjackson.github.io/priordata/articles/example_binary.md),
 we can also pass `diag=TRUE` to `post_cdf_normal` for a more thorough
 check, that is, of the importance sampling procedure used to derive
@@ -275,9 +265,9 @@ these posterior CDFs.
 Once the prior data have been derived, they can be included in an
 analysis of observed data, by jointly analysing the prior data and
 observed data under the vague prior. Suppose we want to analyse
-individual observations of height \\x_m\\ at ages \\t_m\\, from data
-points \\m=1,2,\ldots\\ taken from one or more individuals, ignoring
-heterogeneity between individuals for the purpose of this illustration.
+observations of height \\x_m\\ at ages \\t_m\\, from data points
+\\m=1,2,\ldots\\ from one individual, ignoring heterogeneity between
+individuals for the purpose of this illustration.
 
 In a prior data analysis, the individual observations are modelled
 jointly with the prior data, under shared parameters \\\btheta\\.
@@ -302,20 +292,20 @@ sample gives a more confident elicitation, with a lower standard error
   *individual-level* outcome, so there is a two-level model for the
   prior data at ages \\a_n: n=1,\ldots,5\\. First
 
-  \\\overline{y}\_n \sim N(\alpha_n, se_n)\\,
+  \\\overline{y}\_n \sim N(\alpha_n, se_n^2)\\,
 
   where \\\alpha_n\\ is the actual height of an as-yet unobserved
   individual, which follows the model
 
-  \\\alpha_n \sim N(h(a_n, \btheta), \sigma)\\.
+  \\\alpha_n \sim N(h(a_n; \btheta), \sigma^2)\\.
 
 - If the quantity of interest was an *average*, this would collapse to a
   one-level model
 
-  \\\overline{y}\_n \sim N(h(a_n, \btheta), se_n)\\
+  \\\overline{y}\_n \sim N(h(a_n; \btheta), se_n^2)\\
 
-  Note the observational-level error term \\\sigma\\ from the parameters
-  does not come into the one-level model.
+Note the observation-level error term \\\sigma\\ from the parameters
+does not come into the one-level model.
 
 The \\x_m\\ and \\\overline{y}\_n\\ can then be specified in Stan (or
 similar) using a model with shared parameters \\\btheta\\.

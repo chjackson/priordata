@@ -75,39 +75,30 @@
 
     <div class="hidden">
 <p><span class="math display">\[
-\newcommand{\btheta}{\boldsymbol{\theta}}
+\newcommand{\btheta}{𝜽}
 \]</span></p>
 </div>
 <p>This vignette gives a simple example of expressing priors as data using the <code>priordata</code> package.</p>
 <p>This is done when we have substantive information about a function of parameters, but it is hard to specify this information on the parameters directly.</p>
 <p>In a prior data analysis, this information is converted to a synthetic “prior dataset”, to be analysed jointly with the observed data under a vague prior. This would generally be done using a probabilistic programming language such as Stan.</p>
 <p>The prior data is any dataset that would update the vague prior to the substantive information.</p>
-<p>Here we illustrate the use of prior data to express judgements about the <strong>expectation of a continuous outcome</strong>, where this is a complex function of the parameters of a nonlinear model.</p>
+<p>Here we illustrate the use of prior data to express judgements about a <strong>continuous outcome</strong> (an expectation or individual-level value) where this is a complex function of the parameters of a nonlinear model.</p>
 <p>See <code><a href="../articles/example_binary.html">vignette("example_binary", package = "priordata")</a></code> for an example with judgements about the probability of a <a href="example_binary.html">binary outcome</a>.</p>
 <section class="level2"><h2 id="preece-baines-human-growth-model">Preece-Baines human growth model<a class="anchor" aria-label="anchor" href="#preece-baines-human-growth-model"></a>
 </h2>
-<p>A commmonly-used nonlinear model for height <span class="math inline">\(y\)</span> at age <span class="math inline">\(t\)</span> (originally from <span class="citation" data-cites="preece1978new">Preece and Baines (<a href="#ref-preece1978new" role="doc-biblioref">1978</a>)</span>) is <span class="math inline">\(y = h(t) + \epsilon\)</span>, with <span class="math inline">\(\epsilon \sim N(0,\sigma^2)\)</span> and</p>
+<p>A commonly-used nonlinear model for height <span class="math inline">\(y\)</span> at age <span class="math inline">\(t\)</span> (originally from <span class="citation" data-cites="preece1978new">Preece and Baines (<a href="#ref-preece1978new" role="doc-biblioref">1978</a>)</span>) is <span class="math inline">\(y = h(t) + \epsilon\)</span>, with <span class="math inline">\(\epsilon \sim N(0,\sigma^2)\)</span> and</p>
 <p><span class="math display">\[h(t) = h_1 - \frac{2(h_1 - h_0)}{\exp\{s_0(t - \gamma)\} + \exp\{s_1(t-\gamma)\}}\]</span></p>
 <p><span class="math inline">\(h_1\)</span> is the (asymptotically) fully-grown height, where <span class="math inline">\(h_0\)</span> is the height at some age <span class="math inline">\(\gamma\)</span> before reaching <span class="math inline">\(h_1\)</span>, <span class="math inline">\(\gamma\)</span> is close to (but not equal to) the age of fastest growth, and <span class="math inline">\(s_0,s_1\)</span> are related to the rates of growth in early childhood and in adolescence.</p>
-<p>The parameters are re-expressed as <span class="math inline">\(\btheta = (h_1, p_h, s_0, \delta_s, \gamma, \sigma)\)</span>, with <span class="math inline">\(h_0=h_1 p_h\)</span>, <span class="math inline">\(0&lt; p_h &lt; 1\)</span>, <span class="math inline">\(s_1 = s_0 + \delta_s\)</span>, <span class="math inline">\(\delta_s &gt; 0\)</span>, to enforce the constraints <span class="math inline">\(0 &lt; h_0 &lt; h_1\)</span> and <span class="math inline">\(s_1 &gt; s_0\)</span>. <span class="math inline">\(\gamma\)</span> is constrained to be between age 0 and 30 years.</p>
+<p>The parameters are re-expressed as <span class="math inline">\(\btheta = (h_1, p_h, s_0, \delta_s, \gamma, \sigma)\)</span>, with <span class="math inline">\(h_0=h_1 p_h\)</span>, <span class="math inline">\(0&lt; p_h &lt; 1\)</span>, <span class="math inline">\(s_1 = s_0 + \delta_s\)</span>, <span class="math inline">\(\delta_s &gt; 0\)</span>, to enforce the constraints <span class="math inline">\(0 &lt; h_0 &lt; h_1\)</span> and <span class="math inline">\(s_1 &gt; s_0\)</span>.</p>
 </section><section class="level2"><h2 id="elicited-information-for-height">Elicited information for height<a class="anchor" aria-label="anchor" href="#elicited-information-for-height"></a>
 </h2>
 <p>We have the following elicited mean and standard deviation for height at ages 2, 8, 13, 18 and 30 years:</p>
 <blockquote>
-<p>Note: The quantity of interest <span class="math inline">\(\phi\)</span> here that we have elicited is a prediction for an individual, not an average. So the elicited mean and SD encapsulate all of: expectations about an individual’s height, beliefs about the variation between individuals in height, and uncertainty about the parameters of the height model. We want to convert it into a prior dataset <span class="math inline">\(\overline{y},se\)</span>, which we conceive as a summarised synthetic dataset that the expert has oberved to come up with their belief.</p>
+<p>Note: The quantity of interest <span class="math inline">\(\phi\)</span> here that we have elicited is a prediction for an individual, not an average. So the elicited mean and SD encapsulate all of: expectations about an individual’s height, beliefs about the variation between individuals in height, and uncertainty about the parameters of the height model. We want to convert it into a prior dataset <span class="math inline">\(\overline{y},se\)</span>, which we conceive as a summarised synthetic dataset that the expert has observed to come up with their belief.</p>
 </blockquote>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">height_elic</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">8</span>, <span class="fl">13</span>, <span class="fl">18</span>, <span class="fl">30</span><span class="op">)</span>,</span>
-<span>  mean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">88</span>, <span class="fl">130</span>, <span class="fl">160</span>, <span class="fl">172</span>, <span class="fl">172</span><span class="op">)</span>,</span>
-<span>  sd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3.5</span>, <span class="fl">5.5</span>, <span class="fl">8</span>, <span class="fl">9.5</span>, <span class="fl">5</span><span class="op">)</span></span>
-<span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>lower <span class="op">=</span> <span class="va">mean</span> <span class="op">-</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="va">sd</span>, upper <span class="op">=</span> <span class="va">mean</span> <span class="op">+</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="va">sd</span><span class="op">)</span></span></code></pre></div>
-</div>
 <p>For the <code>priordata</code> package, we need the elicited information in the form of probabilities and quantiles for an elicited distribution. This is produced here for each age, with the results stacked into a single data frame. The value in <code>probs</code> is the elicited probability that the quantity of interest (here individual height) is less than the value in <code>quantiles</code>. The elicited mean and SD are used to produce the quantiles, assuming a normal distribution.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">height_elic_summ</span> <span class="op">&lt;-</span> <span class="va">height_elic</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">slice</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">height_elic</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>probs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.025</span>, <span class="fl">0.5</span>, <span class="fl">0.975</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">height_elic</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -136,7 +127,7 @@
 </section><section class="level2"><h2 id="vague-priors-for-the-nonlinear-model-parameters">Vague priors for the nonlinear model parameters<a class="anchor" aria-label="anchor" href="#vague-priors-for-the-nonlinear-model-parameters"></a>
 </h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  ms0 <span class="op">=</span> <span class="fl">0</span>, ss0 <span class="op">=</span> <span class="fl">0.5</span>,</span>
 <span>  mds <span class="op">=</span> <span class="fl">0</span>, sds <span class="op">=</span> <span class="fl">0.5</span>,</span>
@@ -149,33 +140,33 @@
 <p>We specify the following vague priors for the parameters <span class="math inline">\(\btheta\)</span>: log-normal<span class="math inline">\((\log(100), 0.7)\)</span> for <span class="math inline">\(h_1\)</span>, log-normal<span class="math inline">\((0, 0.5)\)</span> for <span class="math inline">\(s_0\)</span>, log-normal<span class="math inline">\((0, 0.5)\)</span> for <span class="math inline">\(\delta_s\)</span>, Beta<span class="math inline">\((1, 1)\)</span> for <span class="math inline">\(p_h\)</span>, and U<span class="math inline">\((0, 20)\)</span> for <span class="math inline">\(\gamma\)</span>. These were designed to be as weak as possible while avoiding computational overflow. We also suppose the measurement error <span class="math inline">\(\sigma\)</span> is expected to be low, with a log-normal(0, 0.2) prior.</p>
 <p>We draw a sample from these priors, and convert them to priors for an individual’s height at ages 0 to 30 years. A function for this is provided in the <code>priordata</code> package, <code><a href="../reference/height_prior_sample.html">height_prior_sample()</a></code>.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">priorsample_ht_age</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/height_prior_sample.html">height_prior_sample</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">10000</span>, priors <span class="op">=</span> <span class="va">dp</span>, age <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">30</span><span class="op">)</span></span></code></pre></div>
 </div>
 <p>We visualise 20 random draws from the prior trajectory for an individual, with 50% and 95% credible intervals around the age-specific values, to check that the prior is vague.</p>
 <p>The elicited information at five ages is superimposed, showing that it is informative in the context of the vague prior.</p>
 <div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Show code</summary><div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">plot_height_vague_priors</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">priorsample_ht_age</span><span class="op">)</span><span class="op">{</span></span>
-<span>  <span class="va">brks</span> <span class="op">&lt;-</span> <span class="va">labs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">50</span>, <span class="fl">100</span>, <span class="fl">150</span>, <span class="fl">200</span><span class="op">)</span></span>
+<span>  <span class="va">brks</span> <span class="op">&lt;-</span> <span class="va">labs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">50</span>, <span class="fl">100</span>, <span class="fl">150</span>, <span class="fl">200</span><span class="op">)</span></span>
 <span></span>
 <span>  <span class="va">sla</span> <span class="op">&lt;-</span> <span class="va">priorsample_ht_age</span> <span class="op">|&gt;</span> <span class="fu">group_by</span><span class="op">(</span><span class="va">age</span><span class="op">)</span> </span>
 <span>  <span class="va">interval95</span> <span class="op">&lt;-</span> <span class="va">sla</span> <span class="op">|&gt;</span> <span class="fu">median_qi</span><span class="op">(</span><span class="va">height</span><span class="op">)</span></span>
 <span>  <span class="va">interval50</span> <span class="op">&lt;-</span> <span class="va">sla</span> <span class="op">|&gt;</span> <span class="fu">median_qi</span><span class="op">(</span><span class="va">height</span>, .width<span class="op">=</span><span class="fl">0.5</span><span class="op">)</span></span>
 <span></span>
-<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="va">priorsample_ht_age</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">priorsample_ht_age</span> <span class="op">|&gt;</span></span>
 <span>         <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">draw</span> <span class="op">&lt;=</span> <span class="fl">20</span>, <span class="va">height</span> <span class="op">&lt;</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">brks</span><span class="op">)</span>, <span class="va">height</span> <span class="op">&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">brks</span><span class="op">)</span><span class="op">)</span>, </span>
-<span>         <span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">age</span>, y<span class="op">=</span><span class="va">height</span>, group<span class="op">=</span><span class="va">draw</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
-<span>    <span class="fu">geom_ribbon</span><span class="op">(</span>data<span class="op">=</span><span class="va">interval95</span>, <span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">age</span>, ymin<span class="op">=</span><span class="va">.lower</span>, ymax<span class="op">=</span><span class="va">.upper</span><span class="op">)</span>, </span>
+<span>         <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x<span class="op">=</span><span class="va">age</span>, y<span class="op">=</span><span class="va">height</span>, group<span class="op">=</span><span class="va">draw</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_ribbon.html" class="external-link">geom_ribbon</a></span><span class="op">(</span>data<span class="op">=</span><span class="va">interval95</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x<span class="op">=</span><span class="va">age</span>, ymin<span class="op">=</span><span class="va">.lower</span>, ymax<span class="op">=</span><span class="va">.upper</span><span class="op">)</span>, </span>
 <span>                fill<span class="op">=</span><span class="st">"gray90"</span>, alpha<span class="op">=</span><span class="fl">0.5</span>, inherit.aes <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu">geom_ribbon</span><span class="op">(</span>data<span class="op">=</span><span class="va">interval50</span>, <span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">age</span>, ymin<span class="op">=</span><span class="va">.lower</span>, ymax<span class="op">=</span><span class="va">.upper</span><span class="op">)</span>, </span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_ribbon.html" class="external-link">geom_ribbon</a></span><span class="op">(</span>data<span class="op">=</span><span class="va">interval50</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x<span class="op">=</span><span class="va">age</span>, ymin<span class="op">=</span><span class="va">.lower</span>, ymax<span class="op">=</span><span class="va">.upper</span><span class="op">)</span>, </span>
 <span>                fill<span class="op">=</span><span class="st">"gray70"</span>, alpha<span class="op">=</span><span class="fl">0.5</span>, inherit.aes <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu">geom_line</span><span class="op">(</span>lwd<span class="op">=</span><span class="fl">0.7</span>, col<span class="op">=</span><span class="st">"purple"</span>, alpha<span class="op">=</span><span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span> </span>
-<span>    <span class="fu">theme_bw</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">scale_y_continuous</span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">50</span>, <span class="fl">200</span><span class="op">)</span>, oob <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="va"><a href="https://scales.r-lib.org/reference/oob.html" class="external-link">squish</a></span>,</span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>lwd<span class="op">=</span><span class="fl">0.7</span>, col<span class="op">=</span><span class="st">"purple"</span>, alpha<span class="op">=</span><span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span> </span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">50</span>, <span class="fl">200</span><span class="op">)</span>, oob <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="va"><a href="https://scales.r-lib.org/reference/oob.html" class="external-link">squish</a></span>,</span>
 <span>                     breaks <span class="op">=</span> <span class="va">brks</span>, labels <span class="op">=</span> <span class="va">labs</span><span class="op">)</span> <span class="op">+</span> </span>
-<span>    <span class="fu">xlab</span><span class="op">(</span><span class="st">"Age (years)"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ylab</span><span class="op">(</span><span class="st">"Height (cm)"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu">geom_pointrange</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">age</span>, y<span class="op">=</span><span class="va">mean</span>, ymin<span class="op">=</span><span class="va">lower</span>, ymax<span class="op">=</span><span class="va">upper</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">xlab</a></span><span class="op">(</span><span class="st">"Age (years)"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ylab</a></span><span class="op">(</span><span class="st">"Height (cm)"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_pointrange</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x<span class="op">=</span><span class="va">age</span>, y<span class="op">=</span><span class="va">mean</span>, ymin<span class="op">=</span><span class="va">lower</span>, ymax<span class="op">=</span><span class="va">upper</span><span class="op">)</span>,</span>
 <span>                    data<span class="op">=</span><span class="va">height_elic</span>,</span>
 <span>                    col<span class="op">=</span><span class="st">"blue"</span>, size<span class="op">=</span><span class="fl">0.4</span>, lwd<span class="op">=</span><span class="fl">1</span>, </span>
 <span>                    inherit.aes <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
@@ -183,14 +174,14 @@
 <span><span class="fu">plot_height_vague_priors</span><span class="op">(</span><span class="va">priorsample_ht_age</span><span class="op">)</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div>
-<figure><p><img src="example_normal_files/figure-html/unnamed-chunk-4-1.png" width="672"></p>
+<figure><p><img src="example_normal_files/figure-html/unnamed-chunk-5-1.png" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 </section><section class="level2"><h2 id="deriving-prior-data">Deriving prior data<a class="anchor" aria-label="anchor" href="#deriving-prior-data"></a>
 </h2>
-<p>For each of the five ages in the elicited information, the prior data is derived given two sources of information about individual height in that age:</p>
+<p>For each of the five ages in the elicited information, the prior data is derived given two sources of information about individual height at that age:</p>
 <ul>
 <li><p>a sample from the vague prior, <code>sample_prior</code></p></li>
 <li><p>the elicited median and 95% credible interval, <code>elicited</code>.</p></li>
@@ -200,7 +191,7 @@
 <p>Internally, this uses the R function <code><a href="https://rdrr.io/r/stats/optim.html" class="external-link">optim()</a></code> to search over the two-dimensional space of potential prior datasets <span class="math inline">\(\overline{y},\log(se)\)</span>. The search finds the data for which the posterior best matches the elicited summaries when combined in a Bayesian update with the vague prior.</p>
 </blockquote>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pdata_opt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="op">)</span>, ybar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="op">)</span>, se <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">agei</span> <span class="op">&lt;-</span> <span class="va">height_elic</span><span class="op">$</span><span class="va">age</span><span class="op">[</span><span class="va">i</span><span class="op">]</span></span>
@@ -212,19 +203,19 @@
 <span><span class="va">pdata_opt</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  age      ybar       se
-1   2  88.70425 3.407119
-2   8 129.26252 5.164069
-3  13 160.88947 7.593807
-4  18 172.91846 9.063502
-5  30 172.46914 4.915022</code></pre>
+1   2  88.26682 3.462297
+2   8 129.71877 4.900031
+3  13 160.24740 7.878941
+4  18 173.40686 9.230862
+5  30 172.47666 4.972565</code></pre>
 </div>
 </div>
 </section><section class="level2"><h2 id="checking-the-fit-of-the-prior-data">Checking the fit of the prior data<a class="anchor" aria-label="anchor" href="#checking-the-fit-of-the-prior-data"></a>
 </h2>
-<p>Similarly to the <a href="example_binary.html">binomial example</a>, the function <code><a href="../reference/post_cdf_normal.html">post_cdf_normal()</a></code> can be used to evaluate the CDF of a posterior resulting from a combination of a vague prior with prior data for a normal expectation.</p>
+<p>Similarly to the <a href="example_binary.html">binary example</a>, the function <code><a href="../reference/post_cdf_normal.html">post_cdf_normal()</a></code> can be used to evaluate the CDF of a posterior resulting from a combination of a vague prior with prior data in a model for a continuous outcome.</p>
 <p>This is used below to construct a plot checking that the prior data reproduces the elicited median and credible intervals (when combined with the vague prior).</p>
 <div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
+<details class="code-fold"><summary>Show code</summary><div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">nx</span> <span class="op">&lt;-</span> <span class="fl">100</span></span>
 <span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>nrow<span class="op">=</span><span class="va">nx</span>, ncol<span class="op">=</span><span class="fl">5</span><span class="op">)</span> </span>
 <span><span class="va">cdfs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>nrow<span class="op">=</span><span class="va">nx</span>, ncol<span class="op">=</span><span class="fl">5</span><span class="op">)</span></span>
@@ -242,23 +233,23 @@
 <span>    <span class="fu">mutate</span><span class="op">(</span>age <span class="op">=</span> <span class="va">height_elic</span><span class="op">$</span><span class="va">age</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span><span class="op">]</span>,</span>
 <span>           age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">ordered</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
 <span>           x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu">ggplot</span><span class="op">(</span><span class="va">cdfs</span>, <span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">x</span>, y<span class="op">=</span><span class="va">cdf</span>, group<span class="op">=</span><span class="va">age</span>, col<span class="op">=</span><span class="va">age</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
-<span>  <span class="fu">geom_line</span><span class="op">(</span>lwd<span class="op">=</span><span class="fl">1.2</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">xlab</span><span class="op">(</span><span class="st">"Height (cm)"</span><span class="op">)</span> <span class="op">+</span> <span class="fu">ylab</span><span class="op">(</span><span class="st">"CDF for height at age"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_point</span><span class="op">(</span>data<span class="op">=</span><span class="va">height_elic_summ</span> <span class="op">|&gt;</span> <span class="fu">mutate</span><span class="op">(</span>age<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">ordered</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span><span class="op">)</span>, </span>
-<span>             <span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">quantiles</span>, y<span class="op">=</span><span class="va">probs</span>, col<span class="op">=</span><span class="va">age</span><span class="op">)</span>,</span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">cdfs</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x<span class="op">=</span><span class="va">x</span>, y<span class="op">=</span><span class="va">cdf</span>, group<span class="op">=</span><span class="va">age</span>, col<span class="op">=</span><span class="va">age</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>lwd<span class="op">=</span><span class="fl">1.2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">xlab</a></span><span class="op">(</span><span class="st">"Height (cm)"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ylab</a></span><span class="op">(</span><span class="st">"CDF for height at age"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>data<span class="op">=</span><span class="va">height_elic_summ</span> <span class="op">|&gt;</span> <span class="fu">mutate</span><span class="op">(</span>age<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">ordered</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span><span class="op">)</span>, </span>
+<span>             <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x<span class="op">=</span><span class="va">quantiles</span>, y<span class="op">=</span><span class="va">probs</span>, col<span class="op">=</span><span class="va">age</span><span class="op">)</span>,</span>
 <span>             size<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div>
-<figure><p><img src="example_normal_files/figure-html/unnamed-chunk-6-1.png" width="672"></p>
+<figure><p><img src="example_normal_files/figure-html/unnamed-chunk-7-1.png" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Note the slightly jagged lines due to Monte Carlo error. Smoother estimates could be produced with a larger sample from the vague prior. As explained in the <a href="example_binary.html">binomial example</a>, we can also pass <code>diag=TRUE</code> to <code>post_cdf_normal</code> for a more thorough check, that is, of the importance sampling procedure used to derive these posterior CDFs.</p>
+<p>Note the slightly jagged lines due to Monte Carlo error. Smoother estimates could be produced with a larger sample from the vague prior. As explained in the <a href="example_binary.html">binary example</a>, we can also pass <code>diag=TRUE</code> to <code>post_cdf_normal</code> for a more thorough check, that is, of the importance sampling procedure used to derive these posterior CDFs.</p>
 </section><section class="level2"><h2 id="including-the-prior-data-in-an-analysis-of-observed-data">Including the prior data in an analysis of observed data<a class="anchor" aria-label="anchor" href="#including-the-prior-data-in-an-analysis-of-observed-data"></a>
 </h2>
-<p>Once the prior data have been derived, they can be included in an analysis of observed data, by jointly analysing the prior data and observed data under the vague prior. Suppose we want to analyse individual observations of height <span class="math inline">\(x_m\)</span> at ages <span class="math inline">\(t_m\)</span>, from data points <span class="math inline">\(m=1,2,\ldots\)</span> taken from one or more individuals, ignoring heterogeneity between individuals for the purpose of this illustration.</p>
+<p>Once the prior data have been derived, they can be included in an analysis of observed data, by jointly analysing the prior data and observed data under the vague prior. Suppose we want to analyse observations of height <span class="math inline">\(x_m\)</span> at ages <span class="math inline">\(t_m\)</span>, from data points <span class="math inline">\(m=1,2,\ldots\)</span> from one individual, ignoring heterogeneity between individuals for the purpose of this illustration.</p>
 <p>In a prior data analysis, the individual observations are modelled jointly with the prior data, under shared parameters <span class="math inline">\(\btheta\)</span>.</p>
 <p>The individual data are modelled here using the nonlinear growth model with normal error.</p>
 <p><span class="math inline">\(x_m \sim N(h(t_m; \btheta), \sigma^2)\)</span></p>
@@ -267,16 +258,16 @@
 <ul>
 <li>
 <p>In the example above, the elicited quantity of interest was an <em>individual-level</em> outcome, so there is a two-level model for the prior data at ages <span class="math inline">\(a_n: n=1,\ldots,5\)</span>. First</p>
-<p><span class="math inline">\(\overline{y}_n \sim N(\alpha_n, se_n)\)</span>,</p>
+<p><span class="math inline">\(\overline{y}_n \sim N(\alpha_n, se_n^2)\)</span>,</p>
 <p>where <span class="math inline">\(\alpha_n\)</span> is the actual height of an as-yet unobserved individual, which follows the model</p>
-<p><span class="math inline">\(\alpha_n \sim N(h(a_n, \btheta), \sigma)\)</span>.</p>
+<p><span class="math inline">\(\alpha_n \sim N(h(a_n; \btheta), \sigma^2)\)</span>.</p>
 </li>
 <li>
 <p>If the quantity of interest was an <em>average</em>, this would collapse to a one-level model</p>
-<p><span class="math inline">\(\overline{y}_n \sim N(h(a_n, \btheta), se_n)\)</span></p>
-<p>Note the observational-level error term <span class="math inline">\(\sigma\)</span> from the parameters does not come into the one-level model.</p>
+<p><span class="math inline">\(\overline{y}_n \sim N(h(a_n; \btheta), se_n^2)\)</span></p>
 </li>
 </ul>
+<p>Note the observation-level error term <span class="math inline">\(\sigma\)</span> from the parameters does not come into the one-level model.</p>
 <p>The <span class="math inline">\(x_m\)</span> and <span class="math inline">\(\overline{y}_n\)</span> can then be specified in Stan (or similar) using a model with shared parameters <span class="math inline">\(\btheta\)</span>.</p>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-preece1978new" class="csl-entry" role="listitem">

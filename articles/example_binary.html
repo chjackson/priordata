@@ -73,15 +73,15 @@
 
 
 
-    <p>This vignette gives simple examples of expressing priors as data using the <code>priordata</code> package.</p>
+    <p>This vignette gives a simple example of expressing priors as data using the <code>priordata</code> package.</p>
 <p>This is done when we have substantive information about a function of parameters, but it is hard to specify this information on the parameters directly.</p>
 <p>In a prior data analysis, this information is converted to a synthetic “prior dataset”, to be analysed jointly with the observed data under a vague prior. This would generally be done using a probabilistic programming language such as Stan.</p>
 <p>The prior data is any dataset that would update the vague prior to the substantive information.</p>
-<p>Here we illustrate the use of prior data to express judgements about the <strong>probability of a binary outcome</strong></p>
+<p>Here we illustrate the use of prior data to express judgements about the <strong>probability of a binary outcome</strong>.</p>
 <p>See <code><a href="../articles/example_normal.html">vignette("example_normal", package = "priordata")</a></code> for an example with judgements about the expectation of a <a href="example_normal.html">continuous outcome</a>.</p>
 <section class="level2"><h2 id="flexible-survival-model">Flexible survival model<a class="anchor" aria-label="anchor" href="#flexible-survival-model"></a>
 </h2>
-<p>Many flexible survival models have parameters that are hard to interpret. The generalized gamma model is an example.</p>
+<p>Many flexible survival models have parameters that are hard to interpret. The generalised gamma model is an example.</p>
 <p>Using the parameterisation as in <code>dgengamma</code> in the <code>flexsurv</code> package, this has survivor function:</p>
 <p><span class="math display">\[ S(t|\mu,\sigma,Q) =  \left\{
 \begin{array}{ll}
@@ -93,7 +93,7 @@ S_L(t ~ | ~ \mu, \sigma) &amp;  (Q = 0)
 \]</span></p>
 <p>where <span class="math inline">\(w = (\log(t) - \mu)/\sigma\)</span>, <span class="math inline">\(S_G(t | a,1)\)</span> is the survivor function of the gamma distribution with shape <span class="math inline">\(a\)</span> and scale <span class="math inline">\(1\)</span>, <span class="math inline">\(S_L(t |\mu,\sigma)\)</span> is the survivor function of the log-normal distribution with log-scale mean <span class="math inline">\(\mu\)</span> and standard deviation <span class="math inline">\(\sigma\)</span>, <span class="math inline">\(\mu,Q\)</span> have unrestricted range, and <span class="math inline">\(\sigma\)</span> is positive.</p>
 <p>The three parameters <span class="math inline">\(\mu\)</span>, <span class="math inline">\(\sigma\)</span> and <span class="math inline">\(Q\)</span> do not have direct interpretations.</p>
-<p>We suppose we have “elicited” information about the 5-year survival that we want to use as a prior in an analysis of data:</p>
+<p>We suppose we have “elicited” information about the 10-year survival that we want to use as a prior in an analysis of data:</p>
 <p><strong>We judge that after 10 years, the probability of survival could be as high as 60% but is not thought to be lower than 20%</strong>, interpreted as a 90% credible interval.</p>
 <p>A workflow for using this information as “prior data” involves:</p>
 <ol type="a">
@@ -102,7 +102,7 @@ S_L(t ~ | ~ \mu, \sigma) &amp;  (Q = 0)
 <li><p>jointly analysing the prior data and observed data, under the vague prior.</p></li>
 </ol></section><section class="level2"><h2 id="specify-the-vague-priors-and-verify-their-vagueness">Specify the vague priors and verify their vagueness<a class="anchor" aria-label="anchor" href="#specify-the-vague-priors-and-verify-their-vagueness"></a>
 </h2>
-<p>First we specify vague priors <span class="math inline">\(p_v()\)</span> for the parameters, using the typical normal distributions with large variances (for <span class="math inline">\(\sigma\)</span>, this is on the log scale)</p>
+<p>First we specify vague priors <span class="math inline">\(p_v()\)</span> for the parameters, using the typical normal distributions with large variances (for <span class="math inline">\(\sigma\)</span>, this is on the log scale).</p>
 <p>We simulate a large sample of values from these priors.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
@@ -112,7 +112,7 @@ S_L(t ~ | ~ \mu, \sigma) &amp;  (Q = 0)
 <span><span class="va">sigma</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">nsim</span>, <span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">Q</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">nsim</span>, <span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span></span></code></pre></div>
 </div>
-<p>From these, we obtain samples from the vague prior for the survival probability at a sequence of four times (<code>prior_surv</code>). The prior 97.5% and 50% credible limits (<code>prob_summ</code>) are shown to span most of (0,1).</p>
+<p>From these, we obtain samples from the vague prior for the survival probability at a sequence of four times (<code>prior_surv</code>). The prior 95% and 50% credible limits (<code>prob_summ</code>) are shown to span most of (0,1).</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">times</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span>, <span class="fl">10</span>, <span class="fl">20</span><span class="op">)</span></span>
@@ -141,7 +141,7 @@ S_L(t ~ | ~ \mu, \sigma) &amp;  (Q = 0)
 <li><p>the elicited information about the quantity of interest</p></li>
 <li><p>a sample from the vague prior for that quantity</p></li>
 </ol>
-<p>Here the quantity of interest <span class="math inline">\(\phi\)</span> is the 5-year survival probability. The elicited data are supplied as a list of points on the elicited distribution (“quantiles”) and probabilities that the elicited quantity is less than those points (“probs”). For a 90% credible interval of 20% to 60% for the survival probability, we supply</p>
+<p>Here the quantity of interest <span class="math inline">\(\phi\)</span> is the 10-year survival probability. The elicited data is supplied as a data frame or list of points on the elicited distribution (“quantiles”) and probabilities that the elicited quantity is less than those points (“probs”). For a 90% credible interval of 20% to 60% for the survival probability, we supply</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">elicited</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>quantiles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.2</span>, <span class="fl">0.6</span><span class="op">)</span>, probs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.95</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -149,7 +149,7 @@ S_L(t ~ | ~ \mu, \sigma) &amp;  (Q = 0)
 <p>We obtain the following sample from the vague prior for <span class="math inline">\(\phi\)</span></p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">sample_prior</span> <span class="op">&lt;-</span> <span class="fu">flexsurv</span><span class="fu">::</span><span class="fu"><a href="https://chjackson.github.io/flexsurv/reference/GenGamma.html" class="external-link">pgengamma</a></span><span class="op">(</span><span class="fl">5</span>, <span class="va">mu</span>, <span class="va">sigma</span>, <span class="va">Q</span>, lower.tail <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">sample_prior</span> <span class="op">&lt;-</span> <span class="fu">flexsurv</span><span class="fu">::</span><span class="fu"><a href="https://chjackson.github.io/flexsurv/reference/GenGamma.html" class="external-link">pgengamma</a></span><span class="op">(</span><span class="fl">10</span>, <span class="va">mu</span>, <span class="va">sigma</span>, <span class="va">Q</span>, lower.tail <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 </div>
 <p>Then we seek the prior data which, when used to update the vague prior, gives a posterior that agrees with the elicited summaries.</p>
 <section class="level3"><h3 id="conjugate-approximation">Conjugate approximation<a class="anchor" aria-label="anchor" href="#conjugate-approximation"></a>
@@ -162,10 +162,10 @@ S_L(t ~ | ~ \mu, \sigma) &amp;  (Q = 0)
 <span><span class="va">y_conj</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  y  n    aprior    bprior    apost   bpost
-1 6 15 0.1154378 0.1336474 5.935194 9.22088</code></pre>
+1 6 15 0.1123885 0.1377619 5.935194 9.22088</code></pre>
 </div>
 </div>
-<p>The conjugate prior data are (y,n) = (6,15).</p>
+<p>The conjugate prior data is (y,n) = (6,15).</p>
 </section><section class="level3"><h3 id="optimised-prior-data">Optimised prior data<a class="anchor" aria-label="anchor" href="#optimised-prior-data"></a>
 </h3>
 <p>With not much more difficulty, the best-fitting prior data can be estimated by optimisation. This is provided in <code><a href="../reference/priordata_opt_binomial.html">priordata_opt_binomial()</a></code>.</p>
@@ -175,14 +175,14 @@ S_L(t ~ | ~ \mu, \sigma) &amp;  (Q = 0)
 <div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">y_opt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/priordata_opt_binomial.html">priordata_opt_binomial</a></span><span class="op">(</span><span class="va">sample_prior</span>, <span class="va">elicited</span>, verbose <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Searching +-5 around: y=6, n=15, loss=0.00413898933510793
-Best in neighbourhood: y=6, n=15, loss=0.00413898933510793</code></pre>
+<pre><code>Searching +-5 around: y=6, n=15, loss=0.00147769233528475
+Best in neighbourhood: y=6, n=15, loss=0.00147769233528475</code></pre>
 </div>
 </div>
-<p>In this example, the optimal prior data are $(y,n) = $ (y,n) = (6,15).</p>
+<p>In this example, the optimal prior data is (y,n) = (6,15).</p>
 </section></section><section class="level2"><h2 id="checking-agreement-of-prior-data-with-elicited-information">Checking agreement of prior data with elicited information<a class="anchor" aria-label="anchor" href="#checking-agreement-of-prior-data-with-elicited-information"></a>
 </h2>
-<p>The function <code><a href="../reference/post_cdf_binomial.html">post_cdf_binomial()</a></code> can be used to evaluate the CDF of a posterior resulting from a combination of a vague prior with prior data for a binary outcome probability. In this case, we evaluate the CDF at the optimised prior data <code>y_opt</code>, at points <code>x</code>, given the sample from the vague prior.</p>
+<p>The function <code><a href="../reference/post_cdf_binomial.html">post_cdf_binomial()</a></code> can be used to evaluate the CDF of a posterior resulting from a combination of a vague prior with prior data for a binary outcome probability. In this case, we evaluate the CDF for the optimised prior data <code>y_opt</code>, at points <code>x</code>, given the sample from the vague prior.</p>
 <p>These can be compared to the elicited points. If they agree, then we can represent the elicited knowledge coherently in any analysis of observed data, by jointly analysing the observed data and the prior data under the vague prior.</p>
 <p>To allow a check of the conjugate approximation to the prior data, the parameters of the fitted Beta distributions are returned as components of <code>y_conj</code>.</p>
 <div class="cell">
@@ -197,7 +197,61 @@ Best in neighbourhood: y=6, n=15, loss=0.00413898933510793</code></pre>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="cell">
-<div class="cell-output-display">
+<details class="code-fold"><summary>Show code</summary><div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">dat</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">cdf_v</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">cdf_v_beta</span><span class="op">)</span>, col <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">cdf_elic_beta</span><span class="op">)</span>, col <span class="op">=</span> <span class="st">"blue"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">cdf_opt</span><span class="op">)</span>, col <span class="op">=</span> <span class="st">"darkgreen"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">quantiles</span>, y <span class="op">=</span> <span class="va">probs</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">elicited</span>, size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="co">## Label each fitted Beta next to its curve: the vague prior fit above</span></span>
+<span>  <span class="co">## its curve near x = 0.85, the elicited fit to the right of its 80% quantile</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/annotate.html" class="external-link">annotate</a></span><span class="op">(</span></span>
+<span>    <span class="st">"text"</span>,</span>
+<span>    x <span class="op">=</span> <span class="fl">0.85</span>,</span>
+<span>    y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Beta.html" class="external-link">pbeta</a></span><span class="op">(</span><span class="fl">0.85</span>, <span class="va">y_conj</span><span class="op">$</span><span class="va">aprior</span>, <span class="va">y_conj</span><span class="op">$</span><span class="va">bprior</span><span class="op">)</span> <span class="op">+</span> <span class="fl">0.08</span>,</span>
+<span>    label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span></span>
+<span>      <span class="st">"Beta(%.1f, %.1f) approximate prior"</span>,</span>
+<span>      <span class="va">y_conj</span><span class="op">$</span><span class="va">aprior</span>,</span>
+<span>      <span class="va">y_conj</span><span class="op">$</span><span class="va">bprior</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    col <span class="op">=</span> <span class="st">"red"</span>,</span>
+<span>    hjust <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>    vjust <span class="op">=</span> <span class="fl">0</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/annotate.html" class="external-link">annotate</a></span><span class="op">(</span></span>
+<span>    <span class="st">"text"</span>,</span>
+<span>    x <span class="op">=</span> <span class="fl">0.85</span>,</span>
+<span>    y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Beta.html" class="external-link">pbeta</a></span><span class="op">(</span><span class="fl">0.85</span>, <span class="va">y_conj</span><span class="op">$</span><span class="va">aprior</span>, <span class="va">y_conj</span><span class="op">$</span><span class="va">bprior</span><span class="op">)</span> <span class="op">+</span> <span class="fl">0.04</span>,</span>
+<span>    label <span class="op">=</span> <span class="st">"Empirical CDF of vague prior sample"</span>,</span>
+<span>    col <span class="op">=</span> <span class="st">"black"</span>,</span>
+<span>    hjust <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>    vjust <span class="op">=</span> <span class="fl">0</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/annotate.html" class="external-link">annotate</a></span><span class="op">(</span></span>
+<span>    <span class="st">"text"</span>,</span>
+<span>    x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Beta.html" class="external-link">qbeta</a></span><span class="op">(</span><span class="fl">0.8</span>, <span class="va">y_conj</span><span class="op">$</span><span class="va">apost</span>, <span class="va">y_conj</span><span class="op">$</span><span class="va">bpost</span><span class="op">)</span> <span class="op">+</span> <span class="fl">0.03</span>,</span>
+<span>    y <span class="op">=</span> <span class="fl">0.8</span>,</span>
+<span>    label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span></span>
+<span>      <span class="st">"Beta(%.1f, %.1f) approximate posterior"</span>,</span>
+<span>      <span class="va">y_conj</span><span class="op">$</span><span class="va">apost</span>,</span>
+<span>      <span class="va">y_conj</span><span class="op">$</span><span class="va">bpost</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    col <span class="op">=</span> <span class="st">"blue"</span>,</span>
+<span>    hjust <span class="op">=</span> <span class="fl">0</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/annotate.html" class="external-link">annotate</a></span><span class="op">(</span></span>
+<span>    <span class="st">"text"</span>,</span>
+<span>    x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Beta.html" class="external-link">qbeta</a></span><span class="op">(</span><span class="fl">0.8</span>, <span class="va">y_conj</span><span class="op">$</span><span class="va">apost</span>, <span class="va">y_conj</span><span class="op">$</span><span class="va">bpost</span><span class="op">)</span> <span class="op">+</span> <span class="fl">0.03</span>,</span>
+<span>    y <span class="op">=</span> <span class="fl">0.75</span>,</span>
+<span>    label <span class="op">=</span> <span class="st">"Posterior under optimal prior data"</span>,</span>
+<span>    col <span class="op">=</span> <span class="st">"darkgreen"</span>,</span>
+<span>    hjust <span class="op">=</span> <span class="fl">0</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">xlab</a></span><span class="op">(</span><span class="st">"Quantity of interest (10-year survival probability)"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ylab</a></span><span class="op">(</span><span class="st">"Cumulative distribution function"</span><span class="op">)</span></span></code></pre></div>
+</details><div class="cell-output-display">
 <div>
 <figure><p><img src="example_binary_files/figure-html/unnamed-chunk-8-1.png" width="672"></p>
 </figure>
@@ -205,14 +259,14 @@ Best in neighbourhood: y=6, n=15, loss=0.00413898933510793</code></pre>
 </div>
 </div>
 <p>The posterior from the optimal prior data fits the two elicited points well.</p>
-<p>The conjugate prior data also fits well. The Beta (0.12,0.13) fits the sample from the prior well, and the Beta (5.94,9.22) goes through the elicited points.</p>
+<p>The conjugate prior data also fits well. The Beta (0.11,0.14) fits the sample from the prior well, and the Beta (5.94,9.22) goes through the elicited points.</p>
 <section class="level3"><h3 id="checking-the-computation-of-the-prior-data">Checking the computation of the prior data<a class="anchor" aria-label="anchor" href="#checking-the-computation-of-the-prior-data"></a>
 </h3>
 <p>Checking and optimising the fit of the prior data relies on an importance sampling procedure to compute the posterior given the vague prior and prior data.</p>
 <p>For this procedure to be reliable, a large enough sample should be generated from the prior.</p>
 <p>We can check the accuracy of importance sampling for a given prior sample by examining the <span class="math inline">\(\hat{k}\)</span> diagnostic from <code><a href="https://mc-stan.org/loo/reference/psis.html" class="external-link">loo::psis()</a></code>. If this check succeeds, we can report the Monte Carlo standard error of the CDF estimates.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cdf_diag</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/post_cdf_binomial.html">post_cdf_binomial</a></span><span class="op">(</span></span>
 <span>  <span class="va">sample_prior</span>,</span>
 <span>  <span class="va">y_opt</span>,</span>
@@ -222,9 +276,9 @@ Best in neighbourhood: y=6, n=15, loss=0.00413898933510793</code></pre>
 <span><span class="op">)</span></span>
 <span><span class="va">cdf_diag</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.0534823 0.9452043
+<pre><code>[1] 0.05016607 0.94721069
 attr(,"mcse")
-[1] 0.003363855 0.004002148
+[1] 0.003165988 0.003742984
 attr(,"psis")
 Computed from 10000 by 1 log-weights matrix.
 MCSE and ESS estimates assume independent draws (r_eff=1).
@@ -232,16 +286,18 @@ MCSE and ESS estimates assume independent draws (r_eff=1).
 All Pareto k estimates are good (k &lt; 0.7).
 See help('pareto-k-diagnostic') for details.</code></pre>
 </div>
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">cdf_diag</span>, <span class="st">"psis"</span><span class="op">)</span><span class="op">$</span><span class="va">diagnostics</span><span class="op">$</span><span class="va">pareto_k</span> <span class="op">&lt;</span> <span class="fl">0.7</span><span class="op">)</span></span></code></pre></div>
 </div>
-<p>Here the <span class="math inline">\(\hat{k}\)</span> diagnostic is below 0.7, so the importance sampling is reliable. The Monte Carlo standard errors for the CDF estimates of (0.053,0.945) are (0.0034,0.004) confirming that the posterior based on the optimal prior data agrees with the nominal probabilities of 0.05 and 0.95 for the elicited quantiles, within Monte Carlo standard error.</p>
-<p>Note that the fitted CDF for the optimal prior data in the figure above is slightly jagged, which is the result of Monte Carlo error from 10000 samples from the prior For a more accurate computation, a larger sample should be drawn from the prior.</p>
+<p>Here the <span class="math inline">\(\hat{k}\)</span> diagnostic is below 0.7, so the importance sampling is reliable. The Monte Carlo standard errors for the CDF estimates of (0.05,0.947) are (0.0032,0.0037) confirming that the posterior based on the optimal prior data agrees with the nominal probabilities of 0.05 and 0.95 for the elicited quantiles, within Monte Carlo standard error.</p>
+<p>Note that the fitted CDF for the optimal prior data in the figure above is slightly jagged, which is the result of Monte Carlo error from 10000 samples from the prior. For a more accurate computation, a larger sample should be drawn from the prior.</p>
 </section></section><section class="level2"><h2 id="including-the-prior-data-in-an-analysis-of-observed-data">Including the prior data in an analysis of observed data<a class="anchor" aria-label="anchor" href="#including-the-prior-data-in-an-analysis-of-observed-data"></a>
 </h2>
 <p>Once the prior data have been derived, they can be included in an analysis of observed data, by jointly analysing the prior data and observed data under the vague prior.</p>
 <p>This is beyond what the <code>priordata</code> package does. We suppose that the user has already developed a model for their observed data. The user should then add the prior data into their model as an extra outcome. Generally this is possible using a probabilistic programming language such as Stan.</p>
-<p>For example, take the generalised gamma survival model described above. We have survival times (observed or censored) for individuals <span class="math inline">\(i=1,\ldots,n\)</span> that we want to model as</p>
+<p>For example, take the generalised gamma survival model described above. We have survival times (observed or censored) for individuals <span class="math inline">\(i=1,2,\ldots\)</span> that we want to model as</p>
 <p><span class="math inline">\(x_i \sim GenGamma(\mu, \sigma, Q)\)</span></p>
-<p>and have converted the elicited 10-year survival probability to a prior dataset <span class="math inline">\((y,n)\)</span>, the number of survivors <span class="math inline">\(y\)</span> in a synthetic sample of <span class="math inline">\(n\)</span>. The prior data are included in the model as</p>
+<p>and have converted the elicited 10-year survival probability to a prior dataset <span class="math inline">\((y,n)\)</span>, the number of survivors <span class="math inline">\(y\)</span> in a synthetic sample of <span class="math inline">\(n\)</span>. The prior data is included in the model as</p>
 <p><span class="math inline">\(y \sim Binomial(n, S(10|\mu,\sigma,Q))\)</span></p>
 <p>where <span class="math inline">\(S()\)</span> indicates the survival probability at 10 years given the parameters of the generalised gamma distribution.</p>
 </section><script id="quarto-html-after-body" type="application/javascript">
