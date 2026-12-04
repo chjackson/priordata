@@ -23,7 +23,7 @@
 priordata_opt_normal <- function(sample_prior, elicited, loss = "mad",
                                  optim_control=NULL, ...){
   pdata_conj <- priordata_conjugate_normal(sample_prior, elicited)
-  normal_opt(pdata_conj, sample_prior, elicited, loss, ...)
+  normal_opt(pdata_conj, sample_prior, elicited, loss, optim_control, ...)
 }
 
 

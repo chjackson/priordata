@@ -10,7 +10,7 @@ vignette: >
 options(scipen = 999)
 ```
 
-This vignette gives simple examples of expressing priors as data using the `priordata` package.
+This vignette gives a simple example of expressing priors as data using the `priordata` package.
 
 This is done when we have substantive information about a function of parameters, but it is hard to specify this information on the parameters directly.
 
@@ -19,7 +19,7 @@ In a prior data analysis, this information is converted to a synthetic "prior da
 The prior data is any dataset that would update the vague prior to the substantive information.
 
 Here we illustrate the use of prior data to express judgements about 
-the **probability of a binary outcome**
+the **probability of a binary outcome**.
 
 
 See `vignette("example_normal", package = "priordata")` for an example 
@@ -27,7 +27,7 @@ with judgements about the expectation of a [continuous outcome](example_normal.h
 
 ## Flexible survival model
 
-Many flexible survival models have parameters that are hard to interpret. The generalized gamma model is an example.
+Many flexible survival models have parameters that are hard to interpret. The generalised gamma model is an example.
 
 Using the parameterisation as in `dgengamma` in the `flexsurv` package, this has survivor function:
 
@@ -44,7 +44,7 @@ where $w = (\log(t) - \mu)/\sigma$, $S_G(t | a,1)$ is the survivor function of t
 
 The three parameters $\mu$, $\sigma$ and $Q$ do not have direct interpretations.
 
-We suppose we have "elicited" information about the 5-year survival that we want to use as a prior in an analysis of data:
+We suppose we have "elicited" information about the 10-year survival that we want to use as a prior in an analysis of data:
 
 **We judge that after 10 years, the probability of survival could be as high as 60% but is not thought to be lower than 20%**, interpreted as a 90% credible interval.
 
@@ -58,7 +58,7 @@ A workflow for using this information as "prior data" involves:
 
 ## Specify the vague priors and verify their vagueness
 
-First we specify vague priors $p_v()$ for the parameters, using the typical normal distributions with large variances (for $\sigma$, this is on the log scale)
+First we specify vague priors $p_v()$ for the parameters, using the typical normal distributions with large variances (for $\sigma$, this is on the log scale).
 
 We simulate a large sample of values from these priors.
 
@@ -70,7 +70,7 @@ sigma <- exp(rnorm(nsim, 0, 10))
 Q <- rnorm(nsim, 0, 10)
 ```
 
-From these, we obtain samples from the vague prior for the survival probability at a sequence of four times (`prior_surv`). The prior 97.5% and 50% credible limits (`prob_summ`) are shown to span most of (0,1).
+From these, we obtain samples from the vague prior for the survival probability at a sequence of four times (`prior_surv`). The prior 95% and 50% credible limits (`prob_summ`) are shown to span most of (0,1).
 
 ```{r}
 times <- c(1, 5, 10, 20)
@@ -95,7 +95,7 @@ Deriving prior data needs two ingredients:
 
 2.  a sample from the vague prior for that quantity
 
-Here the quantity of interest $\phi$ is the 5-year survival probability. The elicited data are supplied as a list of points on the elicited distribution ("quantiles") and probabilities that the elicited quantity is less than those points ("probs"). For a 90% credible interval of 20% to 60% for the survival probability, we supply
+Here the quantity of interest $\phi$ is the 10-year survival probability. The elicited data is supplied as a data frame or list of points on the elicited distribution ("quantiles") and probabilities that the elicited quantity is less than those points ("probs"). For a 90% credible interval of 20% to 60% for the survival probability, we supply
 
 ```{r}
 elicited <- data.frame(quantiles = c(0.2, 0.6), probs = c(0.05, 0.95))
@@ -104,7 +104,7 @@ elicited <- data.frame(quantiles = c(0.2, 0.6), probs = c(0.05, 0.95))
 We obtain the following sample from the vague prior for $\phi$
 
 ```{r}
-sample_prior <- flexsurv::pgengamma(5, mu, sigma, Q, lower.tail = FALSE)
+sample_prior <- flexsurv::pgengamma(10, mu, sigma, Q, lower.tail = FALSE)
 ```
 
 Then we seek the prior data which, when used to update the vague prior, gives a posterior that agrees with the elicited summaries.
@@ -119,7 +119,7 @@ y_conj <- priordata_conjugate_binomial(sample_prior, elicited)
 y_conj
 ```
 
-The conjugate prior data are `{r} sprintf("(y,n) = (%s,%s)", y_conj$y, y_conj$n)`.
+The conjugate prior data is `r sprintf("(y,n) = (%s,%s)", y_conj$y, y_conj$n)`.
 
 ### Optimised prior data
 
@@ -133,11 +133,11 @@ Fit is defined (by default) by the mean absolute deviation of the posterior CDF 
 y_opt <- priordata_opt_binomial(sample_prior, elicited, verbose = TRUE)
 ```
 
-In this example, the optimal prior data are \$(y,n) = \$ `{r} sprintf("(y,n) = (%s,%s)", y_opt$y, y_opt$n)`.
+In this example, the optimal prior data is `r sprintf("(y,n) = (%s,%s)", y_opt$y, y_opt$n)`.
 
 ## Checking agreement of prior data with elicited information
 
-The function `post_cdf_binomial()` can be used to evaluate the CDF of a posterior resulting from a combination of a vague prior with prior data for a binary outcome probability. In this case, we evaluate the CDF at the optimised prior data `y_opt`, at points `x`, given the sample from the vague prior.
+The function `post_cdf_binomial()` can be used to evaluate the CDF of a posterior resulting from a combination of a vague prior with prior data for a binary outcome probability. In this case, we evaluate the CDF for the optimised prior data `y_opt`, at points `x`, given the sample from the vague prior.
 
 These can be compared to the elicited points. If they agree, then we can represent the elicited knowledge coherently in any analysis of observed data, by jointly analysing the observed data and the prior data under the vague prior.
 
@@ -155,7 +155,7 @@ dat <- data.frame(
 ```
 
 
-```{r echo=FALSE}
+```{r}
 #| code-fold: true
 #| code-summary: "Show code"
 library(ggplot2)
@@ -209,13 +209,13 @@ ggplot(dat, aes(x = x, y = cdf_v)) +
     col = "darkgreen",
     hjust = 0
   ) +
-  xlab("Quantity of interest (5-year survival probability)") +
+  xlab("Quantity of interest (10-year survival probability)") +
   ylab("Cumulative distribution function")
 ```
 
 The posterior from the optimal prior data fits the two elicited points well.
 
-The conjugate prior data also fits well. The Beta `{r} sprintf("(%s,%s)", round(y_conj$aprior,2),round(y_conj$bprior,2))` fits the sample from the prior well, and the Beta `{r} sprintf("(%s,%s)", round(y_conj$apost,2),round(y_conj$bpost,2))` goes through the elicited points.
+The conjugate prior data also fits well. The Beta `r sprintf("(%s,%s)", round(y_conj$aprior,2),round(y_conj$bprior,2))` fits the sample from the prior well, and the Beta `r sprintf("(%s,%s)", round(y_conj$apost,2),round(y_conj$bpost,2))` goes through the elicited points.
 
 ### Checking the computation of the prior data
 
@@ -234,11 +234,12 @@ cdf_diag <- post_cdf_binomial(
   diag = TRUE
 )
 cdf_diag
+stopifnot(attr(cdf_diag, "psis")$diagnostics$pareto_k < 0.7)
 ```
 
-Here the $\hat{k}$ diagnostic is below 0.7, so the importance sampling is reliable. The Monte Carlo standard errors for the CDF estimates of `{r} sprintf("(%s,%s)", round(cdf_diag[1],3),round(cdf_diag[2],3))` are `{r} {mcse <- attr(cdf_diag,"mcse"); sprintf("(%s,%s)", signif(mcse[1],2),signif(mcse[2],2))}` confirming that the posterior based on the optimal prior data agrees with the nominal probabilities of 0.05 and 0.95 for the elicited quantiles, within Monte Carlo standard error.
+Here the $\hat{k}$ diagnostic is below 0.7, so the importance sampling is reliable. The Monte Carlo standard errors for the CDF estimates of `r sprintf("(%s,%s)", round(cdf_diag[1],3),round(cdf_diag[2],3))` are `r {mcse <- attr(cdf_diag,"mcse"); sprintf("(%s,%s)", signif(mcse[1],2),signif(mcse[2],2))}` confirming that the posterior based on the optimal prior data agrees with the nominal probabilities of 0.05 and 0.95 for the elicited quantiles, within Monte Carlo standard error.
 
-Note that the fitted CDF for the optimal prior data in the figure above is slightly jagged, which is the result of Monte Carlo error from `{r} nsim` samples from the prior For a more accurate computation, a larger sample should be drawn from the prior.
+Note that the fitted CDF for the optimal prior data in the figure above is slightly jagged, which is the result of Monte Carlo error from `r nsim` samples from the prior. For a more accurate computation, a larger sample should be drawn from the prior.
 
 ## Including the prior data in an analysis of observed data
 
@@ -246,11 +247,11 @@ Once the prior data have been derived, they can be included in an analysis of ob
 
 This is beyond what the `priordata` package does. We suppose that the user has already developed a model for their observed data. The user should then add the prior data into their model as an extra outcome. Generally this is possible using a probabilistic programming language such as Stan.
 
-For example, take the generalised gamma survival model described above. We have survival times (observed or censored) for individuals $i=1,\ldots,n$ that we want to model as
+For example, take the generalised gamma survival model described above. We have survival times (observed or censored) for individuals $i=1,2,\ldots$ that we want to model as
 
 $x_i \sim GenGamma(\mu, \sigma, Q)$
 
-and have converted the elicited 10-year survival probability to a prior dataset $(y,n)$, the number of survivors $y$ in a synthetic sample of $n$. The prior data are included in the model as
+and have converted the elicited 10-year survival probability to a prior dataset $(y,n)$, the number of survivors $y$ in a synthetic sample of $n$. The prior data is included in the model as
 
 $y \sim Binomial(n, S(10|\mu,\sigma,Q))$
 
