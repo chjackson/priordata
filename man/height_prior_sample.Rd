@@ -5,7 +5,7 @@
 \title{Sample heights from the prior predictive distribution of the
 Preece-Baines growth model}
 \usage{
-height_prior_sample(n = 1, priors = NULL, age = NULL, pred = "indiv")
+height_prior_sample(n = 1, priors = NULL, age = NULL, dist = "pred")
 }
 \arguments{
 \item{n}{Number of draws.}
@@ -33,9 +33,9 @@ the error standard deviation.}
 
 \item{age}{Vector of ages.  By default, \code{0:30}.}
 
-\item{pred}{If \code{"indiv"} (the default), then the individual-level
-height is sampled, including the error.  If \code{"mean"} then the
-expected height is sampled.}
+\item{dist}{If \code{"pred"} (the default), this samples from the predictive
+distribution of individual-level height, including the error.  If
+\code{"mean"} then the expected height is sampled.}
 }
 \value{
 Data frame in long format with columns \code{age}, \code{height} and

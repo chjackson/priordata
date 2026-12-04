@@ -74,16 +74,16 @@ PB1 <- function(age, h0, h1, s0, s1, gamma){
 #'
 #' @param age Vector of ages.  By default, `0:30`.
 #'
-#' @param pred If `"indiv"` (the default), then the individual-level
-#'   height is sampled, including the error.  If `"mean"` then the
-#'   expected height is sampled.
+#' @param dist If `"pred"` (the default), this samples from the predictive
+#' distribution of individual-level height, including the error.  If
+#' `"mean"` then the expected height is sampled.
 #'
 #' @return Data frame in long format with columns `age`, `height` and
 #'   `draw`.
 #'
 #' @export
 height_prior_sample <- function(n=1, priors=NULL, age=NULL,
-                                pred = "indiv"){
+                                dist = "pred"){
   p <- as.list(.default_priors)
   p[names(priors)] <- priors
   h1 <- exp(rnorm(n, p$mh1, p$sh1))
@@ -98,7 +98,7 @@ height_prior_sample <- function(n=1, priors=NULL, age=NULL,
   res <- matrix(nrow=n, ncol=length(age))
   for (i in seq_along(age)){
     m <- PB1(age[i], h0, h1, s0, s1, gamma)
-    res[,i] <- if (pred=="mean") m else rnorm(n, m, error_sd)
+    res[,i] <- if (dist=="mean") m else rnorm(n, m, error_sd)
   }                     
   reshape(as.data.frame(res),
           direction="long",
