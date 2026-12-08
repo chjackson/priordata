@@ -8,7 +8,7 @@ individual (including the error) or the expected height.
 ## Usage
 
 ``` r
-height_prior_sample(n = 1, priors = NULL, age = NULL, dist = "pred")
+height_prior_sample(n = 1, priors = NULL, age = NULL, dist = c("pred", "mean"))
 ```
 
 ## Arguments

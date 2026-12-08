@@ -55,7 +55,8 @@ loss_cdf_normal(
   `"delta"` (default): delta method. Fast, but unreliable when the
   differences between the posterior and elicited CDF are no larger than
   their own Monte Carlo errors, which is typically the case near the
-  optimal prior data.
+  optimal prior data. Undefined (`NA`, with a warning) if
+  `loss = "rmse"` and the loss is exactly 0.
 
   `"boot"`: bootstrap, as described in
   [`post_cdf_binomial()`](https://chjackson.github.io/priordata/reference/post_cdf_binomial.md).

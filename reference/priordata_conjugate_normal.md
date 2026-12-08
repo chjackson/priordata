@@ -28,8 +28,8 @@ priordata_conjugate_normal(sample_prior, elicited)
   Either a data frame with columns `quantiles` and `probs`, as described
   in
   [`priordata_opt_normal()`](https://chjackson.github.io/priordata/reference/priordata_opt_normal.md),
-  or a list with components `mean` and `sd` (in that order), giving the
-  mean and SD of an elicited normal distribution directly.
+  or a list with components `mean` and `sd`, giving the mean and SD of
+  an elicited normal distribution directly.
 
 ## Value
 
