@@ -30,6 +30,13 @@ priordata_opt_normal(
   order, and `probs` must include at least one value below 0.4 and at
   least one above 0.6.
 
+- pdata_init:
+
+  Initial value for prior data. By default this is the conjugate
+  approximation
+  ([`priordata_conjugate_normal()`](https://chjackson.github.io/priordata/reference/priordata_conjugate_normal.md)).
+  List or data frame with components `y` and `n`.
+
 - loss:
 
   `"mad"` for mean absolute deviation, `"mse"` for mean squared error or
@@ -44,12 +51,6 @@ priordata_opt_normal(
 
   Further arguments passed to
   [`optim()`](https://rdrr.io/r/stats/optim.html).
-
-- Initial:
-
-  value for prior data. By default this is the conjugate approximation
-  ([`priordata_conjugate_normal()`](https://chjackson.github.io/priordata/reference/priordata_conjugate_normal.md)).
-  List or data frame with components `y` and `n`.
 
 ## Value
 

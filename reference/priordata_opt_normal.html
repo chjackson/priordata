@@ -80,6 +80,12 @@ must include at least one value below 0.4 and at least one above
 0.6.</p></dd>
 
 
+<dt id="arg-pdata-init">pdata_init<a class="anchor" aria-label="anchor" href="#arg-pdata-init"></a></dt>
+<dd><p>Initial value for prior data.  By default this is the
+conjugate approximation (<code><a href="priordata_conjugate_normal.html">priordata_conjugate_normal()</a></code>).
+List or data frame with components <code>y</code> and <code>n</code>.</p></dd>
+
+
 <dt id="arg-loss">loss<a class="anchor" aria-label="anchor" href="#arg-loss"></a></dt>
 <dd><p><code>"mad"</code> for mean absolute deviation, <code>"mse"</code> for mean
 squared error or <code>"rmse"</code> for root mean squared error.</p></dd>
@@ -92,12 +98,6 @@ squared error or <code>"rmse"</code> for root mean squared error.</p></dd>
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Further arguments passed to <code><a href="https://rdrr.io/r/stats/optim.html" class="external-link">optim()</a></code>.</p></dd>
-
-
-<dt id="arg-initial">Initial<a class="anchor" aria-label="anchor" href="#arg-initial"></a></dt>
-<dd><p>value for prior data.  By default this is the
-conjugate approximation (<code><a href="priordata_conjugate_normal.html">priordata_conjugate_normal()</a></code>).
-List or data frame with components <code>y</code> and <code>n</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
