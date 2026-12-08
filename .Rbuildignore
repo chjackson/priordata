@@ -7,3 +7,4 @@
 ^\.github$
 ^vignettes/.*\.rds$
 ^vignettes/stanfiles$
+^vignettes/\.quarto$

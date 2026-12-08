@@ -1,18 +1,23 @@
 #' Find optimal prior data for a continuous quantity of interest
 #'
-#' @description Starts at the conjugate approximation to the prior
-#'   data ([priordata_conjugate_normal()]) and searches for an
-#'   improvement using the Nelder-Mead method.  The quantity of
-#'   interest may be an expectation or an individual-level outcome.
+#' @description Starts at an initial value, and searches for the prior
+#'   data with the lowest loss, using the Nelder-Mead method.
 #'
 #' @details The loss is defined by comparing the elicited CDF values
 #'   with the posterior CDF values at the same quantiles.  The
 #'   posterior is the one produced by combining the prior data with
-#'   the vague prior.  Posterior CDF values are estimated by importance
-#'   sampling.
+#'   the vague prior.  Posterior CDF values are estimated by
+#'   importance sampling.
 #'
+#' The quantity of interest may be an expectation or an
+#'   individual-level outcome.
+#' 
 #' @inheritParams priordata_params
 #'
+#' @param Initial value for prior data.  By default this is the
+#'   conjugate approximation ([priordata_conjugate_normal()]).
+#'   List or data frame with components `y` and `n`. 
+#' 
 #' @param optim_control List of control options passed as the
 #'   `control` argument to [optim()].
 #'

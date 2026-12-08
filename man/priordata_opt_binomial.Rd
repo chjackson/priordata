@@ -60,9 +60,8 @@ the posterior CDF of the quantity of interest at each value \code{x}
 from \code{cdf_x}, for each \code{y}, \code{n} pair visited.
 }
 \description{
-Starts at the conjugate approximation to the prior
-data (\code{\link[=priordata_conjugate_binomial]{priordata_conjugate_binomial()}}) and searches for an
-improvement using a greedy optimisation algorithm.
+Starts at an initial value, and searches for the prior
+data with the lowest loss, using a greedy optimisation algorithm.
 }
 \details{
 The loss is defined by comparing the elicited CDF values

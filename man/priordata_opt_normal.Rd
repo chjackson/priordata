@@ -31,21 +31,26 @@ squared error or \code{"rmse"} for root mean squared error.}
 \code{control} argument to \code{\link[=optim]{optim()}}.}
 
 \item{...}{Further arguments passed to \code{\link[=optim]{optim()}}.}
+
+\item{Initial}{value for prior data.  By default this is the
+conjugate approximation (\code{\link[=priordata_conjugate_normal]{priordata_conjugate_normal()}}).
+List or data frame with components \code{y} and \code{n}.}
 }
 \value{
 A data frame with one row and columns \code{ybar} and \code{se}, the
 optimal prior data.
 }
 \description{
-Starts at the conjugate approximation to the prior
-data (\code{\link[=priordata_conjugate_normal]{priordata_conjugate_normal()}}) and searches for an
-improvement using the Nelder-Mead method.  The quantity of
-interest may be an expectation or an individual-level outcome.
+Starts at an initial value, and searches for the prior
+data with the lowest loss, using the Nelder-Mead method.
 }
 \details{
 The loss is defined by comparing the elicited CDF values
 with the posterior CDF values at the same quantiles.  The
 posterior is the one produced by combining the prior data with
-the vague prior.  Posterior CDF values are estimated by importance
-sampling.
+the vague prior.  Posterior CDF values are estimated by
+importance sampling.
+
+The quantity of interest may be an expectation or an
+individual-level outcome.
 }

@@ -39,9 +39,31 @@ jobs:
           r-version: ${{ matrix.config.r }}
           http-user-agent: ${{ matrix.config.http-user-agent }}
 
+      # LaTeX, for building and checking the PDF manual
+      - uses: r-lib/actions/setup-tinytex@v2
+
+      - name: Install LaTeX packages used by the Rd manual
+        run: tlmgr install inconsolata times helvetic upquote
+        shell: bash
+
+      # HTML Tidy, for validating the HTML manual
+      - name: Install HTML Tidy (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y tidy
+
+      - name: Install HTML Tidy (macOS)
+        if: runner.os == 'macOS'
+        run: brew install tidy-html5
+
+      - name: Install HTML Tidy (Windows)
+        if: runner.os == 'Windows'
+        run: choco install html-tidy -y
+        shell: pwsh
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          # V8 is used to check math rendering in the HTML manual
+          extra-packages: any::rcmdcheck, any::V8
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2
