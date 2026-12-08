@@ -14,7 +14,7 @@
 #' 
 #' @inheritParams priordata_params
 #'
-#' @param Initial value for prior data.  By default this is the
+#' @param pdata_init Initial value for prior data.  By default this is the
 #'   conjugate approximation ([priordata_conjugate_normal()]).
 #'   List or data frame with components `y` and `n`. 
 #' 

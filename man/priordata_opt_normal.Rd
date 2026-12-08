@@ -24,6 +24,10 @@ probability that the quantity of interest is less than
 must include at least one value below 0.4 and at least one above
 0.6.}
 
+\item{pdata_init}{Initial value for prior data.  By default this is the
+conjugate approximation (\code{\link[=priordata_conjugate_normal]{priordata_conjugate_normal()}}).
+List or data frame with components \code{y} and \code{n}.}
+
 \item{loss}{\code{"mad"} for mean absolute deviation, \code{"mse"} for mean
 squared error or \code{"rmse"} for root mean squared error.}
 
@@ -31,10 +35,6 @@ squared error or \code{"rmse"} for root mean squared error.}
 \code{control} argument to \code{\link[=optim]{optim()}}.}
 
 \item{...}{Further arguments passed to \code{\link[=optim]{optim()}}.}
-
-\item{Initial}{value for prior data.  By default this is the
-conjugate approximation (\code{\link[=priordata_conjugate_normal]{priordata_conjugate_normal()}}).
-List or data frame with components \code{y} and \code{n}.}
 }
 \value{
 A data frame with one row and columns \code{ybar} and \code{se}, the
