@@ -1,8 +1,7 @@
 # Find optimal prior data for the probability of a binary outcome
 
-Starts at the conjugate approximation to the prior data
-([`priordata_conjugate_binomial()`](https://chjackson.github.io/priordata/reference/priordata_conjugate_binomial.md))
-and searches for an improvement using a greedy optimisation algorithm.
+Starts at an initial value, and searches for the prior data with the
+lowest loss, using a greedy optimisation algorithm.
 
 ## Usage
 
