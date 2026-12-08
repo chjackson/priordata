@@ -43,8 +43,7 @@ jobs:
       - uses: r-lib/actions/setup-tinytex@v2
 
       - name: Install LaTeX packages used by the Rd manual
-        run: tlmgr install inconsolata times helvetic upquote
-        shell: bash
+        run: tlmgr install inconsolata times helvetic courier upquote
 
       # HTML Tidy, for validating the HTML manual
       - name: Install HTML Tidy (Linux)

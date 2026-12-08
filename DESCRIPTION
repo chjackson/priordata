@@ -3,30 +3,26 @@ Title: Expressing prior judgements as data for Bayesian modelling
 Version: 0.1
 Authors@R: 
     person("Christopher", "Jackson", , "chris.jackson@mrc-bsu.cam.ac.uk", role = c("aut", "cre"))
-Description: Tools to aid with constructing and using prior data.  In a Bayesian analysis with prior data, expert judgements for some quantity of interest are converted to synthetic data known as "prior data".  The prior data is defined as the data that would update some vague prior to the expert judgements.  The prior data can then be analysed jointly with observed data under this vague prior.
+Description: Tools to aid with constructing and using prior data.  In a Bayesian analysis with prior data, expert judgements about an observable quantity are converted to synthetic data known as "prior data".  The prior data is defined as data that would update an uninformed prior to the expert judgements.  The prior data can then be analysed jointly with observed data under the uninformed prior.
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-Biarch: true
-Depends: 
+Depends:
     R (>= 3.4.0)
 Imports:
     loo
 Suggests:
-    devtools,
     dplyr,
     flexsurv,
     ggdist,
     ggplot2,
     quarto,
-    rstan,
     scales,
     testthat (>= 3.0.0),
     tidyr
 Config/testthat/edition: 3
 VignetteBuilder:
     quarto
-SystemRequirements: GNU make
 URL: https://github.com/chjackson/priordata, https://chjackson.github.io/priordata/
 BugReports: https://github.com/chjackson/priordata/issues
 Config/roxygen2/version: 8.1.0
