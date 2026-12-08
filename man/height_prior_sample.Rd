@@ -5,7 +5,7 @@
 \title{Sample heights from the prior predictive distribution of the
 Preece-Baines growth model}
 \usage{
-height_prior_sample(n = 1, priors = NULL, age = NULL, dist = "pred")
+height_prior_sample(n = 1, priors = NULL, age = NULL, dist = c("pred", "mean"))
 }
 \arguments{
 \item{n}{Number of draws.}

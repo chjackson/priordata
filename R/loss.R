@@ -14,7 +14,8 @@
 #'   `"delta"` (default): delta method.  Fast, but unreliable when
 #'   the differences between the posterior and elicited CDF are no
 #'   larger than their own Monte Carlo errors, which is typically the
-#'   case near the optimal prior data.
+#'   case near the optimal prior data.  Undefined (`NA`, with a
+#'   warning) if `loss = "rmse"` and the loss is exactly 0.
 #'
 #'   `"boot"`: bootstrap, as described in [post_cdf_binomial()].
 #'   Slower, but accounts for the nonlinearity of the loss.
@@ -85,13 +86,19 @@ loss_is <- function(sample_prior, loglik, elicited, loss, mcse, B,
   if (mcse == "delta"){
     d <- cdf - p
     m <- length(q)
-    g <- switch(loss,
-                "mse" = 2 * d / m,
-                "rmse" = d / (m * res),
-                "mad" = sign(d) / m)
-    Imat <- outer(theta, q, "<=")
-    psi <- sweep(Imat, 2, cdf) %*% g
-    attr(res, "mcse") <- sqrt(sum(w^2 * psi^2))
+    if (loss == "rmse" && res == 0){
+      ## sqrt is not differentiable at 0, so the delta method fails
+      warning("delta-method standard error is undefined for an rmse loss of 0: use mcse = \"boot\"")
+      attr(res, "mcse") <- NA_real_
+    } else {
+      g <- switch(loss,
+                  "mse" = 2 * d / m,
+                  "rmse" = d / (m * res),
+                  "mad" = sign(d) / m)
+      Imat <- outer(theta, q, "<=")
+      psi <- sweep(Imat, 2, cdf) %*% g
+      attr(res, "mcse") <- sqrt(sum(w^2 * psi^2))
+    }
   } else if (mcse == "boot"){
     reps <- is_boot(sample_prior, theta, loglik, B,
                     function(th, w) lossfn(cdf_weighted(th, w, q), p, loss))

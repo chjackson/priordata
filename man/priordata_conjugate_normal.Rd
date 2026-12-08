@@ -13,8 +13,8 @@ from the vague prior.}
 
 \item{elicited}{Either a data frame with columns \code{quantiles} and
 \code{probs}, as described in \code{\link[=priordata_opt_normal]{priordata_opt_normal()}}, or a list with
-components \code{mean} and \code{sd} (in that order), giving the mean and
-SD of an elicited normal distribution directly.}
+components \code{mean} and \code{sd}, giving the mean and SD of an elicited
+normal distribution directly.}
 }
 \value{
 A data frame with components \code{ybar} and \code{se}, the empirical

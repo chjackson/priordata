@@ -21,8 +21,10 @@ Suggests:
     quarto,
     rstan,
     scales,
+    testthat (>= 3.0.0),
     tidyr
-VignetteBuilder: 
+Config/testthat/edition: 3
+VignetteBuilder:
     quarto
 SystemRequirements: GNU make
 URL: https://github.com/chjackson/priordata, https://chjackson.github.io/priordata/

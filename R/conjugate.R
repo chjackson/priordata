@@ -126,8 +126,8 @@ sample_fit_normal <- function(sample_prior){
 #'
 #' @param elicited Either a data frame with columns `quantiles` and
 #'   `probs`, as described in [priordata_opt_normal()], or a list with
-#'   components `mean` and `sd` (in that order), giving the mean and
-#'   SD of an elicited normal distribution directly.
+#'   components `mean` and `sd`, giving the mean and SD of an elicited
+#'   normal distribution directly.
 #'
 #' @return A data frame with components `ybar` and `se`, the empirical
 #'   mean and standard error comprising the prior data.
@@ -135,10 +135,12 @@ sample_fit_normal <- function(sample_prior){
 #' @export
 priordata_conjugate_normal <- function(sample_prior, elicited){
   prior <- sample_fit_normal(sample_prior)
-  if (identical(names(elicited), c("mean", "sd")))
+  if (all(c("mean", "sd") %in% names(elicited)))
     normal_post <- list(mu=elicited$mean, sigma=elicited$sd)
-  else
+  else if (all(c("quantiles", "probs") %in% names(elicited)))
     normal_post <- fit_normal_elic(vals=elicited$quantiles, probs=elicited$probs)
+  else
+    stop("`elicited` must have components `quantiles` and `probs`, or `mean` and `sd`")
   npost <- 1/normal_post[["sigma"]]^2
   nprior <- 1 / prior$sigma^2
   nobs <- npost - nprior

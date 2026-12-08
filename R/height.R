@@ -83,7 +83,8 @@ PB1 <- function(age, h0, h1, s0, s1, gamma){
 #'
 #' @export
 height_prior_sample <- function(n=1, priors=NULL, age=NULL,
-                                dist = "pred"){
+                                dist = c("pred", "mean")){
+  dist <- match.arg(dist)
   p <- as.list(.default_priors)
   p[names(priors)] <- priors
   h1 <- exp(rnorm(n, p$mh1, p$sh1))

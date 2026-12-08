@@ -40,7 +40,8 @@ squared error or \code{"rmse"} for root mean squared error.}
 \code{"delta"} (default): delta method.  Fast, but unreliable when
 the differences between the posterior and elicited CDF are no
 larger than their own Monte Carlo errors, which is typically the
-case near the optimal prior data.
+case near the optimal prior data.  Undefined (\code{NA}, with a
+warning) if \code{loss = "rmse"} and the loss is exactly 0.
 
 \code{"boot"}: bootstrap, as described in \code{\link[=post_cdf_binomial]{post_cdf_binomial()}}.
 Slower, but accounts for the nonlinearity of the loss.
