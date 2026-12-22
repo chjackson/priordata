@@ -31,8 +31,8 @@ This allows the user to jointly model the prior data with their observed
 data, for example in a probabilistic programming language such as Stan
 (the `priordata` package does not do this part).
 
-The methods will be explained fully in a paper, to be made available
-soon as a preprint.
+The methods are explained fully in [Jackson and Goudie (arXiV
+preprint)](https://arxiv.org/abs/2612.32211).
 
 ## What we need to use prior data
 
