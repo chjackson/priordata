@@ -39,10 +39,15 @@ jobs:
           r-version: ${{ matrix.config.r }}
           http-user-agent: ${{ matrix.config.http-user-agent }}
 
-      # LaTeX, for building and checking the PDF manual
+      # LaTeX, for building and checking the PDF manual.
+      # Skipped on Windows, where tlmgr downloads can hang; the PDF manual
+      # is checked on the other platforms instead.
       - uses: r-lib/actions/setup-tinytex@v2
+        if: runner.os != 'Windows'
 
       - name: Install LaTeX packages used by the Rd manual
+        if: runner.os != 'Windows'
+        timeout-minutes: 10
         run: tlmgr install inconsolata times helvetic courier upquote
 
       # HTML Tidy, for validating the HTML manual
@@ -56,6 +61,7 @@ jobs:
 
       - name: Install HTML Tidy (Windows)
         if: runner.os == 'Windows'
+        timeout-minutes: 10
         run: choco install html-tidy -y
         shell: pwsh
 
@@ -68,5 +74,5 @@ jobs:
       - uses: r-lib/actions/check-r-package@v2
         with:
           upload-snapshots: true
-          args: 'c("--as-cran")'
+          args: ${{ runner.os == 'Windows' && 'c("--as-cran", "--no-manual")' || 'c("--as-cran")' }}
           build_args: 'c("--no-manual","--compact-vignettes=gs+qpdf")'
